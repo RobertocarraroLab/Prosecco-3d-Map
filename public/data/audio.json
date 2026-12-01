@@ -1,150 +1,228 @@
 [
- {
-  "id": "benvenuto-itinerario-1",
-  "itinerario": 1,
-  "titolo": "Introduzione: Percorso principale",
-  "testo": "Percorso principale: un anello nel cuore delle Colline del Prosecco di Conegliano e Valdobbiadene, patrimonio UNESCO. Dalle colline di Saccol e Guia si sale a Rolle e Tarzo, si scende a Conegliano e si torna per San Pietro di Feletto, Refrontolo, Farra di Soligo e Col San Martino, fino a Valdobbiadene.",
-  "u": 0.24603,
-  "v": 0.56289,
-  "raggio": 400,
-  "inizio": true
- },
- {
-  "id": "benvenuto-itinerario-2",
-  "itinerario": 2,
-  "titolo": "Introduzione: Serravalle, Conegliano, Valdobbiadene, Follina",
-  "testo": "Serravalle, Conegliano, Valdobbiadene, Follina: la vallata ai piedi delle Prealpi. Da Guia e Combai si attraversano Miane, Follina, Cison di Valmarino e i laghi di Revine, fino a Serravalle di Vittorio Veneto.",
-  "u": 0.27948,
-  "v": 0.46961,
-  "raggio": 400,
-  "inizio": true
- },
- {
-  "id": "benvenuto-itinerario-3",
-  "itinerario": 3,
-  "titolo": "Introduzione: Il feudo dei Collalto",
-  "testo": "Il feudo dei Collalto: da Refrontolo si scende tra le colline fino a Collalto, antica sede dei conti di Collalto, poi a Susegana con il loro castello di San Salvatore, e infine a Parè.",
-  "u": 0.57674,
-  "v": 0.41179,
-  "raggio": 400,
-  "inizio": true
- },
- {
-  "id": "benvenuto-itinerario-4",
-  "itinerario": 4,
-  "titolo": "Introduzione: Torchiato di Fregona",
-  "testo": "Torchiato di Fregona: ai piedi del Cansiglio, da Villa di Villa a Sarmede e Montaner, nella terra del Torchiato di Fregona, il vino passito ottenuto da uve lasciate appassire a lungo dopo la vendemmia.",
-  "u": 0.97525,
-  "v": 0.23135,
-  "raggio": 400,
-  "inizio": true
- },
- {
-  "id": "itinerario-1-saccol",
-  "itinerario": 1,
-  "titolo": "Saccol",
-  "testo": "Saccol: siamo nella zona del Cartizze, la collina più pregiata del Prosecco Superiore.",
-  "u": 0.21795,
-  "v": 0.54381,
-  "raggio": 400
- },
- {
-  "id": "itinerario-1-rolle",
-  "itinerario": 1,
-  "titolo": "Rolle",
-  "testo": "Rolle, il borgo che il poeta Andrea Zanzotto definì una cartolina dipinta dagli dei.",
-  "u": 0.50122,
-  "v": 0.29501,
-  "raggio": 400
- },
- {
-  "id": "itinerario-1-conegliano",
-  "itinerario": 1,
-  "titolo": "Conegliano",
-  "testo": "Conegliano, città del pittore Cima da Conegliano e sede della prima Scuola Enologica d'Italia, fondata nel 1876.",
-  "u": 0.75456,
-  "v": 0.56837,
-  "raggio": 400
- },
- {
-  "id": "itinerario-1-san-pietro-di-feletto",
-  "itinerario": 1,
-  "titolo": "San Pietro di Feletto",
-  "testo": "San Pietro di Feletto: l'antica pieve romanica, con i suoi affreschi.",
-  "u": 0.6313,
-  "v": 0.39326,
-  "raggio": 400
- },
- {
-  "id": "itinerario-2-combai",
-  "itinerario": 2,
-  "titolo": "Combai",
-  "testo": "Combai, terra del Marrone di Combai IGP e del vino Verdiso.",
-  "u": 0.31313,
-  "v": 0.38402,
-  "raggio": 400
- },
- {
-  "id": "itinerario-2-follina",
-  "itinerario": 2,
-  "titolo": "Follina",
-  "testo": "Follina: l'abbazia cistercense di Santa Maria, con il suo chiostro romanico.",
-  "u": 0.40449,
-  "v": 0.28893,
-  "raggio": 400
- },
- {
-  "id": "itinerario-2-cison-di-valmarino",
-  "itinerario": 2,
-  "titolo": "Cison di Valmarino",
-  "testo": "Cison di Valmarino, uno dei Borghi più belli d'Italia, dominato da CastelBrando.",
-  "u": 0.45452,
-  "v": 0.2212,
-  "raggio": 400
- },
- {
-  "id": "itinerario-2-lago",
-  "itinerario": 2,
-  "titolo": "I laghi di Revine",
-  "testo": "I laghi di Revine: qui sorge il parco archeologico del Livelet, con le ricostruzioni delle palafitte.",
-  "u": 0.582,
-  "v": 0.15548,
-  "raggio": 400
- },
- {
-  "id": "itinerario-2-vittorio-veneto",
-  "itinerario": 2,
-  "titolo": "Vittorio Veneto",
-  "testo": "Vittorio Veneto, nata nel 1866 dall'unione di Ceneda e Serravalle.",
-  "u": 0.74821,
-  "v": 0.14561,
-  "raggio": 400
- },
- {
-  "id": "itinerario-3-collalto",
-  "itinerario": 3,
-  "titolo": "Collalto",
-  "testo": "Collalto: tra i vigneti, i resti del castello dei conti di Collalto.",
-  "u": 0.55768,
-  "v": 0.647,
-  "raggio": 400
- },
- {
-  "id": "itinerario-3-susegana",
-  "itinerario": 3,
-  "titolo": "Susegana",
-  "testo": "Susegana e il castello di San Salvatore, residenza dei conti di Collalto.",
-  "u": 0.65774,
-  "v": 0.72474,
-  "raggio": 400
- },
- {
-  "id": "itinerario-4-sarmede",
-  "itinerario": 4,
-  "titolo": "Sarmede",
-  "testo": "Sarmede, il paese della fiaba, sede della Mostra internazionale d'illustrazione per l'infanzia.",
-  "u": 0.9206,
-  "v": 0.18093,
-  "raggio": 400
- }
+  {
+    "id": "benvenuto-itinerario-1",
+    "itinerario": 1,
+    "titolo": "Introduzione: Percorso principale",
+    "testo": "Percorso principale: un anello nel cuore delle Colline del Prosecco di Conegliano e Valdobbiadene, patrimonio UNESCO, dove la vite cresce su pendii così ripidi che qui si parla di viticoltura eroica. Dalle colline del Cartizze, a Saccol e Guia, si sale a Rolle e Tarzo, si scende a Conegliano e si torna per San Pietro di Feletto, Refrontolo, Farra di Soligo e Col San Martino, fino a Valdobbiadene.",
+    "u": 0.24603,
+    "v": 0.56289,
+    "raggio": 400,
+    "inizio": true,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Colline_del_Prosecco_di_Conegliano_e_Valdobbiadene",
+      "https://www.italia.it/it",
+      "https://www.coneglianovaldobbiadene.it/"
+    ]
+  },
+  {
+    "id": "benvenuto-itinerario-2",
+    "itinerario": 2,
+    "titolo": "Introduzione: Serravalle, Conegliano, Valdobbiadene, Follina",
+    "testo": "Serravalle, Conegliano, Valdobbiadene, Follina: la vallata ai piedi delle Prealpi Trevigiane, tra castagneti, abbazie e antichi feudi. Da Guia e Combai si attraversano Miane, Follina, Cison di Valmarino e i laghi di Revine, fino a Serravalle di Vittorio Veneto.",
+    "u": 0.27948,
+    "v": 0.46961,
+    "raggio": 400,
+    "inizio": true,
+    "fonti": [
+      "https://www.italia.it/it",
+      "https://www.visittreviso.it/",
+      "https://www.coneglianovaldobbiadene.it/"
+    ]
+  },
+  {
+    "id": "benvenuto-itinerario-3",
+    "itinerario": 3,
+    "titolo": "Introduzione: Il feudo dei Collalto",
+    "testo": "Il feudo dei Collalto: un itinerario nelle terre della più antica famiglia nobile del Trevigiano. Da Refrontolo si scende tra le colline fino a Collalto, dove sorse il primo castello del casato, poi a Susegana con il castello di San Salvatore, uno dei complessi fortificati più vasti d'Italia, e infine a Parè.",
+    "u": 0.57674,
+    "v": 0.41179,
+    "raggio": 400,
+    "inizio": true,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Collalto_(Susegana)",
+      "https://www.coneglianovaldobbiadene.it/il-feudo-dei-collalto/",
+      "https://www.visittreviso.it/"
+    ]
+  },
+  {
+    "id": "benvenuto-itinerario-4",
+    "itinerario": 4,
+    "titolo": "Introduzione: Torchiato di Fregona",
+    "testo": "Torchiato di Fregona: ai piedi del Bosco del Cansiglio, da Villa di Villa a Sarmede e Montaner, nella terra di un raro vino passito da meditazione. Il Torchiato nasce da uve Glera, Verdiso e Boschera, lasciate appassire sui graticci per mesi nel clima ventilato di queste colline.",
+    "u": 0.97525,
+    "v": 0.23135,
+    "raggio": 400,
+    "inizio": true,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Colli_di_Conegliano",
+      "https://www.coneglianovaldobbiadene.it/il-torchiato-di-fregona/",
+      "https://www.coneglianovaldobbiadene.it/i-vini/"
+    ]
+  },
+  {
+    "id": "itinerario-1-saccol",
+    "itinerario": 1,
+    "titolo": "Saccol",
+    "testo": "Saccol: siamo nel Cartizze, un piccolo cru di poco più di cento ettari tra Saccol, San Pietro di Barbozza e Santo Stefano. Sono le colline più ripide e pregiate del Prosecco Superiore, lavorate quasi interamente a mano.",
+    "u": 0.21795,
+    "v": 0.54381,
+    "raggio": 400,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Prosecco",
+      "https://www.italia.it/it",
+      "https://www.coneglianovaldobbiadene.it/"
+    ]
+  },
+  {
+    "id": "itinerario-1-rolle",
+    "itinerario": 1,
+    "titolo": "Rolle",
+    "testo": "Rolle: il poeta Andrea Zanzotto la descrisse come una cartolina mandata dagli dèi. Nel 2004 è stato il primo borgo d'Italia posto sotto la tutela del FAI.",
+    "u": 0.50122,
+    "v": 0.29501,
+    "raggio": 400,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Rolle_(Cison_di_Valmarino)",
+      "https://www.italia.it/it"
+    ]
+  },
+  {
+    "id": "itinerario-1-conegliano",
+    "itinerario": 1,
+    "titolo": "Conegliano",
+    "testo": "Conegliano: dal colle, il Castello è il simbolo della città e offre un ampio panorama. In basso, la Contrada Granda con i palazzi affrescati e il Duomo, che custodisce la Sacra Conversazione di Cima da Conegliano. Qui nel 1876 nacque la prima Scuola Enologica d'Italia.",
+    "u": 0.75456,
+    "v": 0.56837,
+    "raggio": 400,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Conegliano",
+      "https://it.wikipedia.org/wiki/Scuola_enologica_di_Conegliano",
+      "https://www.coneglianovaldobbiadene.it/"
+    ]
+  },
+  {
+    "id": "itinerario-1-san-pietro-di-feletto",
+    "itinerario": 1,
+    "titolo": "San Pietro di Feletto",
+    "testo": "San Pietro di Feletto, nome che deriva dalle felci. La pieve, forse il più antico edificio sacro della diocesi, ha un portico affrescato dove si trova il raro Cristo della Domenica.",
+    "u": 0.6313,
+    "v": 0.39326,
+    "raggio": 400,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Pieve_di_San_Pietro_di_Feletto",
+      "https://www.italia.it/it",
+      "https://www.coneglianovaldobbiadene.it/"
+    ]
+  },
+  {
+    "id": "itinerario-2-combai",
+    "itinerario": 2,
+    "titolo": "Combai",
+    "testo": "Combai, borgo di Miane tra castagneti e vigneti. È la terra del Marrone di Combai IGP, festeggiato ogni autunno, e del Verdiso, antico vitigno bianco delle colline.",
+    "u": 0.31313,
+    "v": 0.38402,
+    "raggio": 400,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Combai",
+      "https://www.italia.it/it",
+      "https://www.coneglianovaldobbiadene.it/"
+    ]
+  },
+  {
+    "id": "itinerario-2-follina",
+    "itinerario": 2,
+    "titolo": "Follina",
+    "testo": "Follina: l'abbazia cistercense di Santa Maria, con il chiostro romanico del Duecento e la basilica gotica completata nel 1335. Il paese è legato da secoli alla lavorazione della lana.",
+    "u": 0.40449,
+    "v": 0.28893,
+    "raggio": 400,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Abbazia_di_Follina",
+      "https://www.italia.it/it"
+    ]
+  },
+  {
+    "id": "itinerario-2-cison-di-valmarino",
+    "itinerario": 2,
+    "titolo": "Cison di Valmarino",
+    "testo": "Cison di Valmarino, tra i Borghi più belli d'Italia. Sopra il paese, su uno sperone di roccia, CastelBrando, per tre secoli residenza dei conti Brandolini. In basso, la piazza con la Loggia e la Via dei Mulini.",
+    "u": 0.45452,
+    "v": 0.2212,
+    "raggio": 400,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Cison_di_Valmarino",
+      "https://www.italia.it/it",
+      "https://www.visittreviso.it/",
+      "https://www.coneglianovaldobbiadene.it/"
+    ]
+  },
+  {
+    "id": "itinerario-2-lago",
+    "itinerario": 2,
+    "titolo": "I laghi di Revine",
+    "testo": "I laghi di Revine: qui il parco archeologico del Livelet ricostruisce tre palafitte, per raccontare la vita tra il Neolitico e l'età del Bronzo, sulla base dei ritrovamenti fatti tra i due laghi.",
+    "u": 0.582,
+    "v": 0.15548,
+    "raggio": 400,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Laghi_di_Revine",
+      "https://www.italia.it/it"
+    ]
+  },
+  {
+    "id": "itinerario-2-vittorio-veneto",
+    "itinerario": 2,
+    "titolo": "Vittorio Veneto",
+    "testo": "Vittorio Veneto nasce nel 1866 dall'unione di Ceneda e Serravalle, e prende il nome dal re Vittorio Emanuele II. A Serravalle, la Loggia e piazza Flaminio con i suoi palazzi; a Ceneda, il Museo della Battaglia che ricorda la fine della Grande Guerra.",
+    "u": 0.74821,
+    "v": 0.14561,
+    "raggio": 400,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Serravalle_(Vittorio_Veneto)",
+      "https://www.visittreviso.it/",
+      "https://www.coneglianovaldobbiadene.it/",
+      "https://www.italia.it/it"
+    ]
+  },
+  {
+    "id": "itinerario-3-collalto",
+    "itinerario": 3,
+    "titolo": "Collalto",
+    "testo": "Collalto: qui intorno al 1110 Ensedisio I fece costruire il castello da cui prese nome il casato. Colpito dall'artiglieria durante la Grande Guerra, oggi ne restano la torre e tratti delle mura.",
+    "u": 0.55768,
+    "v": 0.647,
+    "raggio": 400,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Collalto_(Susegana)",
+      "https://www.coneglianovaldobbiadene.it/il-feudo-dei-collalto/"
+    ]
+  },
+  {
+    "id": "itinerario-3-susegana",
+    "itinerario": 3,
+    "titolo": "Susegana",
+    "testo": "Susegana e il castello di San Salvatore, voluto dai Collalto all'inizio del Trecento. Con la sua doppia cerchia di mura occupa tutta la cima del colle; gravemente danneggiato nella Prima guerra mondiale, è stato restaurato.",
+    "u": 0.65774,
+    "v": 0.72474,
+    "raggio": 400,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Castello_di_San_Salvatore",
+      "https://www.italia.it/it",
+      "https://www.visittreviso.it/",
+      "https://www.coneglianovaldobbiadene.it/il-feudo-dei-collalto/"
+    ]
+  },
+  {
+    "id": "itinerario-4-sarmede",
+    "itinerario": 4,
+    "titolo": "Sarmede",
+    "testo": "Sarmede, il paese delle fiabe. Ogni autunno ospita la Mostra internazionale dell'illustrazione per l'infanzia, nata dall'illustratore Štěpán Zavřel, e le facciate delle case sono decorate con dipinti di illustratori.",
+    "u": 0.9206,
+    "v": 0.18093,
+    "raggio": 400,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Mostra_internazionale_dell'illustrazione_per_l'infanzia",
+      "https://www.coneglianovaldobbiadene.it/"
+    ]
+  }
 ]
