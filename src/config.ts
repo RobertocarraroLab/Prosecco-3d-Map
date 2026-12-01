@@ -1,4 +1,15 @@
 // Parametri centrali della mappa: modificare qui, non nel codice.
+/**
+ * Georeferenziazione: da coordinate GPS (lat, lon) a posizione sul plastico (u, v da 0 a 1).
+ * Trasformazione affine calcolata con i punti di riferimento della mappa stradale
+ * (Castello di Conegliano, Loggia di Serravalle, Castello di San Salvatore, Livelet) e i centri dei comuni.
+ */
+const GEO = { u: [1.935907817808077, 0.0048177910747177165, -23.279357886976086], v: [0.0001120271090069452, -4.328211653113794, 199.18019183144258] };
+export const gpsToUV = (lat: number, lon: number) => ({
+  u: GEO.u[0] * lon + GEO.u[1] * lat + GEO.u[2],
+  v: GEO.v[0] * lon + GEO.v[1] * lat + GEO.v[2],
+});
+
 export const CONFIG = {
   // In sviluppo il modello è in public/models; nella pagina pubblicata è un asset caricato a parte.
   // il modello è nel progetto (public/models); solo la pagina pubblicata su Claude lo legge dall'archivio della pagina
@@ -69,7 +80,16 @@ export const CONFIG = {
     naturalScale: {} as Record<string, number>, // eccezioni per nome, es. { 'campanile roganzuolo': 0.04 }
     sizeFactor: { 'parco archeologico di livelet': 1.5 } as Record<string, number>, // ingrandimento a ogni distanza
     // spostamenti: monumenti del modello fuori posto, riportati sul punto corretto (u, v della mappa)
-    position: { 'abbazia di follina': { u: 0.4056, v: 0.2935 } } as Record<string, { u: number; v: number }>,
+    // posizione reale dei monumenti (coordinate GPS fornite dalla DMO): il modello viene spostato lì
+    gps: {
+      'abbazia di follina': [45.954350827008454, 12.118073453976491],          // Abbazia cistercense di Santa Maria del Rosario
+      'campanile roganzuolo': [45.92293836385804, 12.33747723899923],          // Campanile del Castello di Roganzuolo
+      'castello conegliano': [45.8895792580504, 12.294285244896752],
+      'castello di san salvatore': [45.851035317412126, 12.234079739942215],   // Susegana
+      'col san martino': [45.89825126435534, 12.09320346516526],               // Chiesa di San Vigilio
+      'serravalle vittorio veneto': [45.99921476777835, 12.289598426176886],   // Loggia di Serravalle
+      'parco archeologico di livelet': [45.98292060348815, 12.217269720570053],
+    } as Record<string, [number, number]>,
   },
 
   // FASE 5 – Contenuti multimediali

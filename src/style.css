@@ -20,6 +20,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #dfe7ec; }
 #bar { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
 
 .top-left { position: fixed; top: 16px; left: 16px; display: flex; gap: 8px; z-index: 5; }
+.topbar { flex-direction: column; align-items: flex-start; gap: 0; }
 .pill {
   min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--panel);
   font: 600 14px/1 inherit; font-family: inherit; color: var(--ink); cursor: pointer;
@@ -338,15 +339,32 @@ body.picking #scene { cursor: crosshair; }
 }
 #poicard .walk[hidden] { display: none; }
 
-/* Barra degli itinerari animati (in alto a sinistra) */
-.routebar .seg { align-items: center; flex-wrap: wrap; max-width: calc(100vw - 96px); }
-.routebar .lbl { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #5b6b73; padding: 0 8px 0 12px; }
-.routebar .pill { display: inline-flex; align-items: center; gap: 7px; }
-.routebar .swatch { width: 12px; height: 12px; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0,0,0,.15); }
-.routebar .pill.on .swatch { box-shadow: 0 0 0 2px #26343b, 0 0 0 3px #fff; }
+/* In alto a sinistra: Itinerari animati e Game, con pannello a tendina */
+.topbar .pill { display: inline-flex; align-items: center; gap: 7px; }
+.topbar .pill svg { width: 18px; height: 18px; fill: currentColor; }
+.topbar .pill[aria-expanded="true"] { background: #26343b; color: #fff; }
+.topbar-panel {
+  margin-top: 8px; background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.18);
+  padding: 8px; min-width: 300px; max-width: min(420px, calc(100vw - 32px));
+}
+.topbar-panel[hidden] { display: none; }
+.route-row { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 8px; border-radius: 12px; }
+.route-row:hover { background: #f1f4f5; }
+.route-row.on { background: #e8eef0; }
+.route-row.off .name { color: #9aa6ab; }
+.route-row .vis { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.route-row .vis input { width: 16px; height: 16px; accent-color: #26343b; margin: 0; }
+.route-row .swatch { width: 14px; height: 14px; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0,0,0,.15); }
+.route-row .name { flex: 1; font-size: 14px; font-weight: 600; color: #26343b; cursor: pointer; line-height: 1.25; }
+.route-row .play { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #26343b; color: #fff; display: grid; place-items: center; cursor: pointer; }
+.route-row .play svg { width: 16px; height: 16px; fill: currentColor; }
+.topbar-panel .soon { margin: 6px 8px; font-size: 14px; color: #5b6b73; }
+.topbar-panel .game-row { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 10px; border-radius: 10px; font-size: 14px; cursor: pointer; }
+.topbar-panel .game-row:hover { background: #f1f4f5; }
 @media (max-width: 640px) {
-  .routebar .lbl { display: none; }
-  .routebar .pill { padding: 0 10px; }
+  .topbar .pill span { font-size: 13px; }
+  .topbar-panel { min-width: 0; }
+}
 }
 
 /* foto non trascinabili né selezionabili */

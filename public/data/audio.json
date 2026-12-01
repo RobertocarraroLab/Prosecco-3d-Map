@@ -2,8 +2,8 @@
  {
   "id": "benvenuto-itinerario-1",
   "itinerario": 1,
-  "titolo": "Benvenuti sull'itinerario rosso",
-  "testo": "Itinerario rosso: un anello nel cuore delle Colline del Prosecco, patrimonio UNESCO. Dalle colline di Saccol e Guia si sale a Rolle e Tarzo, si scende a Conegliano e si torna per San Pietro di Feletto, Refrontolo, Farra di Soligo e Col San Martino, fino a Valdobbiadene.",
+  "titolo": "Introduzione: Percorso principale",
+  "testo": "Percorso principale: un anello nel cuore delle Colline del Prosecco di Conegliano e Valdobbiadene, patrimonio UNESCO. Dalle colline di Saccol e Guia si sale a Rolle e Tarzo, si scende a Conegliano e si torna per San Pietro di Feletto, Refrontolo, Farra di Soligo e Col San Martino, fino a Valdobbiadene.",
   "u": 0.24603,
   "v": 0.56289,
   "raggio": 400,
@@ -12,8 +12,8 @@
  {
   "id": "benvenuto-itinerario-2",
   "itinerario": 2,
-  "titolo": "Benvenuti sull'itinerario giallo",
-  "testo": "Itinerario giallo: la vallata ai piedi delle Prealpi. Da Guia e Combai si attraversano Miane, Follina, Cison di Valmarino e i laghi di Revine, fino a Vittorio Veneto.",
+  "titolo": "Introduzione: Serravalle, Conegliano, Valdobbiadene, Follina",
+  "testo": "Serravalle, Conegliano, Valdobbiadene, Follina: la vallata ai piedi delle Prealpi. Da Guia e Combai si attraversano Miane, Follina, Cison di Valmarino e i laghi di Revine, fino a Serravalle di Vittorio Veneto.",
   "u": 0.27948,
   "v": 0.46961,
   "raggio": 400,
@@ -22,8 +22,8 @@
  {
   "id": "benvenuto-itinerario-3",
   "itinerario": 3,
-  "titolo": "Benvenuti sull'itinerario verde",
-  "testo": "Itinerario verde: da Refrontolo si scende tra le colline fino a Collalto, poi a Susegana, con il castello di San Salvatore, e infine a Parè.",
+  "titolo": "Introduzione: Il feudo dei Collalto",
+  "testo": "Il feudo dei Collalto: da Refrontolo si scende tra le colline fino a Collalto, antica sede dei conti di Collalto, poi a Susegana con il loro castello di San Salvatore, e infine a Parè.",
   "u": 0.57674,
   "v": 0.41179,
   "raggio": 400,
@@ -32,8 +32,8 @@
  {
   "id": "benvenuto-itinerario-4",
   "itinerario": 4,
-  "titolo": "Benvenuti sull'itinerario marrone",
-  "testo": "Itinerario marrone: ai piedi del Cansiglio, da Villa di Villa a Sarmede e Montaner.",
+  "titolo": "Introduzione: Torchiato di Fregona",
+  "testo": "Torchiato di Fregona: ai piedi del Cansiglio, da Villa di Villa a Sarmede e Montaner, nella terra del Torchiato di Fregona, il vino passito ottenuto da uve lasciate appassire a lungo dopo la vendemmia.",
   "u": 0.97525,
   "v": 0.23135,
   "raggio": 400,

@@ -8,6 +8,7 @@ import { RoutesLayer, ItinerarioData } from './layers/routes';
 import { MonumentsLayer } from './layers/monuments';
 import { ContentLayer, Contenuto, isLive } from './layers/content';
 import { ContentPopup, Viewer360 } from './ui/viewers';
+import { TopBar } from './ui/topbar';
 import { buildPois, Poi } from './app/pois';
 import { FirstPerson } from './modes/firstPerson';
 import { RouteFlight, AudioPoint } from './modes/routeFlight';
@@ -123,25 +124,14 @@ nav.className = 'top-left';
 nav.innerHTML = `<div class="seg" role="group">
   <button class="pill" data-mode="aerea">${t('aerial')}</button>
   <button class="pill" data-mode="persona">${t('firstPerson')}</button></div>`;
-// barra degli itinerari animati, in alto a sinistra (al posto dei pulsanti veduta aerea / prima persona)
-const routeBar = document.createElement('nav');
-routeBar.className = 'top-left routebar';
-routeBar.setAttribute('aria-label', t('routes'));
-routeBar.innerHTML = `<div class="seg"><span class="lbl">${t('routes')}</span></div>`;
-for (const it of routes.itinerari) {
-  const b = document.createElement('button');
-  b.className = 'pill';
-  b.dataset.route = String(it.data.id);
-  b.title = `${t('fly')}: ${it.data.nome}`;
-  b.innerHTML = '<b class="swatch"></b><span></span>';
-  (b.querySelector('.swatch') as HTMLElement).style.background = it.data.colore;
-  b.querySelector('span')!.textContent = it.data.nome.split(/[–-]/).pop()!.trim();
-  b.addEventListener('click', () => navigate(`itinerario-${it.data.id}`));
-  routeBar.firstElementChild!.appendChild(b);
-}
-const markRoute = (id: number | null) => routeBar.querySelectorAll<HTMLButtonElement>('[data-route]').forEach((b) => b.classList.toggle('on', +b.dataset.route! === id));
+// in alto a sinistra: itinerari animati (lista con mostra/nascondi e volo) e Game
+const topbar = new TopBar();
+topbar.onFly = (id) => navigate(`itinerario-${id}`);
+topbar.onToggle = (id, v) => routes.setVisible(id, v);
+topbar.onGame = () => { /* i giochi verranno collegati qui quando saranno realizzati */ };
+const markRoute = (id: number | null) => topbar.mark(id);
 if (CONFIG.firstPerson.enabled) document.getElementById('nav-slot')!.replaceWith(nav);
-else document.getElementById('nav-slot')!.replaceWith(routeBar);
+else document.getElementById('nav-slot')!.replaceWith(topbar.el);
 const hint = document.createElement('div');
 hint.id = 'hint';
 document.body.appendChild(hint);
@@ -269,6 +259,8 @@ function rebuild() {
   flight.audioData = audioData;
 
   routesByKey.clear();
+  topbar.setRoutes(routes.itinerari);
+  topbar.setGames(giochi as any);
   for (const p of pois) routesByKey.set(p.key, () => showPoi(p));
   for (const it of routes.itinerari) routesByKey.set(`itinerario-${it.data.id}`, () => startFlight(it.data.id));
   const live = contenuti.filter(isLive);
@@ -449,7 +441,7 @@ if (debug) {
   addToggle(L, 'Territorio', (v) => { plastico.terreno.visible = v; });
   addToggle(L, 'Monumenti', (v) => { plastico.monumenti.visible = v; });
   addToggle(L, 'Nomi delle località', (v) => labels.setVisible(v));
-  addToggle(L, 'Immagini e foto 360', (v) => { content.group.visible = v; });
+  addToggle(L, 'Immagini', (v) => { content.group.visible = v; });
   const size = plastico.bounds.getSize(new THREE.Vector3());
   document.getElementById('dims')!.textContent =
     `Area ≈ ${(size.x / 1000).toFixed(1)} × ${(size.z / 1000).toFixed(1)} km · quota max ≈ ${Math.round(plastico.bounds.max.y / CONFIG.verticalExaggeration)} m`;

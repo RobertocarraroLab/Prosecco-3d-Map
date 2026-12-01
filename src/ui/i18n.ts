@@ -16,6 +16,7 @@ const it = {
   gameSoon: 'Prossimamente: giochi e sfide sul territorio delle Colline del Prosecco.',
   show: 'Mostra',
   fly: 'Vola',
+  showHide: 'Mostra o nascondi sulla mappa',
   play: 'Avvia',
   pause: 'Pausa',
   exitFlight: 'Esci dal volo',

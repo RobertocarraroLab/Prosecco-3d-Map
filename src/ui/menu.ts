@@ -84,8 +84,10 @@ export class Menu {
     // gli itinerari animati sono nella barra in alto a sinistra (vedi main.ts)
     if (false) this.item(t('routes'), String(this.d.itinerari.length), () => this.showRoutes(), I('M5 18a2 2 0 1 0 0 .1zM19 6a2 2 0 1 0 0 .1zM6.5 17.5C10 14 7 10 12 9s5-2 5.5-2.5l1 1c-.8.8-2 1.8-6.2 2.6S11 15 7.5 18.5z'));
     this.item(t('pois'), String(this.d.pois.length), () => this.showPois(), I('M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z'));
-    this.item(t('photos360'), String(this.d.foto360.length), () => this.showFoto(), I('M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm0 2c-1.5 1.8-2.3 4.3-2.3 7s.8 5.2 2.3 7c1.5-1.8 2.3-4.3 2.3-7S13.5 6.8 12 5zM4 12h16'));
-    this.item(t('game'), '', () => this.showGame(), I('M7 8h10a5 5 0 0 1 0 10c-1.6 0-2.4-1-3-2h-4c-.6 1-1.4 2-3 2A5 5 0 0 1 7 8zm0 3v1.5H5.5v1H7V15h1v-1.5h1.5v-1H8V11zm9 .5a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zm2 2a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8z'));
+    // foto 360 tolte dal plastico: la voce compare solo se ce ne sono
+    if (this.d.foto360.length) this.item(t('photos360'), String(this.d.foto360.length), () => this.showFoto(), I('M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm0 2c-1.5 1.8-2.3 4.3-2.3 7s.8 5.2 2.3 7c1.5-1.8 2.3-4.3 2.3-7S13.5 6.8 12 5zM4 12h16'));
+    // Game è in alto a sinistra (TopBar)
+    if (false) this.item(t('game'), '', () => this.showGame(), I('M7 8h10a5 5 0 0 1 0 10c-1.6 0-2.4-1-3-2h-4c-.6 1-1.4 2-3 2A5 5 0 0 1 7 8zm0 3v1.5H5.5v1H7V15h1v-1.5h1.5v-1H8V11zm9 .5a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zm2 2a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8z'));
   }
 
   // --- Cerca ---

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { CONFIG } from '../config';
+import { CONFIG, gpsToUV } from '../config';
 import type { Monumento } from '../scene/loadPlastico';
 import type { MapFrame } from '../scene/geo';
 
@@ -27,9 +27,10 @@ export class MonumentsLayer {
       pivot.updateMatrixWorld(true);
       pivot.attach(m.node);
       // monumento fuori posto nel modello: sposta il pivot (con il monumento) sul punto corretto
-      const fix = map && CONFIG.monuments.position[m.nome];
+      const ll = CONFIG.monuments.gps[m.nome];
+      const fix = map && ll ? gpsToUV(ll[0], ll[1]) : null;
       const center = box.getCenter(new THREE.Vector3());
-      if (fix) {
+      if (fix && map) {
         const { x, z } = map.toWorld(fix.u, fix.v);
         center.x += x - base.x; center.z += z - base.z;
         base.x = x; base.z = z;

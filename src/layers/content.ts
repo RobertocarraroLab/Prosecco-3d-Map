@@ -16,6 +16,8 @@ export interface Contenuto {
   url?: string;                          // video, link, PDF: indirizzo esterno (https)
   posizione?: { u: number; v: number };  // punto libero sul plastico, in alternativa a poi
   stato?: 'bozza' | 'pubblicato';        // le bozze non compaiono sulla mappa
+  solo_itinerari?: boolean;              // immagine secondaria: niente icona sul plastico, compare solo nei voli
+  url_fonte?: string;
 }
 
 /** Contenuto pubblicato e posizionato (su un punto di interesse o in un punto libero). */
@@ -26,6 +28,7 @@ interface Item {
   index: number; count: number; shown: number; // 0..1 per la dissolvenza
   has360: boolean;                              // nel gruppo c'è almeno una foto 360 (servono più spazio)
   sphere?: THREE.Mesh; stem?: THREE.Line;
+  onlyRoute?: boolean;                          // immagine solo per gli itinerari (senza icona)
 }
 
 /**
@@ -62,9 +65,14 @@ export class ContentLayer {
         : this.pointAnchor(first.posizione!, map, getHeight);
       if (!anchor) { console.warn('Punto di interesse non trovato:', k); continue; }
       const start = this.items.length;
-      list.forEach((c, index) => {
-        if (c.tipo === 'foto360') this.add360(c, anchor, index, list.length, loader);
-        else this.addImage(c, anchor, index, list.length, loader);
+      // le immagini secondarie non hanno icona: restano solo come punto per la finestra del volo
+      for (const c of list.filter((c) => c.solo_itinerari)) {
+        this.items.push({ c, obj: new THREE.Object3D(), pick: new THREE.Object3D(), anchor, index: 0, count: 1, shown: 0, has360: false, onlyRoute: true });
+      }
+      const onMap = list.filter((c) => !c.solo_itinerari);
+      onMap.forEach((c, index) => {
+        if (c.tipo === 'foto360') this.add360(c, anchor, index, onMap.length, loader);
+        else this.addImage(c, anchor, index, onMap.length, loader);
       });
       const has360 = list.some((c) => c.tipo === 'foto360');
       for (const it of this.items.slice(start)) it.has360 = has360;
@@ -155,6 +163,7 @@ export class ContentLayer {
     const C = CONFIG.content;
     this.right.setFromMatrixColumn(camera.matrixWorld, 0).setY(0).normalize();
     for (const it of this.items) {
+      if (it.onlyRoute) continue;
       const a = it.anchor();
       const d = camera.position.distanceTo(a);
       const limit = it.c.distanza_attivazione ?? C.activationDistance;

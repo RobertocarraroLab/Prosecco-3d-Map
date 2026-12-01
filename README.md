@@ -118,7 +118,7 @@ e arrivano in tempo reale a chi ha la mappa aperta. Codice: `src/data/store.ts` 
 
 
 ### Monumenti fuori posto
-In `src/config.ts` › `monuments.position` si può riportare un monumento del modello sul punto corretto indicando `u, v` della mappa (es. `'abbazia di follina': { u: 0.4056, v: 0.2935 }`). Foto e 360° collegati al monumento lo seguono.
+In `src/config.ts` › `monuments.gps` ogni monumento del modello viene collocato alle sue coordinate GPS (lat, lon). La conversione GPS → plastico è `gpsToUV`, calcolata con i punti di riferimento della mappa stradale (Castello di Conegliano, Loggia di Serravalle, Castello di San Salvatore, Livelet) e i centri dei comuni: errore di circa 20–160 m sui punti di riferimento. Le foto collegate al monumento lo seguono.
 
 
 ## Pubblicazione su GitHub Pages
