@@ -22,33 +22,75 @@ export interface FlightImage { id: string; titolo: string; file: string; crediti
 
 type Speaker = { speak(text: string): Promise<void>; stop(): void };
 
-/** Sintesi vocale: voce Claude dove la pagina la offre, altrimenti la voce del browser; il testo resta a schermo. */
+/** Frasi brevi: alcuni browser interrompono le letture lunghe e una frase per volta suona più naturale. */
+function sentences(text: string): string[] {
+  return text.match(/[^.!?;]+[.!?;]*/g)?.map((x) => x.trim()).filter(Boolean) ?? [text];
+}
+
+/** Sceglie la voce italiana migliore del browser: prima quelle neurali/naturali, poi Google/Apple di qualità. */
+function bestItalianVoice(): SpeechSynthesisVoice | null {
+  const vs = speechSynthesis.getVoices().filter((v) => v.lang?.toLowerCase().replace('_', '-').startsWith('it'));
+  if (!vs.length) return null;
+  const score = (v: SpeechSynthesisVoice) => {
+    const n = v.name.toLowerCase();
+    let s = 0;
+    if (/natural|neural|online/.test(n)) s += 50;          // Edge: Elsa, Isabella, Diego… Online (Natural)
+    if (/premium|enhanced|siri/.test(n)) s += 40;          // Safari / macOS: voci scaricate di qualità
+    if (/google/.test(n)) s += 30;                         // Chrome: Google italiano
+    if (/federica|alice|paola|isabella|elsa|diego|luca/.test(n)) s += 5;
+    if (v.lang === 'it-IT') s += 3;
+    if (/compact|espeak/.test(n)) s -= 40;
+    return s;
+  };
+  return vs.sort((a, b) => score(b) - score(a))[0];
+}
+
+async function browserVoices(): Promise<void> {
+  if (speechSynthesis.getVoices().length) return;
+  await new Promise<void>((r) => {
+    const done = () => r();
+    speechSynthesis.addEventListener('voiceschanged', done, { once: true });
+    setTimeout(done, 2500);
+  });
+}
+
+/** Sintesi vocale: voce Claude dove la pagina la offre, altrimenti la migliore voce italiana del browser; il testo resta a schermo. */
 async function makeSpeaker(): Promise<Speaker | null> {
   const c = (window as any).claude;
   try {
     const tts = c?.use ? await Promise.race([c.use('tts'), new Promise((r) => setTimeout(() => r(null), 5000))]) as any : null;
     if (tts) {
       return {
-        speak: (text) => tts.speak(text, { language: 'it', voice: 'rounded' }).then(() => undefined),
+        // una frase per riga: intonazione più curata e pause naturali tra le frasi
+        speak: (text) => tts.speak(sentences(text).map((t) => ({ text: t })), { language: 'it', voice: CONFIG.flight.voice, rate: CONFIG.flight.voiceRate }).then(() => undefined),
         stop: () => { tts.stop().catch(() => {}); },
       };
     }
   } catch { /* nessuna voce Claude in questa vista */ }
-  if (!c && 'speechSynthesis' in window) {
-    // fuori da Claude (es. versione Supabase): voce del browser
-    return {
-      speak: (text) => new Promise<void>((res, rej) => {
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'it-IT';
-        u.onend = () => res();
-        u.onerror = (e) => rej(e);
-        speechSynthesis.cancel();
-        speechSynthesis.speak(u);
-      }),
-      stop: () => speechSynthesis.cancel(),
-    };
-  }
-  return null;
+  if (!('speechSynthesis' in window)) return null;
+  await browserVoices();
+  let token = 0;
+  return {
+    speak: async (text) => {
+      const my = ++token;
+      speechSynthesis.cancel();
+      const voice = bestItalianVoice();
+      for (const part of sentences(text)) {
+        if (my !== token) return;
+        await new Promise<void>((res, rej) => {
+          const u = new SpeechSynthesisUtterance(part);
+          u.lang = voice?.lang ?? 'it-IT';
+          if (voice) u.voice = voice;
+          u.rate = CONFIG.flight.voiceRate;
+          u.pitch = 1;
+          u.onend = () => res();
+          u.onerror = (e) => (e.error === 'interrupted' || e.error === 'canceled' ? res() : rej(e));
+          speechSynthesis.speak(u);
+        });
+      }
+    },
+    stop: () => { token++; speechSynthesis.cancel(); },
+  };
 }
 
 /**

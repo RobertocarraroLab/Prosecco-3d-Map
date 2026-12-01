@@ -136,6 +136,8 @@ export const CONFIG = {
     musicUrl: '',            // file musicale (MP3/OGG) facoltativo; vuoto = musica generata dalla pagina
     musicVolume: 0.5,
     musicDuck: 0.04,         // volume della musica durante il parlato
+    voice: 'rounded',        // voce Claude: 'buttery', 'airy', 'glassy' o 'rounded'
+    voiceRate: 0.95,         // velocità del parlato (1 = normale)
     height: 6500,            // m: altezza della camera sopra il percorso
     backRatio: 1,            // arretramento = altezza × backRatio (1 = sguardo a 45° verso il percorso)
     speed: 900,              // m/s a velocità 1×

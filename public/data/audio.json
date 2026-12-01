@@ -224,5 +224,153 @@
       "https://it.wikipedia.org/wiki/Mostra_internazionale_dell'illustrazione_per_l'infanzia",
       "https://www.coneglianovaldobbiadene.it/"
     ]
+  },
+  {
+    "id": "itinerario-1-guia",
+    "itinerario": 1,
+    "titolo": "Guia",
+    "testo": "Guia, frazione di Valdobbiadene. Questo tratto di strada regala alcuni dei belvedere più ampi sulle colline, con una trama di vigneti quasi senza interruzioni. In primavera Guia e le altre frazioni ospitano le tradizionali mostre del vino.",
+    "u": 0.28607,
+    "v": 0.47371,
+    "raggio": 400,
+    "fonti": [
+      "https://www.coneglianovaldobbiadene.it/da-conegliano-a-valdobbiadene/",
+      "https://www.coneglianovaldobbiadene.it/soci/comune-di-valdobbiadene/10530/"
+    ]
+  },
+  {
+    "id": "itinerario-1-tarzo",
+    "itinerario": 1,
+    "titolo": "Tarzo",
+    "testo": "Tarzo, tra Arfanta e Corbanese. Sui pendii si riconoscono i ciglioni, i terrazzamenti erbosi che sostengono i filari: insieme ai cordoni collinari a hogback sono tra i motivi per cui queste colline sono patrimonio UNESCO. Da Fratta lo sguardo scende sui laghi di Revine.",
+    "u": 0.62615,
+    "v": 0.20726,
+    "raggio": 400,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Colline_del_Prosecco_di_Conegliano_e_Valdobbiadene",
+      "https://www.coneglianovaldobbiadene.it/da-conegliano-a-valdobbiadene/"
+    ]
+  },
+  {
+    "id": "itinerario-1-ogliano",
+    "itinerario": 1,
+    "titolo": "Ogliano",
+    "testo": "Ogliano, frazione di Conegliano sui colli tra la città e Vittorio Veneto. Le sue Rive sono tra i vigneti più rinomati della zona, e dalla collina di San Gallo si apre un ampio panorama sui terrazzamenti vitati.",
+    "u": 0.7589,
+    "v": 0.40455,
+    "raggio": 400,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Ogliano",
+      "https://www.coneglianovaldobbiadene.it/"
+    ]
+  },
+  {
+    "id": "itinerario-1-refrontolo",
+    "itinerario": 1,
+    "titolo": "Refrontolo",
+    "testo": "Refrontolo, nel cuore della zona del Prosecco Superiore. Nella valle del Lierza si nasconde il Molinetto della Croda: costruito nel 1630 sulla roccia, che in veneto si chiama croda, ha macinato fino al 1953 ed è stato restaurato.",
+    "u": 0.57891,
+    "v": 0.40496,
+    "raggio": 400,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Molinetto_della_Croda",
+      "https://www.italia.it/it",
+      "https://www.coneglianovaldobbiadene.it/soci/comune-di-refrontolo/10522/"
+    ]
+  },
+  {
+    "id": "itinerario-1-solighetto",
+    "itinerario": 1,
+    "titolo": "Solighetto",
+    "testo": "Solighetto: la settecentesca Villa Brandolini, con il suo parco e gli stucchi di gusto veneziano, è la sede del Consorzio di tutela del Conegliano Valdobbiadene Prosecco e ospita un museo dedicato al soprano Toti Dal Monte.",
+    "u": 0.50182,
+    "v": 0.45157,
+    "raggio": 400,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Villa_Brandolini_d'Adda",
+      "https://www.coneglianovaldobbiadene.it/da-conegliano-a-valdobbiadene/",
+      "https://www.coneglianovaldobbiadene.it/soci/comune-di-pieve-di-soligo/10521/"
+    ]
+  },
+  {
+    "id": "itinerario-1-farra-di-soligo",
+    "itinerario": 1,
+    "titolo": "Farra di Soligo",
+    "testo": "Farra di Soligo: sulle colline si alzano le Torri di Credazzo, tre torri unite da una cinta di mura, resto di un antico castello dei da Camino. Poco lontano, la chiesetta di San Lorenzo faceva parte dello stesso feudo.",
+    "u": 0.41545,
+    "v": 0.49462,
+    "raggio": 400,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Torri_di_Credazzo",
+      "https://www.italia.it/it",
+      "https://www.coneglianovaldobbiadene.it/soci/comune-di-farra-di-soligo/10517/"
+    ]
+  },
+  {
+    "id": "itinerario-1-col-san-martino",
+    "itinerario": 1,
+    "titolo": "Col San Martino",
+    "testo": "Col San Martino: in cima al colle sorge la chiesetta di San Vigilio, di origine medievale, che custodisce affreschi del Quattrocento. Da lassù la vista spazia sulla pianura fino al Piave.",
+    "u": 0.34219,
+    "v": 0.54146,
+    "raggio": 400,
+    "fonti": [
+      "https://www.italia.it/it",
+      "https://it.wikipedia.org/wiki/Col_San_Martino",
+      "https://www.coneglianovaldobbiadene.it/soci/comune-di-farra-di-soligo/10517/"
+    ]
+  },
+  {
+    "id": "itinerario-1-colbertaldo",
+    "itinerario": 1,
+    "titolo": "Colbertaldo",
+    "testo": "Colbertaldo: fin qui il paesaggio è disegnato da piccoli coni collinari, chiamati poeticamente chiocciole, punteggiati dalle antiche casére dove i contadini ripongono ancora fieno e attrezzi.",
+    "u": 0.26466,
+    "v": 0.61324,
+    "raggio": 400,
+    "fonti": [
+      "https://www.coneglianovaldobbiadene.it/da-conegliano-a-valdobbiadene/"
+    ]
+  },
+  {
+    "id": "itinerario-1-valdobbiadene",
+    "itinerario": 1,
+    "titolo": "Valdobbiadene",
+    "testo": "Valdobbiadene, l'altra capitale del Prosecco Superiore e terra del Cartizze. Nell'Ottocento era un centro della seta: Villa dei Cedri, che prende il nome dal grande cedro del Libano del suo parco, nacque come filatoio e oggi ospita il Museo dell'Opificio da Seta.",
+    "u": 0.19336,
+    "v": 0.50704,
+    "raggio": 400,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Villa_dei_Cedri_(Valdobbiadene)",
+      "https://www.italia.it/it",
+      "https://www.coneglianovaldobbiadene.it/museo-dellopificio-da-seta/"
+    ]
+  },
+  {
+    "id": "itinerario-2-miane",
+    "itinerario": 2,
+    "titolo": "Miane",
+    "testo": "Miane, ai piedi delle Prealpi Trevigiane. Il nome deriverebbe da Aemilius, un veterano romano. Dalla sua antica pieve di Santa Maria dipendevano le cappelle di Combai, Campea e Premaor.",
+    "u": 0.35359,
+    "v": 0.33092,
+    "raggio": 400,
+    "fonti": [
+      "https://www.coneglianovaldobbiadene.it/soci/comune-di-miane/10520/",
+      "https://it.wikipedia.org/wiki/Valmareno"
+    ]
+  },
+  {
+    "id": "itinerario-2-tovena",
+    "itinerario": 2,
+    "titolo": "Tovena e il Passo San Boldo",
+    "testo": "Tovena, ai piedi del Passo San Boldo. Da qui sale la Strada dei cento giorni, con tornanti in galleria scavati nella roccia, completata a tempo di record nel 1918, durante la Prima guerra mondiale.",
+    "u": 0.51623,
+    "v": 0.19851,
+    "raggio": 400,
+    "fonti": [
+      "https://it.wikipedia.org/wiki/Strada_statale_635_del_Passo_di_San_Boldo",
+      "https://www.italia.it/it",
+      "https://www.visittreviso.it/"
+    ]
   }
 ]
