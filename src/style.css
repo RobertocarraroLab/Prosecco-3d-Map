@@ -306,13 +306,26 @@ body.picking #scene { cursor: crosshair; }
 
 /* commento audio del volo (testo sempre a schermo) */
 #caption {
-  position: fixed; left: 50%; bottom: 120px; transform: translateX(-50%); z-index: 8; width: min(620px, calc(100vw - 32px));
+  position: fixed; left: 50%; bottom: calc(var(--fb-h, 90px) + 30px); transform: translateX(-50%); z-index: 9; width: min(620px, calc(100vw - 32px));
+  max-height: calc(100vh - var(--fb-h, 90px) - 130px); overflow-y: auto;
   padding: 14px 18px; background: rgba(38,52,59,.92); color: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.25);
 }
 #caption[hidden] { display: none; }
 #caption b { display: block; font-size: 14px; margin-bottom: 4px; color: #d9e8b8; }
 #caption p { margin: 0; font-size: 15px; line-height: 1.45; }
-@media (max-width: 640px) { #caption { bottom: 150px; } }
+@media (max-width: 640px) {
+  #caption { bottom: calc(var(--fb-h, 160px) + 18px); padding: 10px 14px; max-height: 34vh; }
+  #caption b { font-size: 13px; }
+  #caption p { font-size: 14px; line-height: 1.4; }
+}
+/* smartphone in orizzontale: foto a destra, testo a sinistra, senza sovrapporsi */
+@media (max-height: 520px) and (orientation: landscape) {
+  #caption { left: 16px; transform: none; width: calc(62vw - 24px); bottom: calc(var(--fb-h, 80px) + 14px);
+    max-height: calc(100vh - var(--fb-h, 80px) - 90px); padding: 9px 13px; }
+  #caption p { font-size: 13.5px; line-height: 1.35; }
+  #flightgallery { width: 34vw; top: 64px; max-height: calc(100vh - var(--fb-h, 80px) - 80px); }
+  #flightgallery img, #flightgallery[data-n] img { max-height: calc(100vh - var(--fb-h, 80px) - 140px); }
+}
 
 /* Volo: finestra con le immagini del tratto sorvolato */
 #flightgallery {

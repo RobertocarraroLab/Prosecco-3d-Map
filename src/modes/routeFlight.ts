@@ -22,6 +22,13 @@ export interface FlightImage { id: string; titolo: string; file: string; crediti
 
 type Speaker = { speak(text: string): Promise<void>; stop(): void };
 
+/** Dizionario di pronuncia (public/data/pronuncia.json): parola → grafia con l'accento, usata solo dalla voce. */
+let pronuncia: [RegExp, string][] = [];
+fetch('./data/pronuncia.json').then((r) => (r.ok ? r.json() : {})).then((d: Record<string, string>) => {
+  pronuncia = Object.entries(d).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [new RegExp(`\\b${k}\\b`, 'g'), v]);
+}).catch(() => {});
+const perVoce = (text: string) => pronuncia.reduce((t, [re, v]) => t.replace(re, v), text);
+
 /** Frasi brevi: alcuni browser interrompono le letture lunghe e una frase per volta suona più naturale. */
 function sentences(text: string): string[] {
   return text.match(/[^.!?;]+[.!?;]*/g)?.map((x) => x.trim()).filter(Boolean) ?? [text];
@@ -62,7 +69,7 @@ async function makeSpeaker(): Promise<Speaker | null> {
     if (tts) {
       return {
         // una frase per riga: intonazione più curata e pause naturali tra le frasi
-        speak: (text) => tts.speak(sentences(text).map((t) => ({ text: t })), { language: 'it', voice: CONFIG.flight.voice, rate: CONFIG.flight.voiceRate }).then(() => undefined),
+        speak: (text) => tts.speak(sentences(perVoce(text)).map((t) => ({ text: t })), { language: 'it', voice: CONFIG.flight.voice, rate: CONFIG.flight.voiceRate }).then(() => undefined),
         stop: () => { tts.stop().catch(() => {}); },
       };
     }
@@ -75,7 +82,7 @@ async function makeSpeaker(): Promise<Speaker | null> {
       const my = ++token;
       speechSynthesis.cancel();
       const voice = bestItalianVoice();
-      for (const part of sentences(text)) {
+      for (const part of sentences(perVoce(text))) {
         if (my !== token) return;
         await new Promise<void>((res, rej) => {
           const u = new SpeechSynthesisUtterance(part);
@@ -158,6 +165,12 @@ export class RouteFlight {
         <select>${CONFIG.flight.speeds.map((v) => `<option value="${v}"${v === 1 ? ' selected' : ''}>${v}×</option>`).join('')}</select>
       </label>
       <button class="pill exit">${t('exitFlight')}</button>`;
+    // il testo del commento sta sempre sopra la barra, qualunque sia la sua altezza (su smartphone va a capo)
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => {
+        if (!this.bar.hidden) document.documentElement.style.setProperty('--fb-h', `${this.bar.offsetHeight}px`);
+      }).observe(this.bar);
+    }
     document.body.append(this.caption, this.gallery, this.bar);
     this.q('.play').addEventListener('click', () => this.toggle());
     this.q('.exit').addEventListener('click', () => this.onExit());

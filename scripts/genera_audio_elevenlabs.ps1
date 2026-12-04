@@ -11,12 +11,18 @@
     powershell -ExecutionPolicy Bypass -File scripts\genera_audio_elevenlabs.ps1 -ElencoVoci
     powershell -ExecutionPolicy Bypass -File scripts\genera_audio_elevenlabs.ps1 -VoiceId <ID della voce>
     powershell -ExecutionPolicy Bypass -File scripts\genera_audio_elevenlabs.ps1 -VoiceId <ID> -Solo itinerario-1-saccol
+    powershell -ExecutionPolicy Bypass -File scripts\genera_audio_elevenlabs.ps1 -VoiceId <ID> -Contiene "Valdobbiadene,Saccol"
+
+  Pronuncia: in public\data\pronuncia.json metti la parola e la grafia con l'accento
+  (es. "Valdobbiadene": "Valdobbiàdene"). La voce legge la grafia accentata, i sottotitoli restano normali.
+  Con -Contiene rigeneri solo i commenti che contengono quelle parole.
 #>
 param(
   [string]$VoiceId = '',
   [string]$Modello = 'eleven_multilingual_v2',
   [double]$Velocita = 0.95,
   [string]$Solo = '',
+  [string]$Contiene = '',
   [switch]$ElencoVoci,
   [switch]$Force
 )
@@ -49,6 +55,13 @@ if (-not $VoiceId) { $VoiceId = Read-Host 'ID della voce ElevenLabs da usare' }
 
 # --- testi ---
 $json = Get-Content -Raw -Encoding UTF8 (Join-Path $root 'public\data\audio.json') | ConvertFrom-Json
+$dizFile = Join-Path $root 'public\data\pronuncia.json'
+$diz = @{}
+if (Test-Path $dizFile) {
+  (Get-Content -Raw -Encoding UTF8 $dizFile | ConvertFrom-Json).PSObject.Properties |
+    Where-Object { -not $_.Name.StartsWith('_') } | ForEach-Object { $diz[$_.Name] = $_.Value }
+}
+$parole = @($Contiene -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 $out = Join-Path $root 'public\audio'
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 
@@ -56,11 +69,20 @@ $fatti = 0; $saltati = 0; $caratteri = 0
 foreach ($a in $json) {
   if (-not $a.testo) { continue }
   if ($Solo -and $a.id -ne $Solo) { continue }
+  $sceltoPerParola = $false
+  if ($parole.Count) {
+    $trovata = $parole | Where-Object { $a.testo -match ('\b' + [regex]::Escape($_) + '\b') }
+    if (-not $trovata) { continue }
+    $sceltoPerParola = $true
+  }
   $file = Join-Path $out ($a.id + '.mp3')
-  if ((Test-Path $file) -and -not $Force) { $saltati++; continue }
+  if ((Test-Path $file) -and -not $Force -and -not $sceltoPerParola -and -not $Solo) { $saltati++; continue }
+
+  $testo = $a.testo
+  foreach ($k in $diz.Keys) { $testo = [regex]::Replace($testo, '\b' + [regex]::Escape($k) + '\b', $diz[$k]) }
 
   $body = @{
-    text           = $a.testo
+    text           = $testo
     model_id       = $Modello
     voice_settings = @{ stability = 0.5; similarity_boost = 0.75; style = 0.15; use_speaker_boost = $true; speed = $Velocita }
   } | ConvertTo-Json -Depth 4
@@ -70,7 +92,7 @@ foreach ($a in $json) {
   try {
     Invoke-WebRequest -Uri "$api/text-to-speech/$($VoiceId)?output_format=mp3_44100_128" -Method Post `
       -Headers $headers -ContentType 'application/json; charset=utf-8' -Body $bytes -OutFile $file -UseBasicParsing
-    $fatti++; $caratteri += $a.testo.Length
+    $fatti++; $caratteri += $testo.Length
     Write-Host ' ok'
   } catch {
     Write-Host ' ERRORE'
