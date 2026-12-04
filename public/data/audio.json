@@ -12,7 +12,8 @@
       "https://it.wikipedia.org/wiki/Colline_del_Prosecco_di_Conegliano_e_Valdobbiadene",
       "https://www.italia.it/it",
       "https://www.coneglianovaldobbiadene.it/"
-    ]
+    ],
+    "file": "audio/benvenuto-itinerario-1.mp3"
   },
   {
     "id": "benvenuto-itinerario-2",
@@ -27,7 +28,8 @@
       "https://www.italia.it/it",
       "https://www.visittreviso.it/",
       "https://www.coneglianovaldobbiadene.it/"
-    ]
+    ],
+    "file": "audio/benvenuto-itinerario-2.mp3"
   },
   {
     "id": "benvenuto-itinerario-3",
@@ -42,7 +44,8 @@
       "https://it.wikipedia.org/wiki/Collalto_(Susegana)",
       "https://www.coneglianovaldobbiadene.it/il-feudo-dei-collalto/",
       "https://www.visittreviso.it/"
-    ]
+    ],
+    "file": "audio/benvenuto-itinerario-3.mp3"
   },
   {
     "id": "benvenuto-itinerario-4",
@@ -57,7 +60,8 @@
       "https://it.wikipedia.org/wiki/Colli_di_Conegliano",
       "https://www.coneglianovaldobbiadene.it/il-torchiato-di-fregona/",
       "https://www.coneglianovaldobbiadene.it/i-vini/"
-    ]
+    ],
+    "file": "audio/benvenuto-itinerario-4.mp3"
   },
   {
     "id": "itinerario-1-saccol",
@@ -71,7 +75,8 @@
       "https://it.wikipedia.org/wiki/Prosecco",
       "https://www.italia.it/it",
       "https://www.coneglianovaldobbiadene.it/"
-    ]
+    ],
+    "file": "audio/itinerario-1-saccol.mp3"
   },
   {
     "id": "itinerario-1-rolle",
@@ -84,7 +89,8 @@
     "fonti": [
       "https://it.wikipedia.org/wiki/Rolle_(Cison_di_Valmarino)",
       "https://www.italia.it/it"
-    ]
+    ],
+    "file": "audio/itinerario-1-rolle.mp3"
   },
   {
     "id": "itinerario-1-conegliano",
@@ -98,7 +104,8 @@
       "https://it.wikipedia.org/wiki/Conegliano",
       "https://it.wikipedia.org/wiki/Scuola_enologica_di_Conegliano",
       "https://www.coneglianovaldobbiadene.it/"
-    ]
+    ],
+    "file": "audio/itinerario-1-conegliano.mp3"
   },
   {
     "id": "itinerario-1-san-pietro-di-feletto",
@@ -112,7 +119,8 @@
       "https://it.wikipedia.org/wiki/Pieve_di_San_Pietro_di_Feletto",
       "https://www.italia.it/it",
       "https://www.coneglianovaldobbiadene.it/"
-    ]
+    ],
+    "file": "audio/itinerario-1-san-pietro-di-feletto.mp3"
   },
   {
     "id": "itinerario-2-combai",
@@ -126,7 +134,8 @@
       "https://it.wikipedia.org/wiki/Combai",
       "https://www.italia.it/it",
       "https://www.coneglianovaldobbiadene.it/"
-    ]
+    ],
+    "file": "audio/itinerario-2-combai.mp3"
   },
   {
     "id": "itinerario-2-follina",
@@ -139,7 +148,8 @@
     "fonti": [
       "https://it.wikipedia.org/wiki/Abbazia_di_Follina",
       "https://www.italia.it/it"
-    ]
+    ],
+    "file": "audio/itinerario-2-follina.mp3"
   },
   {
     "id": "itinerario-2-cison-di-valmarino",
@@ -154,7 +164,8 @@
       "https://www.italia.it/it",
       "https://www.visittreviso.it/",
       "https://www.coneglianovaldobbiadene.it/"
-    ]
+    ],
+    "file": "audio/itinerario-2-cison-di-valmarino.mp3"
   },
   {
     "id": "itinerario-2-lago",
@@ -167,7 +178,8 @@
     "fonti": [
       "https://it.wikipedia.org/wiki/Laghi_di_Revine",
       "https://www.italia.it/it"
-    ]
+    ],
+    "file": "audio/itinerario-2-lago.mp3"
   },
   {
     "id": "itinerario-2-vittorio-veneto",
@@ -182,7 +194,8 @@
       "https://www.visittreviso.it/",
       "https://www.coneglianovaldobbiadene.it/",
       "https://www.italia.it/it"
-    ]
+    ],
+    "file": "audio/itinerario-2-vittorio-veneto.mp3"
   },
   {
     "id": "itinerario-3-collalto",
@@ -195,7 +208,8 @@
     "fonti": [
       "https://it.wikipedia.org/wiki/Collalto_(Susegana)",
       "https://www.coneglianovaldobbiadene.it/il-feudo-dei-collalto/"
-    ]
+    ],
+    "file": "audio/itinerario-3-collalto.mp3"
   },
   {
     "id": "itinerario-3-susegana",
@@ -210,7 +224,8 @@
       "https://www.italia.it/it",
       "https://www.visittreviso.it/",
       "https://www.coneglianovaldobbiadene.it/il-feudo-dei-collalto/"
-    ]
+    ],
+    "file": "audio/itinerario-3-susegana.mp3"
   },
   {
     "id": "itinerario-4-sarmede",
@@ -223,7 +238,8 @@
     "fonti": [
       "https://it.wikipedia.org/wiki/Mostra_internazionale_dell'illustrazione_per_l'infanzia",
       "https://www.coneglianovaldobbiadene.it/"
-    ]
+    ],
+    "file": "audio/itinerario-4-sarmede.mp3"
   },
   {
     "id": "itinerario-1-guia",
@@ -236,7 +252,8 @@
     "fonti": [
       "https://www.coneglianovaldobbiadene.it/da-conegliano-a-valdobbiadene/",
       "https://www.coneglianovaldobbiadene.it/soci/comune-di-valdobbiadene/10530/"
-    ]
+    ],
+    "file": "audio/itinerario-1-guia.mp3"
   },
   {
     "id": "itinerario-1-tarzo",
@@ -249,7 +266,8 @@
     "fonti": [
       "https://it.wikipedia.org/wiki/Colline_del_Prosecco_di_Conegliano_e_Valdobbiadene",
       "https://www.coneglianovaldobbiadene.it/da-conegliano-a-valdobbiadene/"
-    ]
+    ],
+    "file": "audio/itinerario-1-tarzo.mp3"
   },
   {
     "id": "itinerario-1-ogliano",
@@ -262,7 +280,8 @@
     "fonti": [
       "https://it.wikipedia.org/wiki/Ogliano",
       "https://www.coneglianovaldobbiadene.it/"
-    ]
+    ],
+    "file": "audio/itinerario-1-ogliano.mp3"
   },
   {
     "id": "itinerario-1-refrontolo",
@@ -276,7 +295,8 @@
       "https://it.wikipedia.org/wiki/Molinetto_della_Croda",
       "https://www.italia.it/it",
       "https://www.coneglianovaldobbiadene.it/soci/comune-di-refrontolo/10522/"
-    ]
+    ],
+    "file": "audio/itinerario-1-refrontolo.mp3"
   },
   {
     "id": "itinerario-1-solighetto",
@@ -290,7 +310,8 @@
       "https://it.wikipedia.org/wiki/Villa_Brandolini_d'Adda",
       "https://www.coneglianovaldobbiadene.it/da-conegliano-a-valdobbiadene/",
       "https://www.coneglianovaldobbiadene.it/soci/comune-di-pieve-di-soligo/10521/"
-    ]
+    ],
+    "file": "audio/itinerario-1-solighetto.mp3"
   },
   {
     "id": "itinerario-1-farra-di-soligo",
@@ -304,7 +325,8 @@
       "https://it.wikipedia.org/wiki/Torri_di_Credazzo",
       "https://www.italia.it/it",
       "https://www.coneglianovaldobbiadene.it/soci/comune-di-farra-di-soligo/10517/"
-    ]
+    ],
+    "file": "audio/itinerario-1-farra-di-soligo.mp3"
   },
   {
     "id": "itinerario-1-col-san-martino",
@@ -318,7 +340,8 @@
       "https://www.italia.it/it",
       "https://it.wikipedia.org/wiki/Col_San_Martino",
       "https://www.coneglianovaldobbiadene.it/soci/comune-di-farra-di-soligo/10517/"
-    ]
+    ],
+    "file": "audio/itinerario-1-col-san-martino.mp3"
   },
   {
     "id": "itinerario-1-colbertaldo",
@@ -330,7 +353,8 @@
     "raggio": 400,
     "fonti": [
       "https://www.coneglianovaldobbiadene.it/da-conegliano-a-valdobbiadene/"
-    ]
+    ],
+    "file": "audio/itinerario-1-colbertaldo.mp3"
   },
   {
     "id": "itinerario-1-valdobbiadene",
@@ -344,7 +368,8 @@
       "https://it.wikipedia.org/wiki/Villa_dei_Cedri_(Valdobbiadene)",
       "https://www.italia.it/it",
       "https://www.coneglianovaldobbiadene.it/museo-dellopificio-da-seta/"
-    ]
+    ],
+    "file": "audio/itinerario-1-valdobbiadene.mp3"
   },
   {
     "id": "itinerario-2-miane",
@@ -357,7 +382,8 @@
     "fonti": [
       "https://www.coneglianovaldobbiadene.it/soci/comune-di-miane/10520/",
       "https://it.wikipedia.org/wiki/Valmareno"
-    ]
+    ],
+    "file": "audio/itinerario-2-miane.mp3"
   },
   {
     "id": "itinerario-2-tovena",
@@ -371,6 +397,7 @@
       "https://it.wikipedia.org/wiki/Strada_statale_635_del_Passo_di_San_Boldo",
       "https://www.italia.it/it",
       "https://www.visittreviso.it/"
-    ]
+    ],
+    "file": "audio/itinerario-2-tovena.mp3"
   }
 ]
