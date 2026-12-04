@@ -17,6 +17,8 @@ import { PoiCard } from './ui/poiCard';
 import { t } from './ui/i18n';
 import { mergeById, ClaudeDbStore, type Store, type Overrides } from './data/store';
 import { Editor, type GiocoRec, type Settings } from './admin/editor';
+import { GameHost, type GameData } from './games/host';
+import { makeSpeaker } from './modes/routeFlight';
 import './style.css';
 
 const canvas = document.getElementById('scene') as HTMLCanvasElement;
@@ -166,7 +168,7 @@ nav.innerHTML = `<div class="seg" role="group">
 const topbar = new TopBar();
 topbar.onFly = (id) => navigate(`itinerario-${id}`);
 topbar.onToggle = (id, v) => routes.setVisible(id, v);
-topbar.onGame = () => { /* i giochi verranno collegati qui quando saranno realizzati */ };
+topbar.onGame = (g) => startGame(g.id);
 const markRoute = (id: number | null) => topbar.mark(id);
 if (CONFIG.firstPerson.enabled) document.getElementById('nav-slot')!.replaceWith(nav);
 else document.getElementById('nav-slot')!.replaceWith(topbar.el);
@@ -222,7 +224,30 @@ function startFlight(id: number) {
   markRoute(id);
   flight.start(it, camera);
 }
-flight.onExit = () => goAerial(false);
+// uscendo dal volo o alla fine dell'itinerario si torna alla veduta d'insieme
+flight.onExit = () => { goAerial(true); setHash(''); };
+flight.onEnd = () => flight.onExit();
+
+// ---------- giochi ----------
+let gameSpeaker: ReturnType<typeof makeSpeaker> | null = null;
+const games = new GameHost({
+  camera, controls, scene, monuments, routes, flight,
+  content: () => content,
+  flyTo: (p, t, d) => { if (mode !== 'aerea') setMode('aerea'); flyTo(p, t, d); },
+  goAerial: (full) => goAerial(full),
+  startFlight: (id) => startFlight(id),
+  openContent: (c) => openContent(c),
+  hideCard: () => { card.hide(); labels.focusId = null; },
+  speak: (text) => { gameSpeaker ??= makeSpeaker(); gameSpeaker.then((s) => s?.speak(text).catch(() => {})); },
+  stopSpeak: () => { gameSpeaker?.then((s) => s?.stop()); },
+});
+function startGame(id: string) {
+  const g = (giochi as unknown as GameData[]).find((x) => x.id === id);
+  if (!g) return;
+  if (intro) endIntro(true);
+  routes.finishReveal();
+  games.start(g);
+}
 // immagini da mostrare nella finestra del volo: quelle sul percorso, nel punto a cui sono collegate
 flight.getImages = () => content.items.filter((i) => i.c.tipo === 'immagine').map((i) => ({ id: i.c.id, titolo: i.c.titolo, file: i.c.file, crediti: i.c.diritti, pos: i.anchor }));
 flight.onImage = (id) => { const c = content.items.find((i) => i.c.id === id)?.c; if (c) openContent(c); };
@@ -273,6 +298,7 @@ function navigate(k: string, fromHash = false) {
   if (!go) return;
   if (intro) endIntro(true);
   routes.finishReveal();
+  if (games.active) games.exit();
   go();
   if (!fromHash) setHash(k);
 }
@@ -321,7 +347,7 @@ function rebuild() {
     onToggleRoute: (id, v) => routes.setVisible(id, v),
     onFly: (id) => navigate(`itinerario-${id}`),
     onOverview: () => { card.hide(); labels.focusId = null; goAerial(true); setHash(''); },
-    onGame: () => { /* i giochi verranno collegati qui quando saranno realizzati */ },
+    onGame: (g) => startGame(g.id),
   });
   if (openKey) { const p = pois.find((q) => q.key === openKey); if (p) card.show(p); else card.hide(); }
   editor?.refresh();
@@ -423,6 +449,7 @@ canvas.addEventListener('pointerup', (e) => {
     if (hp) { const uv = map.toUV(hp.point.x, hp.point.z); marker.position.copy(hp.point); marker.visible = true; setTimeout(() => (marker.visible = debug), 2500); endPick(uv); }
     return;
   }
+  if (games.active && games.pick(ndc)) return;
   const picked = content.group.visible ? content.pick(ndc, camera) : null;
   if (picked) { openContent(picked); return; }
   if (mode !== 'aerea') return;
@@ -520,10 +547,12 @@ renderer.setAnimationLoop(() => {
     controls.update();
     // niente zoom eccessivo: la camera resta sempre almeno a CONFIG.aerial.minHeight sopra il terreno
     const g = H(camera.position.x, camera.position.z);
-    if (g !== null && camera.position.y < g + CONFIG.aerial.minHeight) camera.position.y = g + CONFIG.aerial.minHeight;
+    const minH = games.minHeight ?? CONFIG.aerial.minHeight;
+    if (g !== null && camera.position.y < g + minH) camera.position.y = g + minH;
   }
   fp.update(dt, camera);
   flight.update(dt, camera);
+  games.update(dt);
   updateNear(dt);
   monuments.boost = mode === 'volo' ? CONFIG.flight.monumentBoost : 1;
   monuments.update(camera);
@@ -549,7 +578,7 @@ if (import.meta.env.VITE_EXPORT) {
     };
   });
 }
-Object.assign(window as any, { plastico, camera, controls, scene, routes, monuments, openContent, flyTo, navigate, fp, flight, setMode });
+Object.assign(window as any, { games, startGame, plastico, camera, controls, scene, routes, monuments, openContent, flyTo, navigate, fp, flight, setMode });
 Object.defineProperties(window, {
   labels: { get: () => labels }, content: { get: () => content }, pois: { get: () => pois }, contenuti: { get: () => contenuti },
 });

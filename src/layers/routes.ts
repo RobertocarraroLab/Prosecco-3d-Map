@@ -223,6 +223,10 @@ export class RoutesLayer {
     if (this.reveal) this.updateReveal(0);
   }
 
+  /** Linee aggiunte da altri moduli (es. i giochi): stesso spessore variabile delle linee degli itinerari. */
+  addMaterial(m: LineMaterial) { m.resolution.set(innerWidth, innerHeight); this.materials.push(m); }
+  removeMaterial(m: LineMaterial) { this.materials = this.materials.filter((x) => x !== m); }
+
   resize(w: number, h: number) { for (const m of this.materials) m.resolution.set(w, h); }
 
   /**

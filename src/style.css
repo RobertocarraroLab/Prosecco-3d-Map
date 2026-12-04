@@ -313,16 +313,11 @@ body.picking #scene { cursor: crosshair; }
 #caption[hidden] { display: none; }
 #caption b { display: block; font-size: 14px; margin-bottom: 4px; color: #d9e8b8; }
 #caption p { margin: 0; font-size: 15px; line-height: 1.45; }
-@media (max-width: 640px) {
-  #caption { bottom: calc(var(--fb-h, 160px) + 18px); padding: 10px 14px; max-height: 34vh; }
-  #caption b { font-size: 13px; }
-  #caption p { font-size: 14px; line-height: 1.4; }
-}
+/* smartphone: solo il parlato, senza il riquadro di testo (lascia libera la mappa) */
+@media (max-width: 640px) { #caption { display: none !important; } }
 /* smartphone in orizzontale: foto a destra, testo a sinistra, senza sovrapporsi */
 @media (max-height: 520px) and (orientation: landscape) {
-  #caption { left: 16px; transform: none; width: calc(62vw - 24px); bottom: calc(var(--fb-h, 80px) + 14px);
-    max-height: calc(100vh - var(--fb-h, 80px) - 90px); padding: 9px 13px; }
-  #caption p { font-size: 13.5px; line-height: 1.35; }
+  #caption { display: none !important; }
   #flightgallery { width: 34vw; top: 64px; max-height: calc(100vh - var(--fb-h, 80px) - 80px); }
   #flightgallery img, #flightgallery[data-n] img { max-height: calc(100vh - var(--fb-h, 80px) - 140px); }
 }
@@ -382,3 +377,104 @@ body.picking #scene { cursor: crosshair; }
 /* foto non trascinabili né selezionabili */
 img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 #flightgallery figcaption small { display: block; font-weight: 400; font-size: 11px; color: #6b7a80; margin-top: 2px; }
+
+/* ---------- giochi ---------- */
+#game[hidden] { display: none; }
+#game { --gold: #f2b134; --glass: rgba(26,32,36,.92); font-family: inherit; }
+#game .g-hud {
+  position: fixed; top: 84px; left: 50%; transform: translateX(-50%); z-index: 12; display: flex; align-items: center; gap: 14px;
+  padding: 8px 8px 8px 18px; background: var(--glass); color: #fff; border-radius: 999px; box-shadow: 0 8px 26px rgba(0,0,0,.35);
+  border: 1px solid rgba(242,177,52,.35); max-width: calc(100vw - 24px);
+}
+#game .g-left { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+#game .g-title { font-weight: 800; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#game .g-dots { display: flex; gap: 4px; flex-wrap: wrap; }
+#game .g-dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.22); }
+#game .g-dots i.on { background: var(--gold); }
+#game .g-dots i.now { background: #fff; box-shadow: 0 0 0 2px rgba(242,177,52,.6); }
+#game .g-score { font-size: 13px; color: #cfd8dc; white-space: nowrap; }
+#game .g-score b { font-size: 22px; color: #fff; font-variant-numeric: tabular-nums; }
+#game .g-exit { width: 36px; height: 36px; min-height: 0; padding: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; }
+#game .g-btn {
+  min-height: 42px; padding: 0 16px; border: 0; border-radius: 12px; font: 600 14px inherit; font-family: inherit; cursor: pointer;
+  background: rgba(255,255,255,.12); color: #fff; transition: transform .1s, background .2s;
+}
+#game .g-btn:active { transform: scale(.97); }
+#game .g-btn.primary { background: var(--gold); color: #1c2226; }
+#game .g-btn.ghost { background: transparent; border: 1px solid rgba(255,255,255,.3); }
+#game .g-card {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 12; width: min(560px, calc(100vw - 24px));
+  max-height: calc(100vh - 200px); overflow-y: auto; padding: 16px 18px; background: var(--glass); color: #fff; border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.08);
+}
+#game .g-card[hidden] { display: none; }
+#game .g-card.pop { animation: gpop .35s ease; }
+@keyframes gpop { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
+#game .g-kicker { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+#game h3 { margin: 0 0 10px; font-size: 17px; line-height: 1.35; }
+#game p { margin: 0 0 10px; font-size: 14px; line-height: 1.45; color: #dfe6e9; }
+#game .g-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 6px; }
+#game .g-helps { justify-content: flex-start; }
+#game .g-hint:empty { display: none; }
+#game .g-hint { padding: 8px 10px; border-left: 3px solid var(--gold); background: rgba(242,177,52,.08); border-radius: 6px; }
+#game .g-tip { font-size: 12.5px; color: #9fb0b7; }
+#game .g-answers { display: grid; gap: 8px; margin-bottom: 8px; }
+#game .g-answer { text-align: left; min-height: 46px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
+#game .g-answer:hover { background: rgba(242,177,52,.16); }
+#game .g-answer.ok { background: #3f8f4f; border-color: #6fcf7f; }
+#game .g-answer.ko { background: #8f3f3f; border-color: #cf6f6f; opacity: .7; animation: gshake .35s; }
+@keyframes gshake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+#game .g-reveal { width: 100%; max-height: 32vh; object-fit: cover; border-radius: 12px; margin-bottom: 10px; cursor: zoom-in; }
+#game .g-screen { position: fixed; inset: 0; z-index: 13; display: grid; place-items: center; padding: 16px; background: rgba(12,16,18,.55); backdrop-filter: blur(3px); }
+#game .g-screen[hidden] { display: none; }
+#game .g-panel {
+  width: min(560px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; padding: 24px; border-radius: 22px; text-align: center;
+  background: linear-gradient(160deg, #263036, #171d21); color: #fff; border: 1px solid rgba(242,177,52,.4); box-shadow: 0 20px 50px rgba(0,0,0,.5);
+}
+#game .g-panel h2 { margin: 4px 0 12px; font-size: 26px; letter-spacing: .02em; }
+#game .g-sub { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+#game .g-cover { width: 100%; max-height: 180px; object-fit: cover; border-radius: 14px; margin-bottom: 12px; }
+#game .g-best { margin: 8px 0 14px; font-size: 13px; color: var(--gold); }
+#game .g-label { margin: 14px 0 8px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #9fb0b7; }
+#game .g-panel > .g-btn.primary { margin-top: 10px; min-width: 180px; min-height: 48px; font-size: 16px; }
+#game .g-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; text-align: left; }
+#game .g-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px; min-height: 64px; height: auto; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); }
+#game .g-choice img { width: 100%; height: 84px; object-fit: cover; border-radius: 8px; }
+#game .g-choice b { font-size: 14px; line-height: 1.25; }
+#game .g-choice span { font-size: 12px; color: #9fb0b7; font-weight: 500; }
+#game .g-choice.done { opacity: .55; cursor: default; }
+#game .g-choice.done span { color: #6fcf7f; }
+#game .g-swatch { width: 26px; height: 6px; border-radius: 3px; }
+#game .g-levels { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+#game .g-levels .on { background: var(--gold); color: #1c2226; }
+#game .g-badge { font-size: 64px; line-height: 1; margin: 10px 0 0; }
+#game .g-final { font-size: 18px; color: #fff; }
+#game .g-toast {
+  position: fixed; top: 150px; left: 50%; transform: translate(-50%, -10px); z-index: 14; padding: 10px 18px; border-radius: 999px;
+  font-weight: 700; font-size: 15px; color: #fff; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+}
+#game .g-toast.show { opacity: 1; transform: translate(-50%, 0); }
+#game .g-toast.ok { background: #3f8f4f; }
+#game .g-toast.ko { background: #a34545; }
+@media (max-width: 640px) {
+  #game .g-hud { top: 76px; gap: 10px; padding-left: 14px; }
+  #game .g-title { font-size: 12px; max-width: 42vw; }
+  #game .g-card { bottom: 12px; padding: 12px 14px; max-height: 46vh; }
+  #game h3 { font-size: 15px; }
+  #game .g-panel { padding: 18px; }
+  #game .g-panel h2 { font-size: 22px; }
+  #game .g-choices { grid-template-columns: 1fr 1fr; }
+  #game .g-toast { top: 132px; }
+}
+/* nel gioco "Route Rider" la scheda della domanda sta sopra la barra del volo */
+body:has(#flightbar:not([hidden])) #game .g-card { bottom: calc(var(--fb-h, 90px) + 30px); }
+#editor .game-texts h4 { margin: 14px 0 6px; }
+#editor .game-item { border: 1px solid #d5dde1; border-radius: 8px; padding: 6px 10px; margin: 6px 0; background: #fafbfc; }
+#editor .game-item summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+#editor .game-obj .fixed { display: block; color: #6b7a80; font-size: 12px; margin: 4px 0; }
+/* Monument Master: su schermi larghi la scheda sta di lato, il monumento resta visibile */
+@media (min-width: 900px) {
+  #game.g-side .g-card { left: auto; right: 24px; transform: none; width: 400px; bottom: 24px; }
+  #game.g-side .g-card.pop { animation: gpops .35s ease; }
+}
+@keyframes gpops { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }

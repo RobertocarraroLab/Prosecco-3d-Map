@@ -62,7 +62,7 @@ async function browserVoices(): Promise<void> {
 }
 
 /** Sintesi vocale: voce Claude dove la pagina la offre, altrimenti la migliore voce italiana del browser; il testo resta a schermo. */
-async function makeSpeaker(): Promise<Speaker | null> {
+export async function makeSpeaker(): Promise<Speaker | null> {
   const c = (window as any).claude;
   try {
     const tts = c?.use ? await Promise.race([c.use('tts'), new Promise((r) => setTimeout(() => r(null), 5000))]) as any : null;
@@ -134,6 +134,18 @@ export class RouteFlight {
   /** Sfera colorata nel punto inquadrato dalla camera (sostituisce quella che fa avanti e indietro). */
   marker = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.MeshStandardMaterial({ roughness: 0.35 }));
   onExit: () => void = () => {};
+  /** Chiamata quando finisce il commento di una tappa (usata dai giochi per le domande). */
+  onStageEnd: (id: string) => void = () => {};
+  /** Chiamata a fine itinerario, quando l'ultimo commento è terminato. */
+  onEnd: () => void = () => {};
+  private endTimer = 0;
+  private currentId: string | null = null;
+  /** Posizione lungo il percorso (m) e lunghezza totale. */
+  get position() { return this.s; }
+  get total() { return this.length; }
+  /** Ferma il movimento senza chiudere il volo (es. per una domanda del gioco). */
+  hold() { this.playing = false; this.renderButton(); }
+  release() { this.playing = true; this.music.start(); this.renderButton(); }
 
   constructor(
     public audioData: AudioPoint[], private map: MapFrame,
@@ -247,6 +259,7 @@ export class RouteFlight {
   }
 
   private stopAudio() {
+    this.currentId = null;
     if (this.audio) { this.audio.pause(); this.audio = null; }
     if (this.speaking) { this.speaking = false; this.speaker.then((s) => s?.stop()); }
     this.caption.hidden = true;
@@ -254,13 +267,17 @@ export class RouteFlight {
   }
 
   private resumeAfterAudio() {
+    const id = this.currentId;
+    this.currentId = null;
     this.audio = null;
     this.speaking = false;
     this.caption.hidden = true;
     this.music.duck(false);
+    if (id) this.onStageEnd(id);
   }
 
   private async playAudio(a: AudioPoint) {
+    this.currentId = a.id;
     this.music.duck(true);
     this.caption.replaceChildren();
     const b = document.createElement('b'); b.textContent = a.titolo;
@@ -351,8 +368,13 @@ export class RouteFlight {
         this.s = this.length; this.playing = false; this.renderButton();
         this.q('.status').textContent = t('routeEnd');
         if (!this.audio && !this.speaking) this.music.stop();
+        this.endTimer = 0.001;
       }
     }
+    if (this.endTimer > 0 && !this.playing) {
+      if (!this.audio && !this.speaking) this.endTimer += dt;
+      if (this.endTimer > 2) { this.endTimer = 0; this.onEnd(); return; }
+    } else this.endTimer = 0;
     this.q<HTMLInputElement>('.progress').value = String(Math.round((this.s / this.length) * 1000));
 
     // camera alta, arretrata rispetto al punto e rivolta verso di esso a circa 45°

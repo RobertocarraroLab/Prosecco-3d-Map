@@ -39,6 +39,8 @@ interface Item {
  */
 export class ContentLayer {
   items: Item[] = [];
+  /** Giochi: icone evidenziate (id del contenuto → ingrandimento); restano visibili anche da lontano. */
+  emphasis = new Map<string, number>();
   group = new THREE.Group();
   private ray = new THREE.Raycaster();
   private tmp = new THREE.Vector3();
@@ -167,7 +169,8 @@ export class ContentLayer {
       const a = it.anchor();
       const d = camera.position.distanceTo(a);
       const limit = it.c.distanza_attivazione ?? C.activationDistance;
-      const want = it.c.sempre_visibile || d <= limit ? 1 : 0;
+      const em = this.emphasis.get(it.c.id);
+      const want = em || it.c.sempre_visibile || d <= limit ? 1 : 0;
       it.shown = THREE.MathUtils.clamp(it.shown + (want ? dt : -dt) / C.fadeSeconds, 0, 1);
       it.obj.visible = it.shown > 0.01;
       if (!it.obj.visible) continue;
@@ -199,7 +202,7 @@ export class ContentLayer {
         (it.stem.material as THREE.LineBasicMaterial).opacity = it.shown * 0.9;
       } else {
         const s = it.obj as THREE.Sprite;
-        const hgt = iconPx * mpp;
+        const hgt = iconPx * mpp * (em ?? 1);
         s.position.copy(base);
         s.scale.set(hgt * s.userData.aspect, hgt, 1);
         s.material.opacity = it.shown;

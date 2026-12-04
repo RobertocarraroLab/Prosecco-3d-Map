@@ -1,1 +1,503 @@
-[]
+[
+  {
+    "id": "hidden-hills-quest",
+    "tipo": "caccia",
+    "avatar": "drone",
+    "abilitato": true,
+    "titolo": "Hidden Hills Quest",
+    "sottotitolo": "Caccia ai tesori · Esplorazione · Scoperta · Ricompense",
+    "descrizione": "Pilota il drone sopra le Colline del Prosecco. Ogni indizio nasconde un luogo: tra i punti che pulsano sulla mappa, tocca quello giusto per sbloccare il tesoro e l'indizio successivo.",
+    "tappe": [
+      {
+        "contenuto": "castello-di-conegliano",
+        "indizio": "Sul colle che domina la città natale del pittore Cima, una torre guarda la pianura da secoli. È il simbolo della città: trovala.",
+        "rivelazione": "Il Castello di Conegliano: dal colle si abbraccia la città, con la Contrada Granda e i suoi palazzi affrescati."
+      },
+      {
+        "contenuto": "santa-maria-di-follina",
+        "indizio": "Monaci vestiti di bianco costruirono qui un chiostro nel 1268, in un paese dove l'acqua faceva girare le macchine della lana.",
+        "rivelazione": "L'abbazia cistercense di Santa Maria di Follina: chiostro romanico e basilica gotica completata nel 1335."
+      },
+      {
+        "contenuto": "castelbrando-in-cison-di-valmarino",
+        "indizio": "Per tre secoli una famiglia di conti governò la valle da uno sperone di roccia, sopra uno dei borghi più belli d'Italia.",
+        "rivelazione": "CastelBrando, a Cison di Valmarino: per tre secoli residenza dei conti Brandolini."
+      },
+      {
+        "contenuto": "lago-di-revine-livelet",
+        "indizio": "Tra due laghi, capanne costruite sull'acqua raccontano come si viveva dal Neolitico all'età del Bronzo.",
+        "rivelazione": "Il parco archeologico del Livelet, ai laghi di Revine: tre palafitte ricostruite sulla base dei ritrovamenti."
+      },
+      {
+        "contenuto": "mulino-di-refrontolo",
+        "indizio": "Nella valle del Lierza una ruota ha girato sulla roccia dal Seicento fino al 1953. In veneto la roccia si chiama croda.",
+        "rivelazione": "Il Molinetto della Croda, a Refrontolo: costruito nel 1630 e restaurato mantenendo intatta la struttura."
+      },
+      {
+        "contenuto": "castello-di-san-salvatore-in-susegana",
+        "indizio": "Una doppia cinta di mura occupa tutta la cima di un colle: è la residenza che i conti di Collalto vollero all'inizio del Trecento.",
+        "rivelazione": "Il Castello di San Salvatore, a Susegana: uno dei complessi fortificati più vasti d'Italia, restaurato dopo la Grande Guerra."
+      },
+      {
+        "contenuto": "villa-dei-cedri-in-valdobbiadene",
+        "indizio": "Un grande albero venuto dal Libano dà il nome a una villa che fu filatoio della seta, nella capitale del Cartizze.",
+        "rivelazione": "Villa dei Cedri, a Valdobbiadene: oggi ospita il Museo dell'Opificio da Seta."
+      }
+    ]
+  },
+  {
+    "id": "route-rider",
+    "tipo": "itinerario",
+    "avatar": "bici",
+    "abilitato": true,
+    "titolo": "Route Rider",
+    "sottotitolo": "Completa l'itinerario · Percorsi · Progressione",
+    "descrizione": "Sali in sella e percorri un itinerario. Ascolta il racconto di ogni tappa e rispondi alla domanda per ripartire: il percorso si colora d'oro man mano che lo completi.",
+    "percorsi": [
+      {
+        "itinerario": 2,
+        "tappe": [
+          {
+            "audio": "itinerario-2-combai",
+            "domanda": "Quale prodotto IGP si festeggia ogni autunno a Combai?",
+            "risposte": [
+              "Il Marrone di Combai",
+              "Il formaggio Montasio",
+              "Il radicchio rosso"
+            ],
+            "corretta": 0,
+            "spiegazione": "Combai è la terra del Marrone di Combai IGP, tra castagneti e vigneti."
+          },
+          {
+            "audio": "itinerario-2-miane",
+            "domanda": "Da chi deriverebbe il nome di Miane?",
+            "risposte": [
+              "Da un veterano romano, Aemilius",
+              "Da un vescovo medievale",
+              "Da un torrente delle Prealpi"
+            ],
+            "corretta": 0,
+            "spiegazione": "Il nome deriverebbe da Aemilius, un veterano romano."
+          },
+          {
+            "audio": "itinerario-2-follina",
+            "domanda": "Quale ordine monastico costruì l'abbazia di Follina?",
+            "risposte": [
+              "I Cistercensi",
+              "I Francescani",
+              "I Gesuiti"
+            ],
+            "corretta": 0,
+            "spiegazione": "Santa Maria di Follina è un'abbazia cistercense, con il chiostro del Duecento."
+          },
+          {
+            "audio": "itinerario-2-cison-di-valmarino",
+            "domanda": "Quale famiglia visse per tre secoli a CastelBrando?",
+            "risposte": [
+              "I conti Brandolini",
+              "I conti di Collalto",
+              "I da Camino"
+            ],
+            "corretta": 0,
+            "spiegazione": "CastelBrando fu per tre secoli la residenza dei conti Brandolini."
+          },
+          {
+            "audio": "itinerario-2-tovena",
+            "domanda": "Come si chiama la strada che sale al Passo San Boldo?",
+            "risposte": [
+              "La Strada dei cento giorni",
+              "La Strada del vino",
+              "La Via dei mulini"
+            ],
+            "corretta": 0,
+            "spiegazione": "Fu completata a tempo di record nel 1918: per questo si chiama Strada dei cento giorni."
+          },
+          {
+            "audio": "itinerario-2-lago",
+            "domanda": "Che cosa ricostruisce il parco archeologico del Livelet?",
+            "risposte": [
+              "Tre palafitte preistoriche",
+              "Un accampamento romano",
+              "Un castello medievale"
+            ],
+            "corretta": 0,
+            "spiegazione": "Le tre palafitte raccontano la vita dal Neolitico all'età del Bronzo."
+          },
+          {
+            "audio": "itinerario-2-vittorio-veneto",
+            "domanda": "In che anno Ceneda e Serravalle si unirono, dando vita a Vittorio?",
+            "risposte": [
+              "1866",
+              "1918",
+              "1797"
+            ],
+            "corretta": 0,
+            "spiegazione": "Nel 1866, quando il Veneto entrò nel Regno d'Italia, con il nome di Vittorio in onore del re."
+          }
+        ]
+      },
+      {
+        "itinerario": 1,
+        "tappe": [
+          {
+            "audio": "itinerario-1-saccol",
+            "domanda": "Come si chiama la piccola collina più pregiata del Prosecco Superiore, attorno a Saccol?",
+            "risposte": [
+              "Cartizze",
+              "Montello",
+              "Col Visentin"
+            ],
+            "corretta": 0,
+            "spiegazione": "Il Cartizze è un cru di poco più di cento ettari."
+          },
+          {
+            "audio": "itinerario-1-guia",
+            "domanda": "Che cosa ospitano in primavera Guia e le altre frazioni di Valdobbiadene?",
+            "risposte": [
+              "Le mostre del vino",
+              "Una regata sul Piave",
+              "Il carnevale"
+            ],
+            "corretta": 0,
+            "spiegazione": "In primavera le frazioni di Valdobbiadene ospitano le tradizionali mostre del vino."
+          },
+          {
+            "audio": "itinerario-1-rolle",
+            "domanda": "Rolle è stato il primo borgo d'Italia tutelato da quale ente?",
+            "risposte": [
+              "Il FAI",
+              "L'UNESCO",
+              "Il Touring Club"
+            ],
+            "corretta": 0,
+            "spiegazione": "Nel 2004 Rolle è stato il primo borgo posto sotto la tutela del FAI."
+          },
+          {
+            "audio": "itinerario-1-tarzo",
+            "domanda": "Come si chiamano i terrazzamenti erbosi che sostengono i filari?",
+            "risposte": [
+              "Ciglioni",
+              "Marogne",
+              "Lunette"
+            ],
+            "corretta": 0,
+            "spiegazione": "I ciglioni sono uno dei tratti del paesaggio patrimonio UNESCO."
+          },
+          {
+            "audio": "itinerario-1-ogliano",
+            "domanda": "Come si chiamano i vigneti più ripidi e rinomati di frazioni come Ogliano?",
+            "risposte": [
+              "Rive",
+              "Terrazze",
+              "Prese"
+            ],
+            "corretta": 0,
+            "spiegazione": "Le Rive sono i vigneti in pendenza delle singole frazioni."
+          },
+          {
+            "audio": "itinerario-1-conegliano",
+            "domanda": "In che anno nacque a Conegliano la prima Scuola Enologica d'Italia?",
+            "risposte": [
+              "1876",
+              "1918",
+              "1755"
+            ],
+            "corretta": 0,
+            "spiegazione": "La Scuola Enologica fu fondata nel 1876."
+          },
+          {
+            "audio": "itinerario-1-san-pietro-di-feletto",
+            "domanda": "Quale raro affresco si trova nel portico della pieve di San Pietro di Feletto?",
+            "risposte": [
+              "Il Cristo della Domenica",
+              "L'Ultima cena",
+              "La Pala di Castelfranco"
+            ],
+            "corretta": 0,
+            "spiegazione": "Il Cristo della Domenica è un raro soggetto medievale."
+          },
+          {
+            "audio": "itinerario-1-refrontolo",
+            "domanda": "Che cosa significa croda, nel nome del Molinetto della Croda?",
+            "risposte": [
+              "Roccia",
+              "Ruota",
+              "Acqua"
+            ],
+            "corretta": 0,
+            "spiegazione": "Croda in veneto significa roccia: il mulino poggia proprio sulla roccia."
+          },
+          {
+            "audio": "itinerario-1-solighetto",
+            "domanda": "Quale ente ha sede nella settecentesca Villa Brandolini?",
+            "risposte": [
+              "Il Consorzio di tutela del Prosecco Conegliano Valdobbiadene",
+              "Il Comune di Treviso",
+              "L'Università di Padova"
+            ],
+            "corretta": 0,
+            "spiegazione": "La villa è sede del Consorzio e ospita un museo dedicato a Toti Dal Monte."
+          },
+          {
+            "audio": "itinerario-1-farra-di-soligo",
+            "domanda": "Di quale famiglia erano le Torri di Credazzo?",
+            "risposte": [
+              "I da Camino",
+              "I Brandolini",
+              "I Collalto"
+            ],
+            "corretta": 0,
+            "spiegazione": "Sono i resti di un antico castello dei conti da Camino."
+          },
+          {
+            "audio": "itinerario-1-col-san-martino",
+            "domanda": "Quale chiesetta sorge in cima al colle di Col San Martino?",
+            "risposte": [
+              "San Vigilio",
+              "San Gallo",
+              "San Lorenzo"
+            ],
+            "corretta": 0,
+            "spiegazione": "Da San Vigilio la vista arriva fino al Piave."
+          },
+          {
+            "audio": "itinerario-1-colbertaldo",
+            "domanda": "Come sono chiamati poeticamente i piccoli coni collinari di Colbertaldo?",
+            "risposte": [
+              "Chiocciole",
+              "Panettoni",
+              "Onde"
+            ],
+            "corretta": 0,
+            "spiegazione": "Le chiocciole sono punteggiate dalle antiche casére."
+          },
+          {
+            "audio": "itinerario-1-valdobbiadene",
+            "domanda": "Quale attività si svolgeva a Villa dei Cedri nell'Ottocento?",
+            "risposte": [
+              "La filatura della seta",
+              "La lavorazione del ferro",
+              "La stampa dei libri"
+            ],
+            "corretta": 0,
+            "spiegazione": "Villa dei Cedri nacque come filatoio: oggi ospita il Museo dell'Opificio da Seta."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "monument-master",
+    "tipo": "monumenti",
+    "avatar": "drone",
+    "abilitato": true,
+    "titolo": "Monument Master",
+    "sottotitolo": "Manipola i monumenti · Storia · Arte · Territorio",
+    "descrizione": "Scegli un monumento: il drone ti porta vicino al modello 3D ingrandito. Ruotalo, osservalo, usa foto, testi e audioguida per rispondere. Risposte giuste al primo colpo e livello di difficoltà alzano il punteggio.",
+    "monumenti": [
+      {
+        "nome": "castello conegliano",
+        "titolo": "Castello di Conegliano",
+        "contenuto": "castello-di-conegliano",
+        "domande": [
+          {
+            "domanda": "Quale pittore del Rinascimento è nato a Conegliano?",
+            "risposte": [
+              "Cima da Conegliano",
+              "Tiziano",
+              "Giorgione",
+              "Antonio Canova"
+            ],
+            "corretta": 0,
+            "aiuto": "Nel Duomo di Conegliano si trova la sua Sacra Conversazione."
+          },
+          {
+            "domanda": "Come si chiama la via principale della città, con i palazzi affrescati?",
+            "risposte": [
+              "Contrada Granda",
+              "Strada Nova",
+              "Via dei Mulini",
+              "Calle Larga"
+            ],
+            "corretta": 0,
+            "aiuto": "Sotto il colle del Castello scende la Contrada Granda, oggi via XX Settembre."
+          }
+        ]
+      },
+      {
+        "nome": "abbazia di follina",
+        "titolo": "Abbazia di Santa Maria di Follina",
+        "contenuto": "santa-maria-di-follina",
+        "domande": [
+          {
+            "domanda": "Quale ordine monastico costruì l'abbazia?",
+            "risposte": [
+              "I Cistercensi",
+              "I Benedettini di Cluny",
+              "I Francescani",
+              "I Gesuiti"
+            ],
+            "corretta": 0,
+            "aiuto": "È un'abbazia cistercense, con chiostro romanico e chiesa gotica."
+          },
+          {
+            "domanda": "In che anno fu completata la basilica gotica?",
+            "risposte": [
+              "1335",
+              "1110",
+              "1518",
+              "1866"
+            ],
+            "corretta": 0,
+            "aiuto": "Il chiostro è datato 1268; la chiesa fu terminata qualche decennio dopo."
+          }
+        ]
+      },
+      {
+        "nome": "castello di san salvatore",
+        "titolo": "Castello di San Salvatore",
+        "contenuto": "castello-di-san-salvatore-in-susegana",
+        "domande": [
+          {
+            "domanda": "Quale famiglia fece costruire il castello?",
+            "risposte": [
+              "I conti di Collalto",
+              "I Brandolini",
+              "I da Camino",
+              "I Papadopoli"
+            ],
+            "corretta": 0,
+            "aiuto": "All'inizio del Trecento Rambaldo VIII di Collalto lo volle come residenza della sua corte."
+          },
+          {
+            "domanda": "Che cosa rende riconoscibile il castello? Ruota il modello per osservarlo.",
+            "risposte": [
+              "Una doppia cinta di mura sulla cima del colle",
+              "Un fossato pieno d'acqua",
+              "Una torre pendente",
+              "Un faro sul tetto"
+            ],
+            "corretta": 0,
+            "aiuto": "Le mura occupano, con un doppio giro, tutta la sommità del colle."
+          }
+        ]
+      },
+      {
+        "nome": "col san martino",
+        "titolo": "Chiesetta di San Vigilio",
+        "contenuto": "san-vigilio-in-col-san-martino",
+        "domande": [
+          {
+            "domanda": "Dove sorge la chiesetta di San Vigilio?",
+            "risposte": [
+              "In cima al colle sopra Col San Martino",
+              "In riva al Piave",
+              "Nel centro di Conegliano",
+              "Su un'isola del lago di Revine"
+            ],
+            "corretta": 0,
+            "aiuto": "Domina il borgo e tutta la vallata."
+          },
+          {
+            "domanda": "Fino a quale fiume arriva la vista dal colle di San Vigilio?",
+            "risposte": [
+              "Il Piave",
+              "L'Adige",
+              "Il Brenta",
+              "Il Po"
+            ],
+            "corretta": 0,
+            "aiuto": "Dal colle lo sguardo arriva fino al Piave e oltre."
+          }
+        ]
+      },
+      {
+        "nome": "serravalle vittorio veneto",
+        "titolo": "Serravalle, Vittorio Veneto",
+        "contenuto": "vittorio-veneto-centro-storico-di-serravalle",
+        "domande": [
+          {
+            "domanda": "In che anno Serravalle e Ceneda si unirono in un solo comune?",
+            "risposte": [
+              "1866",
+              "1918",
+              "1797",
+              "1945"
+            ],
+            "corretta": 0,
+            "aiuto": "Dall'unione nacque Vittorio, in onore del re Vittorio Emanuele II."
+          },
+          {
+            "domanda": "A chi è dedicata la piazza principale di Serravalle?",
+            "risposte": [
+              "All'umanista Marcantonio Flaminio",
+              "A Giuseppe Garibaldi",
+              "A Cima da Conegliano",
+              "A Vittorio Emanuele II"
+            ],
+            "corretta": 0,
+            "aiuto": "Su piazza Flaminio si affacciano la Loggia e palazzi di interesse artistico."
+          }
+        ]
+      },
+      {
+        "nome": "parco archeologico di livelet",
+        "titolo": "Parco archeologico del Livelet",
+        "contenuto": "lago-di-revine-livelet",
+        "domande": [
+          {
+            "domanda": "Quante palafitte sono state ricostruite al Livelet?",
+            "risposte": [
+              "Tre",
+              "Una",
+              "Sette",
+              "Dodici"
+            ],
+            "corretta": 0,
+            "aiuto": "Le ricostruzioni si basano sui ritrovamenti del sito tra i due laghi."
+          },
+          {
+            "domanda": "Quale periodo raccontano le palafitte?",
+            "risposte": [
+              "Dal Neolitico all'età del Bronzo",
+              "L'epoca romana",
+              "Il Medioevo",
+              "Il Rinascimento"
+            ],
+            "corretta": 0,
+            "aiuto": "Mostrano la vita quotidiana della preistoria recente."
+          }
+        ]
+      },
+      {
+        "nome": "campanile roganzuolo",
+        "titolo": "Campanile di Castello Roganzuolo",
+        "contenuto": "torre-roganzuolo",
+        "domande": [
+          {
+            "domanda": "Quale grande pittore è legato alla chiesa di Castello Roganzuolo?",
+            "risposte": [
+              "Tiziano",
+              "Caravaggio",
+              "Tintoretto",
+              "Raffaello"
+            ],
+            "corretta": 0,
+            "aiuto": "Nella chiesa è conservato un trittico di Tiziano."
+          },
+          {
+            "domanda": "In quale comune si trova Castello Roganzuolo?",
+            "risposte": [
+              "San Fior",
+              "Susegana",
+              "Tarzo",
+              "Follina"
+            ],
+            "corretta": 0,
+            "aiuto": "Castello Roganzuolo è una frazione di San Fior."
+          }
+        ]
+      }
+    ]
+  }
+]

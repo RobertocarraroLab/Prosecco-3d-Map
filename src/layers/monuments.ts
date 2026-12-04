@@ -15,6 +15,8 @@ export class MonumentsLayer {
   items: Scaled[] = [];
   /** Ingrandimento extra di tutti i monumenti (es. durante il volo lungo un itinerario). */
   boost = 1;
+  /** Giochi: ingrandimento di singoli monumenti (nome → fattore). */
+  emphasis = new Map<string, number>();
 
   constructor(list: Monumento[], parent: THREE.Object3D, getHeight: (x: number, z: number) => number | null, map?: MapFrame) {
     for (const m of list) {
@@ -69,7 +71,7 @@ export class MonumentsLayer {
   update(camera: THREE.Camera) {
     for (const it of this.items) {
       const d = camera.position.distanceTo(it.pivot.position);
-      const target = THREE.MathUtils.clamp(d / CONFIG.monuments.farDistance, it.natural, 1) * it.factor * this.boost;
+      const target = THREE.MathUtils.clamp(d / CONFIG.monuments.farDistance, it.natural, 1) * it.factor * this.boost * (this.emphasis.get(it.m.nome) ?? 1);
       // transizione morbida
       const s = THREE.MathUtils.lerp(it.pivot.scale.x, target, 0.2);
       it.pivot.scale.setScalar(s);

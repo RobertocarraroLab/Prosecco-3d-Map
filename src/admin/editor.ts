@@ -6,7 +6,7 @@ import type { AudioPoint } from '../modes/routeFlight';
 import { slug, capitalize } from '../app/pois';
 import { processImage, process360 } from './media';
 
-export interface GiocoRec { id: string; titolo: string; tipo?: string; testi?: string; immagine?: string; abilitato: boolean; }
+export interface GiocoRec { id: string; titolo: string; tipo?: string; testi?: string; immagine?: string | null; abilitato: boolean; sottotitolo?: string; descrizione?: string; [k: string]: any; }
 export interface Settings { [k: string]: number | undefined; }
 
 export interface EditorDeps {
@@ -367,23 +367,34 @@ export class Editor {
   }
 
   private formGioco(g: GiocoRec | null) {
-    const titolo = h('input', { value: g?.titolo ?? '' }) as HTMLInputElement;
-    const tipo = h('select', {}, ...['quiz', 'caccia al tesoro', 'memory'].map((t) => h('option', { value: t, text: t }))) as HTMLSelectElement;
-    tipo.value = g?.tipo ?? 'quiz';
-    const testi = h('textarea', { rows: 6, value: g?.testi ?? '' }) as HTMLTextAreaElement;
+    if (!g) {
+      this.form('Nuovo gioco', [h('p', { class: 'note', text: 'I giochi sono predefiniti e generati dai contenuti della mappa: qui puoi modificarne testi e immagini e scegliere quali abilitare.' })],
+        async () => { throw new Error('i giochi sono predefiniti: apri un gioco dell\u2019elenco per modificarlo'); });
+      return;
+    }
+    const titolo = h('input', { value: g.titolo ?? '' }) as HTMLInputElement;
+    const sotto = h('input', { value: g.sottotitolo ?? '' }) as HTMLInputElement;
+    const descr = h('textarea', { rows: 3, value: g.descrizione ?? '' }) as HTMLTextAreaElement;
     const img = h('input', { type: 'file', accept: 'image/*' }) as HTMLInputElement;
-    const ab = h('input', { type: 'checkbox', checked: g?.abilitato ?? false }) as HTMLInputElement;
-    this.form(g ? g.titolo : 'Nuovo gioco', [
-      field('Titolo', titolo), field('Tipo', tipo), field('Testi (domande, indizi…)', testi), field('Immagine', img),
+    const ab = h('input', { type: 'checkbox', checked: g.abilitato ?? false }) as HTMLInputElement;
+    // testi del gioco (indizi, domande, risposte…): la struttura e i luoghi collegati non si cambiano
+    const key = ['tappe', 'percorsi', 'monumenti'].find((k) => Array.isArray(g[k]));
+    const ed = key ? gameTextEditor(g[key]) : null;
+    this.form(g.titolo, [
+      h('p', { class: 'note', text: `Tipo di gioco: ${g.tipo ?? '—'}. La meccanica non si modifica; testi e immagini sì.` }),
+      field('Titolo', titolo), field('Sottotitolo', sotto), field('Descrizione', descr), field('Immagine di copertina', img),
       h('label', { class: 'check' }, ab, h('span', { text: 'Abilitato nel menu Game' })),
+      ...(ed ? [h('div', { class: 'game-texts' }, h('h4', { text: 'Testi del gioco' }), ed.el)] : []),
     ], async () => {
       if (!titolo.value.trim()) throw new Error('manca il titolo');
-      let immagine = g?.immagine ?? null;
+      let immagine = g.immagine ?? null;
       const f = img.files?.[0];
       if (f) { const r = await processImage(f); immagine = await this.d.store.upload(r.preview, 'gioco.webp'); }
-      const id = g?.id ?? uniqueId(titolo.value, new Set(this.d.data().giochi.map((x) => x.id)));
-      await this.save('giochi', id, { titolo: titolo.value.trim(), tipo: tipo.value, testi: testi.value, immagine, abilitato: ab.checked });
-    }, g ? () => this.d.store.remove('giochi', g.id) : undefined);
+      const rec: Record<string, any> = { ...g, titolo: titolo.value.trim(), sottotitolo: sotto.value.trim(), descrizione: descr.value.trim(), immagine, abilitato: ab.checked };
+      delete rec.id;
+      if (key && ed) rec[key] = ed.get();
+      await this.save('giochi', g.id, rec);
+    });
   }
 
   // ---------- Parametri ----------
@@ -429,4 +440,53 @@ export function draftFromUrl(u: string): Record<string, any> {
     return { ...base, tipo: 'pdf', titolo: name, fonte: host, diritti: null };
   }
   return { ...base, tipo: 'link', titolo: host, fonte: host, diritti: null };
+}
+
+// ---------- editor dei testi dei giochi ----------
+const GAME_LABELS: Record<string, string> = {
+  indizio: 'Indizio', rivelazione: 'Testo del tesoro sbloccato', domanda: 'Domanda', risposte: 'Risposte (una per riga)',
+  corretta: 'Numero della risposta corretta', spiegazione: 'Spiegazione', aiuto: 'Aiuto (testo e audio)', titolo: 'Titolo',
+  domande: 'Domande', tappe: 'Tappe',
+};
+/** Campi che collegano il gioco alla mappa: si vedono ma non si cambiano. */
+const GAME_FIXED = new Set(['contenuto', 'audio', 'itinerario', 'nome', 'tipo']);
+
+function gameTextEditor(value: any): { el: HTMLElement; get(): any } {
+  if (Array.isArray(value) && value.every((v) => typeof v === 'string')) {
+    const ta = h('textarea', { rows: Math.max(3, value.length), value: value.join('\n') }) as HTMLTextAreaElement;
+    return { el: ta, get: () => ta.value.split('\n').map((x) => x.trim()).filter(Boolean) };
+  }
+  if (Array.isArray(value)) {
+    const parts = value.map((v, i) => {
+      const sub = gameTextEditor(v);
+      const name = v?.titolo || v?.contenuto || v?.audio || (v?.itinerario ? `Itinerario ${v.itinerario}` : '') || '';
+      return { sub, el: h('details', { class: 'game-item' }, h('summary', { text: `${i + 1}. ${name}` }), sub.el) };
+    });
+    return { el: h('div', { class: 'game-list' }, ...parts.map((p) => p.el)), get: () => parts.map((p) => p.sub.get()) };
+  }
+  if (value && typeof value === 'object') {
+    const getters: [string, () => any][] = [];
+    const els: HTMLElement[] = [];
+    for (const [k, v] of Object.entries(value)) {
+      if (GAME_FIXED.has(k)) { getters.push([k, () => v]); els.push(h('small', { class: 'fixed', text: `${k}: ${v}` })); continue; }
+      if (k === 'corretta' && typeof v === 'number') {
+        const inp = h('input', { type: 'number', min: 1, value: v + 1 }) as HTMLInputElement;
+        getters.push([k, () => Math.max(0, (+inp.value || 1) - 1)]);
+        els.push(field(GAME_LABELS[k], inp, 'Conta dall\u2019alto nella lista delle risposte (1 = la prima)'));
+        continue;
+      }
+      if (typeof v === 'string') {
+        const inp = (v.length > 50 ? h('textarea', { rows: 3, value: v }) : h('input', { value: v })) as HTMLInputElement;
+        getters.push([k, () => inp.value.trim()]);
+        els.push(field(GAME_LABELS[k] ?? k, inp));
+        continue;
+      }
+      if (typeof v === 'number' || typeof v === 'boolean' || v === null) { getters.push([k, () => v]); continue; }
+      const sub = gameTextEditor(v);
+      getters.push([k, sub.get]);
+      els.push(field(GAME_LABELS[k] ?? k, sub.el));
+    }
+    return { el: h('div', { class: 'game-obj' }, ...els), get: () => Object.fromEntries(getters.map(([k, g]) => [k, g()])) };
+  }
+  return { el: h('span'), get: () => value };
 }
