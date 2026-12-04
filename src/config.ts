@@ -43,7 +43,7 @@ export const CONFIG = {
   intro: { duration: 5, distance: 2.8, rotate: 0.7, enabled: true },  // s, moltiplicatore distanza, rad di rotazione
 
   // Texture del territorio: saturazione (1 = originale) e luminosità (1 = originale)
-  terrainLook: { saturation: 0.35, brightness: 0.66 },
+  terrainLook: { saturation: 0.65, brightness: 0.85 },
 
   aerial: {
     fov: 22,
