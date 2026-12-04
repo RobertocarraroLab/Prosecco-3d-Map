@@ -39,6 +39,12 @@ export const CONFIG = {
   baseNode: 'Basamento',
 
   // Veduta aerea da sud (assonometria simulata: prospettica a FOV stretto)
+  // Intro: la mappa arriva da lontano ruotando fino alla veduta iniziale
+  intro: { duration: 5, distance: 2.8, rotate: 0.7, enabled: true },  // s, moltiplicatore distanza, rad di rotazione
+
+  // Texture del territorio: saturazione (1 = originale) e luminosità (1 = originale)
+  terrainLook: { saturation: 0.35, brightness: 0.66 },
+
   aerial: {
     fov: 22,
     position: [0, 36000, 76000] as [number, number, number],
@@ -70,6 +76,7 @@ export const CONFIG = {
     sphereSpeed: 900,          // m/s lungo il percorso
     sphereScreenSize: 0.0014,  // raggio della sfera in proporzione alla distanza dalla camera (-75% rispetto alla prima versione)
     sphereMinRadius: 6,        // m: raggio minimo (vista ravvicinata)
+    reveal: { duration: 3.2, stagger: 0.7 },  // s: intro, ogni itinerario si disegna in 'duration', uno ogni 'stagger'
   },
 
   // FASE 4 – Monumenti: scala 1 = come nel modello (ingranditi). Avvicinandosi scendono fino a "naturale".
@@ -153,7 +160,7 @@ export const CONFIG = {
 
 
   colors: {
-    background: '#dfe7ec',
-    fog: '#dfe7ec',
+    background: '#2b2f33',
+    fog: '#2b2f33',
   },
 };

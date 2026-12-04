@@ -7,16 +7,16 @@
   color: var(--ink);
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: #dfe7ec; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2f33; }
 #scene { display: block; width: 100vw; height: 100vh; touch-action: none; }
 
 #loading {
   position: fixed; inset: 0; display: grid; place-content: center; gap: 12px;
-  background: #dfe7ec; text-align: center; transition: opacity .5s; z-index: 10;
+  background: #2b2f33; color: #e6eaec; text-align: center; transition: opacity .5s; z-index: 10;
 }
 #loading.done { opacity: 0; pointer-events: none; }
 #loading p { margin: 0; font-size: 15px; }
-.track { width: 240px; height: 6px; background: #c5d0d6; border-radius: 3px; overflow: hidden; }
+.track { width: 240px; height: 6px; background: #4a5157; border-radius: 3px; overflow: hidden; }
 #bar { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
 
 .top-left { position: fixed; top: 16px; left: 16px; display: flex; gap: 8px; z-index: 5; }
@@ -364,7 +364,6 @@ body.picking #scene { cursor: crosshair; }
 @media (max-width: 640px) {
   .topbar .pill span { font-size: 13px; }
   .topbar-panel { min-width: 0; }
-}
 }
 
 /* foto non trascinabili né selezionabili */

@@ -126,12 +126,16 @@ function paintWalls(tm: THREE.Mesh, b: THREE.Box3) {
     shader.uniforms.uMaxXZ = { value: new THREE.Vector2(b.max.x, b.max.z) };
     shader.uniforms.uEdge = { value: CONFIG.wallEdge };
     shader.uniforms.uWall = { value: new THREE.Color(CONFIG.wallColor) };
+    shader.uniforms.uSat = { value: CONFIG.terrainLook.saturation };
+    shader.uniforms.uBright = { value: CONFIG.terrainLook.brightness };
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;')
       .replace('#include <project_vertex>', '#include <project_vertex>\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;\nuniform vec2 uMinXZ; uniform vec2 uMaxXZ; uniform float uEdge; uniform vec3 uWall;')
+      .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;\nuniform vec2 uMinXZ; uniform vec2 uMaxXZ; uniform float uEdge; uniform vec3 uWall; uniform float uSat; uniform float uBright;')
       .replace('#include <map_fragment>', `#include <map_fragment>
+        float lum = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+        diffuseColor.rgb = mix(vec3(lum), diffuseColor.rgb, uSat) * uBright;
         float dEdge = min(min(vWPos.x - uMinXZ.x, uMaxXZ.x - vWPos.x), min(vWPos.z - uMinXZ.y, uMaxXZ.y - vWPos.z));
         if (dEdge < uEdge) diffuseColor.rgb = uWall;`);
   };

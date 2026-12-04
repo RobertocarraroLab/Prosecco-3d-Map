@@ -10,8 +10,10 @@ export interface ItinerarioData {
   catene: [number, number][][];   // tratti del percorso in coordinate u,v
 }
 
-interface Runner { curve: THREE.CatmullRomCurve3; length: number; s: number; dir: 1 | -1; mesh: THREE.Mesh; }
-export interface Itinerario { data: ItinerarioData; lines: THREE.Object3D[]; runner?: Runner; visible: boolean; }
+interface Runner { curve: THREE.CatmullRomCurve3; length: number; s: number; dir: 1 | -1; mesh: THREE.Mesh; drawing?: boolean; }
+/** Tratto disegnato: si svela progressivamente quando la sfera dell'intro passa fra s0 e s1 (metri lungo il percorso). */
+interface Piece { lines: Line2[]; cum: number[]; s0: number; s1: number; }
+export interface Itinerario { data: ItinerarioData; lines: THREE.Object3D[]; runner?: Runner; visible: boolean; pieces: Piece[]; }
 
 /**
  * FASE 3 – Itinerari animati.
@@ -42,12 +44,27 @@ export class RoutesLayer {
       const lineMat = this.lineMaterial(color, R.lineWidth, 1);
       const haloMat = this.lineMaterial(new THREE.Color('#ffffff'), R.lineWidth + 3, 1, true);
       const lines: THREE.Object3D[] = [];
-      let main: THREE.Vector3[] | null = null;
+      const pieces: Piece[] = [];
+      // percorso del volo: il tratto più lungo, nel verso del disegno, seguito dai tratti che ne proseguono la fine
+      const path = this.joinChains(d.catene, map);
+      const main = path.length >= 2 ? this.drape(path, map, getHeight) : null;
+      const mainCum = main ? this.cumulative(main) : [];
+      const sOf = (p: THREE.Vector3) => {
+        if (!main) return 0;
+        let best = 0, bd = Infinity;
+        for (let i = 0; i < main.length; i += 4) { const dd = (main[i].x - p.x) ** 2 + (main[i].z - p.z) ** 2; if (dd < bd) { bd = dd; best = i; } }
+        return mainCum[best];
+      };
 
       for (const chain of d.catene) {
-        const pts = this.drape(chain, map, getHeight);
+        let pts = this.drape(chain, map, getHeight);
         if (pts.length < 2) continue;
+        // ogni tratto è orientato come il percorso, così si disegna nella direzione della sfera
+        let s0 = sOf(pts[0]), s1 = sOf(pts[pts.length - 1]);
+        if (s1 < s0) { pts = pts.reverse(); [s0, s1] = [s1, s0]; }
+        const cum = this.cumulative(pts);
         const flat = pts.flatMap((p) => [p.x, p.y, p.z]);
+        const piece: Piece = { lines: [], cum, s0, s1: Math.max(s1, s0 + cum[cum.length - 1] * 0.3) };
         for (const [mat, order] of [[haloMat, 1], [lineMat, 2]] as const) {
           const geo = new LineGeometry();
           geo.setPositions(flat);
@@ -56,11 +73,10 @@ export class RoutesLayer {
           line.renderOrder = order;
           this.group.add(line);
           lines.push(line);
+          piece.lines.push(line);
         }
+        pieces.push(piece);
       }
-      // percorso del volo: il tratto più lungo, nel verso del disegno, seguito dai tratti che ne proseguono la fine
-      const path = this.joinChains(d.catene, map);
-      if (path.length >= 2) main = this.drape(path, map, getHeight);
 
       let runner: Runner | undefined;
       if (main) {
@@ -73,7 +89,7 @@ export class RoutesLayer {
         const length = curve.getLength();
         runner = { curve, length, s: Math.random() * length, dir: 1, mesh };
       }
-      this.itinerari.push({ data: d, lines, runner, visible: true });
+      this.itinerari.push({ data: d, lines, runner, visible: true, pieces });
     }
   }
 
@@ -133,12 +149,78 @@ export class RoutesLayer {
     return out;
   }
 
+  private cumulative(pts: THREE.Vector3[]) {
+    const c = [0];
+    for (let i = 1; i < pts.length; i++) c.push(c[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].z - pts[i - 1].z));
+    return c;
+  }
+
+  /** Intro: gli itinerari compaiono uno dopo l'altro, disegnati dalla loro sfera. */
+  private reveal: { t: number } | null = null;
+
+  /** Nasconde tutti i percorsi in attesa dell'intro. */
+  hideForReveal() {
+    this.reveal = { t: -1 };
+    for (const it of this.itinerari) this.applyReveal(it, 0);
+  }
+
+  startReveal() { if (this.reveal) this.reveal.t = 0; }
+
+  /** Interrompe l'intro e mostra subito tutto. */
+  finishReveal() {
+    if (!this.reveal) return;
+    this.reveal = null;
+    for (const it of this.itinerari) if (it.runner) it.runner.drawing = false;
+    for (const it of this.itinerari) this.applyReveal(it, Infinity);
+  }
+
+  get revealing() { return !!this.reveal; }
+
+  private applyReveal(it: Itinerario, sMax: number) {
+    for (const p of it.pieces) {
+      let n: number;
+      if (sMax >= p.s1) n = Infinity;
+      else if (sMax <= p.s0) n = 0;
+      else {
+        const target = ((sMax - p.s0) / (p.s1 - p.s0)) * p.cum[p.cum.length - 1];
+        n = p.cum.findIndex((c) => c > target);
+        if (n < 0) n = Infinity;
+      }
+      for (const l of p.lines) {
+        (l.geometry as LineGeometry).instanceCount = n;
+        l.visible = it.visible && n > 0;
+      }
+    }
+    if (it.runner) it.runner.mesh.visible = it.visible && sMax > 0;
+  }
+
+  private updateReveal(dt: number): boolean {
+    const R = this.reveal;
+    if (!R || R.t < 0) return !!R;
+    R.t += dt;
+    const { stagger, duration } = CONFIG.routes.reveal;
+    let done = true;
+    this.itinerari.forEach((it, i) => {
+      const k = THREE.MathUtils.clamp((R.t - i * stagger) / duration, 0, 1);
+      if (k < 1) done = false;
+      const e = 1 - (1 - k) ** 2;      // parte veloce e rallenta all'arrivo
+      const r = it.runner;
+      const sMax = k >= 1 ? Infinity : (r ? e * r.length : (k > 0 ? Infinity : 0));
+      this.applyReveal(it, sMax);
+      if (r) r.drawing = k < 1;
+      if (r && k > 0 && k < 1) { r.s = e * r.length; r.dir = 1; }
+    });
+    if (done) { this.reveal = null; for (const it of this.itinerari) if (it.runner) it.runner.drawing = false; }
+    return true;
+  }
+
   setVisible(id: number, v: boolean) {
     const it = this.itinerari.find((i) => i.data.id === id);
     if (!it) return;
     it.visible = v;
     for (const l of it.lines) l.visible = v;
     if (it.runner) it.runner.mesh.visible = v;
+    if (this.reveal) this.updateReveal(0);
   }
 
   resize(w: number, h: number) { for (const m of this.materials) m.resolution.set(w, h); }
@@ -157,11 +239,12 @@ export class RoutesLayer {
 
   update(dt: number, camera: THREE.Camera) {
     this.updateWidth(camera);
+    this.updateReveal(dt);
     const step = CONFIG.routes.sphereSpeed * dt;
     for (const it of this.itinerari) {
       const r = it.runner;
-      if (!it.visible || !r) continue;
-      r.s += step * r.dir;
+      if (!it.visible || !r || !r.mesh.visible) continue;
+      if (!r.drawing) r.s += step * r.dir;
       if (r.s >= r.length) { r.s = r.length; r.dir = -1; }
       if (r.s <= 0) { r.s = 0; r.dir = 1; }
       r.curve.getPointAt(r.s / r.length, r.mesh.position);

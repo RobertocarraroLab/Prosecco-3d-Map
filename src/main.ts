@@ -105,6 +105,44 @@ scene.add(flight.marker);
 const card = new PoiCard();
 loading.classList.add('done');
 
+// ---------- intro: la mappa arriva da lontano ruotando, poi gli itinerari si disegnano uno dopo l'altro ----------
+let intro: { t: number; from: THREE.Spherical; to: THREE.Spherical; target: THREE.Vector3 } | null = null;
+function startIntro() {
+  const I = CONFIG.intro;
+  const target = new THREE.Vector3(...CONFIG.aerial.target);
+  const to = new THREE.Spherical().setFromVector3(new THREE.Vector3(...CONFIG.aerial.position).sub(target));
+  const from = to.clone();
+  from.radius *= I.distance;
+  from.theta += I.rotate;
+  from.phi = Math.max(0.15, to.phi * 0.8);
+  intro = { t: 0, from, to, target };
+  controls.enabled = false;
+  routes.hideForReveal();
+}
+function endIntro(skipReveal = false) {
+  if (!intro) return;
+  intro = null;
+  controls.enabled = true;
+  if (skipReveal) routes.finishReveal(); else routes.startReveal();
+}
+function updateIntro(dt: number) {
+  if (!intro) return;
+  intro.t = Math.min(1, intro.t + dt / CONFIG.intro.duration);
+  const k = 1 - (1 - intro.t) ** 3;                       // arrivo morbido
+  const a = intro.from, b = intro.to;
+  const sph = new THREE.Spherical(
+    a.radius * (b.radius / a.radius) ** k,                // avvicinamento in scala logaritmica
+    a.phi + (b.phi - a.phi) * k,
+    a.theta + (b.theta - a.theta) * k,
+  );
+  camera.position.setFromSpherical(sph).add(intro.target);
+  controls.target.copy(intro.target);
+  camera.lookAt(intro.target);
+  if (intro.t >= 1) endIntro();
+}
+// un clic o un tocco durante l'arrivo lo conclude subito
+canvas.addEventListener('pointerdown', () => { if (intro) { intro.t = 1; updateIntro(0); } });
+
 function openContent(c: Contenuto) {
   if (c.tipo === 'foto360') viewer360.open(c);
   else popup.open(c, poiOf(c)?.nome ?? '');
@@ -233,6 +271,8 @@ function setHash(k: string) {
 function navigate(k: string, fromHash = false) {
   const go = routesByKey.get(k);
   if (!go) return;
+  if (intro) endIntro(true);
+  routes.finishReveal();
   go();
   if (!fromHash) setHash(k);
 }
@@ -457,6 +497,7 @@ addEventListener('resize', () => {
 
 // link diretto all'apertura (#localita-conegliano, #itinerario-2, #foto-…)
 if (location.hash.length > 1 && !debug) { lastHash = location.hash.slice(1); navigate(lastHash, true); }
+else if (CONFIG.intro.enabled && !debug) startIntro();
 
 const clock = new THREE.Timer();
 renderer.setAnimationLoop(() => {
@@ -464,6 +505,7 @@ renderer.setAnimationLoop(() => {
   // passo massimo 0,5 s: le transizioni finiscono in tempo anche su dispositivi lenti
   const dt = Math.min(clock.getDelta(), 0.5);
   if (viewer360.isOpen) { viewer360.render(); return; }
+  updateIntro(dt);
   if (anim && mode === 'aerea') {
     anim.t = Math.min(1, anim.t + dt / anim.dur);
     const k = anim.t < 0.5 ? 4 * anim.t ** 3 : 1 - (-2 * anim.t + 2) ** 3 / 2;
@@ -474,7 +516,7 @@ renderer.setAnimationLoop(() => {
   // campo visivo: stretto in veduta aerea (assonometria), ampio vicino al suolo
   const fovT = mode === 'aerea' ? CONFIG.aerial.fov : CONFIG.groundFov;
   if (Math.abs(camera.fov - fovT) > 0.05) { camera.fov += (fovT - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix(); }
-  if (mode === 'aerea') {
+  if (mode === 'aerea' && !intro) {
     controls.update();
     // niente zoom eccessivo: la camera resta sempre almeno a CONFIG.aerial.minHeight sopra il terreno
     const g = H(camera.position.x, camera.position.z);
