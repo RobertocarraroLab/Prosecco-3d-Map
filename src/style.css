@@ -478,3 +478,10 @@ body:has(#flightbar:not([hidden])) #game .g-card { bottom: calc(var(--fb-h, 90px
   #game.g-side .g-card.pop { animation: gpops .35s ease; }
 }
 @keyframes gpops { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* smartphone: barra del volo ridotta a Avvia/Pausa ed Esci */
+@media (max-width: 640px), (max-height: 520px) and (orientation: landscape) {
+  #flightbar { width: auto; left: 50%; gap: 10px; padding: 8px; flex-wrap: nowrap; }
+  #flightbar .info, #flightbar .speed { display: none !important; }
+  #flightbar .play, #flightbar .exit { min-height: 48px; white-space: nowrap; }
+}

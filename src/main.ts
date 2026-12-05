@@ -245,7 +245,9 @@ function simplifyFor(id: number | null) {
   for (const r of routes.itinerari) routes.setVisible(r.data.id, r.data.id === id);
   const pts = it.runner.curve.getSpacedPoints(Math.max(100, Math.round(it.runner.length / 150)));
   const R = CONFIG.flight.iconRadius;
-  content.only = new Set(content.items.filter((c) => !c.onlyRoute).filter((c) => {
+  // su smartphone niente icone durante il volo: resta libera la mappa
+  const phone = matchMedia('(max-width: 640px), (max-height: 520px) and (orientation: landscape)').matches;
+  content.only = phone ? new Set() : new Set(content.items.filter((c) => !c.onlyRoute).filter((c) => {
     const a = c.anchor();
     return pts.some((p) => (p.x - a.x) ** 2 + (p.z - a.z) ** 2 < R * R);
   }).map((c) => c.c.id));
