@@ -280,7 +280,6 @@ class TreasureHunt implements Game {
 class RouteRider implements Game {
   private bike: Avatar = makeBike();
   private percorso: { itinerario: number; tappe: TappaItinerario[] } | null = null;
-  private prevVisible = new Map<number, boolean>();
   private done = 0;
   private score = 0;
   private gold: Line2 | null = null;
@@ -313,11 +312,7 @@ class RouteRider implements Game {
     this.done = 0; this.score = 0; this.finished = false;
     this.ui.setScore(0);
     this.ui.setProgress(0, p.tappe.length);
-    // solo l'itinerario del gioco resta visibile
-    for (const it of this.d.routes.itinerari) {
-      if (!this.prevVisible.has(it.data.id)) this.prevVisible.set(it.data.id, it.visible);
-      this.d.routes.setVisible(it.data.id, it.data.id === p.itinerario);
-    }
+    // l'avvio del volo lascia visibile solo questo itinerario e le sue icone
     const it = this.d.routes.itinerari.find((i) => i.data.id === p.itinerario)!;
     // traccia d'oro che si allunga con le tappe completate
     const pts = it.runner!.curve.getSpacedPoints(Math.max(200, Math.round(it.runner!.length / 60)));
@@ -412,7 +407,6 @@ class RouteRider implements Game {
     this.d.flight.onStageEnd = () => {};
     this.d.flight.onExit = this.savedExit;
     this.d.flight.onEnd = this.savedEnd;
-    for (const [id, v] of this.prevVisible) this.d.routes.setVisible(id, v);
     this.ui.hideCard();
     this.ui.closeScreen();
   }

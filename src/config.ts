@@ -145,6 +145,7 @@ export const CONFIG = {
     musicDuck: 0.04,         // volume della musica durante il parlato
     voice: 'rounded',        // voce Claude: 'buttery', 'airy', 'glassy' o 'rounded'
     voiceRate: 0.95,         // velocità del parlato (1 = normale)
+    iconRadius: 1500,        // m: durante il volo restano visibili solo le icone entro questa distanza dall'itinerario
     height: 6500,            // m: altezza della camera sopra il percorso
     backRatio: 1,            // arretramento = altezza × backRatio (1 = sguardo a 45° verso il percorso)
     speed: 900,              // m/s a velocità 1×

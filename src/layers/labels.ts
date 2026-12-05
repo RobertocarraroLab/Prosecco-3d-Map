@@ -63,10 +63,14 @@ export class LabelsLayer {
   /** Rimuove le etichette (per ricostruirle dopo una modifica della redazione). */
   dispose() { this.container.remove(); this.labels = []; }
 
-  setVisible(v: boolean) { this.visible = v; this.container.style.display = v ? '' : 'none'; }
+  setVisible(v: boolean) { this.visible = v; this.applyDisplay(); }
+  /** Nasconde temporaneamente i nomi (es. durante gli itinerari animati) senza toccare la scelta dell'utente. */
+  muted = false;
+  setMuted(v: boolean) { this.muted = v; this.applyDisplay(); }
+  private applyDisplay() { this.container.style.display = this.visible && !this.muted ? '' : 'none'; }
 
   update(camera: THREE.PerspectiveCamera) {
-    if (!this.visible) return;
+    if (!this.visible || this.muted) return;
     const W = innerWidth, H = innerHeight;
     const placed: [number, number, number, number][] = [];
     const checkOcclusion = CONFIG.labels.occlusion && this.frame++ % 6 === 0;

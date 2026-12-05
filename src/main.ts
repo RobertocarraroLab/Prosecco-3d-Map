@@ -186,7 +186,7 @@ function setMode(m: Mode) {
   controls.enabled = m === 'aerea';
   nav.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) => b.classList.toggle('on', b.dataset.mode === m));
   if (m !== 'persona') { fp.exit(); near.hidden = true; }
-  if (m !== 'volo') { flight.stop(); markRoute(null); }
+  if (m !== 'volo') { flight.stop(); markRoute(null); simplifyFor(null); }
   hint.textContent = m === 'persona' ? (isMobile ? t('fpHintMobile') : t('fpHintDesktop')) : m === 'aerea' && !debug && CONFIG.firstPerson.enabled ? t('tapToLand') : '';
   hint.classList.toggle('show', !!hint.textContent);
   clearTimeout(hintTimer);
@@ -222,8 +222,36 @@ function startFlight(id: number) {
   card.hide();
   setMode('volo');
   markRoute(id);
+  simplifyFor(id);
   flight.start(it, camera);
 }
+/**
+ * Sfondo semplificato durante un itinerario animato: restano solo l'itinerario attivo
+ * e le icone dei luoghi che tocca; spariscono gli altri percorsi e i nomi delle località.
+ */
+let savedRouteVis: Map<number, boolean> | null = null;
+function simplifyFor(id: number | null) {
+  if (id === null) {
+    if (!savedRouteVis) return;
+    for (const [rid, v] of savedRouteVis) routes.setVisible(rid, v);
+    savedRouteVis = null;
+    content.only = null;
+    labels.setMuted(false);
+    return;
+  }
+  const it = routes.itinerari.find((i) => i.data.id === id);
+  if (!it?.runner) return;
+  if (!savedRouteVis) savedRouteVis = new Map(routes.itinerari.map((r) => [r.data.id, r.visible]));
+  for (const r of routes.itinerari) routes.setVisible(r.data.id, r.data.id === id);
+  const pts = it.runner.curve.getSpacedPoints(Math.max(100, Math.round(it.runner.length / 150)));
+  const R = CONFIG.flight.iconRadius;
+  content.only = new Set(content.items.filter((c) => !c.onlyRoute).filter((c) => {
+    const a = c.anchor();
+    return pts.some((p) => (p.x - a.x) ** 2 + (p.z - a.z) ** 2 < R * R);
+  }).map((c) => c.c.id));
+  labels.setMuted(true);
+}
+
 // uscendo dal volo o alla fine dell'itinerario si torna alla veduta d'insieme
 flight.onExit = () => { goAerial(true); setHash(''); };
 flight.onEnd = () => flight.onExit();

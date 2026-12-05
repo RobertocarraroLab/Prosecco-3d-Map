@@ -41,6 +41,8 @@ export class ContentLayer {
   items: Item[] = [];
   /** Giochi: icone evidenziate (id del contenuto → ingrandimento); restano visibili anche da lontano. */
   emphasis = new Map<string, number>();
+  /** Se impostato, mostra solo le icone dei contenuti in questo insieme (es. quelle lungo l'itinerario attivo). */
+  only: Set<string> | null = null;
   group = new THREE.Group();
   private ray = new THREE.Raycaster();
   private tmp = new THREE.Vector3();
@@ -170,7 +172,7 @@ export class ContentLayer {
       const d = camera.position.distanceTo(a);
       const limit = it.c.distanza_attivazione ?? C.activationDistance;
       const em = this.emphasis.get(it.c.id);
-      const want = em || it.c.sempre_visibile || d <= limit ? 1 : 0;
+      const want = this.only ? (this.only.has(it.c.id) ? 1 : 0) : em || it.c.sempre_visibile || d <= limit ? 1 : 0;
       it.shown = THREE.MathUtils.clamp(it.shown + (want ? dt : -dt) / C.fadeSeconds, 0, 1);
       it.obj.visible = it.shown > 0.01;
       if (!it.obj.visible) continue;
