@@ -481,6 +481,13 @@ function gameTextEditor(value: any): { el: HTMLElement; get(): any } {
         els.push(field(GAME_LABELS[k] ?? k, inp));
         continue;
       }
+      if (k === 'risposta' && typeof v === 'boolean') {
+        const sel = h('select', {}, h('option', { value: 'si', text: 'Sì' }), h('option', { value: 'no', text: 'No' })) as HTMLSelectElement;
+        sel.value = v ? 'si' : 'no';
+        getters.push([k, () => sel.value === 'si']);
+        els.push(field('Risposta corretta', sel));
+        continue;
+      }
       if (typeof v === 'number' || typeof v === 'boolean' || v === null) { getters.push([k, () => v]); continue; }
       const sub = gameTextEditor(v);
       getters.push([k, sub.get]);

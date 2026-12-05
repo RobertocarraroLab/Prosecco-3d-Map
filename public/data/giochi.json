@@ -292,8 +292,8 @@
     "avatar": "drone",
     "abilitato": true,
     "titolo": "Monument Game",
-    "sottotitolo": "Manipola i monumenti · Storia · Arte · Territorio",
-    "descrizione": "Scegli un monumento: il drone ti porta vicino al modello 3D ingrandito. Ruotalo, osservalo, usa foto, testi e audioguida per rispondere. Risposte giuste al primo colpo e livello di difficoltà alzano il punteggio.",
+    "sottotitolo": "Monumenti 3D · Osserva · Rispondi",
+    "descrizione": "I monumenti appaiono uno alla volta, grandi, su fondo nero, e ruotano. Rispondi sì o no: puoi girarli e avvicinarli, guardare la foto, leggere un aiuto o ascoltarlo. Risposte esatte, aiuti usati e difficoltà fanno il punteggio.",
     "monumenti": [
       {
         "nome": "castello conegliano",
@@ -301,26 +301,16 @@
         "contenuto": "castello-di-conegliano",
         "domande": [
           {
-            "domanda": "Quale pittore del Rinascimento è nato a Conegliano?",
-            "risposte": [
-              "Cima da Conegliano",
-              "Tiziano",
-              "Giorgione",
-              "Antonio Canova"
-            ],
-            "corretta": 0,
-            "aiuto": "Nel Duomo di Conegliano si trova la sua Sacra Conversazione."
+            "domanda": "La torre del castello termina con una merlatura, i “denti” in cima?",
+            "risposta": true,
+            "aiuto": "Ruota il modello e guarda la sommità della torre.",
+            "spiegazione": "la torre e le mura sono coronate da merli."
           },
           {
-            "domanda": "Come si chiama la via principale della città, con i palazzi affrescati?",
-            "risposte": [
-              "Contrada Granda",
-              "Strada Nova",
-              "Via dei Mulini",
-              "Calle Larga"
-            ],
-            "corretta": 0,
-            "aiuto": "Sotto il colle del Castello scende la Contrada Granda, oggi via XX Settembre."
+            "domanda": "Cima da Conegliano, il pittore della Sacra Conversazione nel Duomo, era nato a Venezia?",
+            "risposta": false,
+            "aiuto": "Il suo nome dice già da dove veniva.",
+            "spiegazione": "Cima nacque proprio a Conegliano."
           }
         ]
       },
@@ -330,26 +320,16 @@
         "contenuto": "santa-maria-di-follina",
         "domande": [
           {
-            "domanda": "Quale ordine monastico costruì l'abbazia?",
-            "risposte": [
-              "I Cistercensi",
-              "I Benedettini di Cluny",
-              "I Francescani",
-              "I Gesuiti"
-            ],
-            "corretta": 0,
-            "aiuto": "È un'abbazia cistercense, con chiostro romanico e chiesa gotica."
+            "domanda": "Sulla facciata della chiesa si apre un rosone, la grande finestra rotonda?",
+            "risposta": true,
+            "aiuto": "Guarda la facciata principale, sotto il tetto a capanna.",
+            "spiegazione": "al centro della facciata c'è il rosone."
           },
           {
-            "domanda": "In che anno fu completata la basilica gotica?",
-            "risposte": [
-              "1335",
-              "1110",
-              "1518",
-              "1866"
-            ],
-            "corretta": 0,
-            "aiuto": "Il chiostro è datato 1268; la chiesa fu terminata qualche decennio dopo."
+            "domanda": "L'abbazia di Follina fu costruita da monaci francescani?",
+            "risposta": false,
+            "aiuto": "Pensa ai monaci vestiti di bianco che costruirono il chiostro nel 1268.",
+            "spiegazione": "è un'abbazia cistercense."
           }
         ]
       },
@@ -359,26 +339,16 @@
         "contenuto": "castello-di-san-salvatore-in-susegana",
         "domande": [
           {
-            "domanda": "Quale famiglia fece costruire il castello?",
-            "risposte": [
-              "I conti di Collalto",
-              "I Brandolini",
-              "I da Camino",
-              "I Papadopoli"
-            ],
-            "corretta": 0,
-            "aiuto": "All'inizio del Trecento Rambaldo VIII di Collalto lo volle come residenza della sua corte."
+            "domanda": "Nel complesso del castello svetta una torre alta e sottile?",
+            "risposta": true,
+            "aiuto": "Ruota il castello e confronta l'altezza degli edifici.",
+            "spiegazione": "la torre domina i palazzi del castello."
           },
           {
-            "domanda": "Che cosa rende riconoscibile il castello? Ruota il modello per osservarlo.",
-            "risposte": [
-              "Una doppia cinta di mura sulla cima del colle",
-              "Un fossato pieno d'acqua",
-              "Una torre pendente",
-              "Un faro sul tetto"
-            ],
-            "corretta": 0,
-            "aiuto": "Le mura occupano, con un doppio giro, tutta la sommità del colle."
+            "domanda": "Il castello di San Salvatore fu costruito dalla famiglia Brandolini?",
+            "risposta": false,
+            "aiuto": "È il castello del feudo di Susegana, all'inizio del Trecento.",
+            "spiegazione": "lo volle Rambaldo VIII di Collalto."
           }
         ]
       },
@@ -388,26 +358,16 @@
         "contenuto": "san-vigilio-in-col-san-martino",
         "domande": [
           {
-            "domanda": "Dove sorge la chiesetta di San Vigilio?",
-            "risposte": [
-              "In cima al colle sopra Col San Martino",
-              "In riva al Piave",
-              "Nel centro di Conegliano",
-              "Su un'isola del lago di Revine"
-            ],
-            "corretta": 0,
-            "aiuto": "Domina il borgo e tutta la vallata."
+            "domanda": "Il campanile è staccato dalla chiesetta?",
+            "risposta": false,
+            "aiuto": "Ruota il modello e osserva dove si appoggia il campanile.",
+            "spiegazione": "il campanile è addossato alla chiesetta."
           },
           {
-            "domanda": "Fino a quale fiume arriva la vista dal colle di San Vigilio?",
-            "risposte": [
-              "Il Piave",
-              "L'Adige",
-              "Il Brenta",
-              "Il Po"
-            ],
-            "corretta": 0,
-            "aiuto": "Dal colle lo sguardo arriva fino al Piave e oltre."
+            "domanda": "Dal colle di San Vigilio lo sguardo arriva fino al Piave?",
+            "risposta": true,
+            "aiuto": "La chiesetta domina tutta la vallata.",
+            "spiegazione": "dalla cima si vede fino al Piave e oltre."
           }
         ]
       },
@@ -417,26 +377,16 @@
         "contenuto": "vittorio-veneto-centro-storico-di-serravalle",
         "domande": [
           {
-            "domanda": "In che anno Serravalle e Ceneda si unirono in un solo comune?",
-            "risposte": [
-              "1866",
-              "1918",
-              "1797",
-              "1945"
-            ],
-            "corretta": 0,
-            "aiuto": "Dall'unione nacque Vittorio, in onore del re Vittorio Emanuele II."
+            "domanda": "Al piano terra dell'edificio si aprono archi, come in una loggia?",
+            "risposta": true,
+            "aiuto": "Guarda la base della facciata.",
+            "spiegazione": "al piano terra c'è un porticato ad archi."
           },
           {
-            "domanda": "A chi è dedicata la piazza principale di Serravalle?",
-            "risposte": [
-              "All'umanista Marcantonio Flaminio",
-              "A Giuseppe Garibaldi",
-              "A Cima da Conegliano",
-              "A Vittorio Emanuele II"
-            ],
-            "corretta": 0,
-            "aiuto": "Su piazza Flaminio si affacciano la Loggia e palazzi di interesse artistico."
+            "domanda": "Vittorio Veneto nacque nel 1918 dall'unione di Ceneda e Serravalle?",
+            "risposta": false,
+            "aiuto": "L'unione avvenne quando il Veneto entrò nel Regno d'Italia.",
+            "spiegazione": "i due comuni si unirono nel 1866."
           }
         ]
       },
@@ -446,26 +396,16 @@
         "contenuto": "lago-di-revine-livelet",
         "domande": [
           {
-            "domanda": "Quante palafitte sono state ricostruite al Livelet?",
-            "risposte": [
-              "Tre",
-              "Una",
-              "Sette",
-              "Dodici"
-            ],
-            "corretta": 0,
-            "aiuto": "Le ricostruzioni si basano sui ritrovamenti del sito tra i due laghi."
+            "domanda": "Le capanne del Livelet sono costruite sopra dei pali?",
+            "risposta": true,
+            "aiuto": "Ruota il modello e guarda sotto i pavimenti delle capanne.",
+            "spiegazione": "sono palafitte, sollevate su pali."
           },
           {
-            "domanda": "Quale periodo raccontano le palafitte?",
-            "risposte": [
-              "Dal Neolitico all'età del Bronzo",
-              "L'epoca romana",
-              "Il Medioevo",
-              "Il Rinascimento"
-            ],
-            "corretta": 0,
-            "aiuto": "Mostrano la vita quotidiana della preistoria recente."
+            "domanda": "Le palafitte del Livelet raccontano la vita in epoca romana?",
+            "risposta": false,
+            "aiuto": "Pensa a un'epoca molto più antica.",
+            "spiegazione": "raccontano la vita dal Neolitico all'età del Bronzo."
           }
         ]
       },
@@ -475,26 +415,16 @@
         "contenuto": "torre-roganzuolo",
         "domande": [
           {
-            "domanda": "Quale grande pittore è legato alla chiesa di Castello Roganzuolo?",
-            "risposte": [
-              "Tiziano",
-              "Caravaggio",
-              "Tintoretto",
-              "Raffaello"
-            ],
-            "corretta": 0,
-            "aiuto": "Nella chiesa è conservato un trittico di Tiziano."
+            "domanda": "Sotto le aperture delle campane si vede un quadrante rotondo?",
+            "risposta": true,
+            "aiuto": "Avvicinati alla parte alta del campanile.",
+            "spiegazione": "sotto la cella campanaria c'è un quadrante rotondo."
           },
           {
-            "domanda": "In quale comune si trova Castello Roganzuolo?",
-            "risposte": [
-              "San Fior",
-              "Susegana",
-              "Tarzo",
-              "Follina"
-            ],
-            "corretta": 0,
-            "aiuto": "Castello Roganzuolo è una frazione di San Fior."
+            "domanda": "Castello Roganzuolo si trova nel comune di Follina?",
+            "risposta": false,
+            "aiuto": "È in pianura, vicino a Conegliano.",
+            "spiegazione": "Castello Roganzuolo è lontano da Follina, nella pianura vicino a Conegliano."
           }
         ]
       }

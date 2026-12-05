@@ -485,3 +485,25 @@ body:has(#flightbar:not([hidden])) #game .g-card { bottom: calc(var(--fb-h, 90px
   #flightbar .info, #flightbar .speed { display: none !important; }
   #flightbar .play, #flightbar .exit { min-height: 48px; white-space: nowrap; }
 }
+#monument-viewer { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 11; display: block; touch-action: none; }
+#monument-viewer[hidden] { display: none; }
+/* Monument Game: monumento al centro su fondo nero, domanda compatta in fondo */
+#game.g-mono .g-card {
+  left: 50%; right: auto; transform: translateX(-50%); bottom: 12px; width: min(720px, calc(100vw - 20px));
+  padding: 12px 16px; max-height: 30vh; background: rgba(18,18,18,.9); border-color: rgba(242,177,52,.25);
+}
+#game.g-mono .g-card.pop { animation: gpop .35s ease; }
+#game.g-mono h3 { font-size: 16px; margin-bottom: 8px; }
+#game .g-yesno { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0 6px; }
+#game .g-yesno .g-btn { min-height: 52px; font-size: 18px; font-weight: 800; }
+#game .g-yes { background: #2f7d45; }
+#game .g-no { background: #a03c3c; }
+#game .g-yesno .g-btn:disabled { opacity: .45; }
+#game .g-btn.small { min-height: 34px; padding: 0 10px; font-size: 13px; }
+#game .g-cost { font-size: 12px; color: #9fb0b7; align-self: center; }
+#game.g-mono .g-hint { margin-top: 6px; }
+@media (max-width: 640px) {
+  #game.g-mono .g-card { max-height: 38vh; }
+  #game.g-mono h3 { font-size: 15px; }
+  #game .g-yesno .g-btn { min-height: 48px; }
+}

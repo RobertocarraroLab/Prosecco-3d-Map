@@ -9,12 +9,15 @@ import type { RoutesLayer } from '../layers/routes';
 import type { RouteFlight } from '../modes/routeFlight';
 import { makeDrone, makeBike, makeBeacon, type Avatar } from './avatars';
 import { GameUI, el, button, shuffle, badgeFor, best } from './ui';
+import { MonumentViewer } from './monumentViewer';
 
 // ---------- dati dei giochi (public/data/giochi.json, testi modificabili dalla redazione) ----------
 export interface TappaCaccia { contenuto: string; indizio: string; rivelazione: string; }
 export interface Domanda { domanda: string; risposte: string[]; corretta: number; spiegazione?: string; aiuto?: string; }
 export interface TappaItinerario extends Domanda { audio: string; }
-export interface MonumentoGioco { nome: string; titolo: string; contenuto?: string; domande: Domanda[]; }
+/** Domanda a risposta sì/no del gioco sui monumenti. */
+export interface DomandaSiNo { domanda: string; risposta: boolean; aiuto?: string; spiegazione?: string; }
+export interface MonumentoGioco { nome: string; titolo: string; contenuto?: string; domande: DomandaSiNo[] | Domanda[]; }
 export interface GameData {
   id: string; tipo: 'caccia' | 'itinerario' | 'monumenti' | string;
   titolo: string; sottotitolo?: string; descrizione?: string; avatar?: 'drone' | 'bici';
@@ -413,32 +416,24 @@ class RouteRider implements Game {
 }
 
 // =====================================================================
-// 3. MONUMENT MASTER – osserva e manipola i monumenti 3D
+// 3. MONUMENT GAME – monumenti 3D isolati su fondo nero, una domanda sì/no alla volta
 // =====================================================================
 const LEVELS = [
-  { key: 'facile', name: 'Facile', options: 3, mult: 1, helps: true },
-  { key: 'medio', name: 'Medio', options: 4, mult: 1.5, helps: true },
-  { key: 'esperto', name: 'Esperto', options: 4, mult: 2, helps: false },
+  { key: 'facile', name: 'Facile', mult: 1, helpCost: 5, helps: true },
+  { key: 'medio', name: 'Medio', mult: 1.5, helpCost: 15, helps: true },
+  { key: 'esperto', name: 'Esperto', mult: 2, helpCost: 0, helps: false },
 ];
 
 class MonumentMaster implements Game {
-  private drone: Avatar = makeDrone();
+  private viewer = new MonumentViewer();
   private level = LEVELS[0];
   private score = 0;
-  private completed = new Set<string>();
-  private current: MonumentoGioco | null = null;
-  private qIndex = 0;
-  private saved: { minDistance: number; mouse: any; touches: any; autoRotate: boolean; speed: number };
-  private t = 0;
-  private routesVisible = true;
+  private streak = 0;
+  private rounds: { m: MonumentoGioco; q: DomandaSiNo }[] = [];
+  private index = 0;
+  private shownMonument = '';
 
   constructor(private g: GameData, private d: GameDeps, private ui: GameUI, private host: GameHost, private quit: () => void) {
-    const c = d.controls;
-    this.saved = { minDistance: c.minDistance, mouse: { ...c.mouseButtons }, touches: { ...c.touches }, autoRotate: c.autoRotate, speed: c.autoRotateSpeed };
-    d.scene.add(this.drone.obj);
-    this.drone.obj.visible = false;
-    this.routesVisible = d.routes.group.visible;
-    d.routes.group.visible = false;   // i percorsi non coprono i monumenti
     const levels = el('div', 'g-levels');
     for (const l of LEVELS) {
       const b = button(`${l.name}${l.mult > 1 ? ` ×${l.mult}` : ''}`, l === this.level ? 'on' : '', () => {
@@ -448,136 +443,87 @@ class MonumentMaster implements Game {
       levels.append(b);
     }
     introScreen(ui, g, [el('div', 'g-label', 'Difficoltà'), levels,
-      el('p', 'g-tip', 'Facile: 3 risposte e aiuti. Medio: 4 risposte. Esperto: 4 risposte, senza aiuti, punti doppi.')],
-    () => { ui.closeScreen(); this.chooser(); });
+      el('p', 'g-tip', 'Facile: aiuti quasi gratis. Medio: punti ×1,5, gli aiuti costano di più. Esperto: punti doppi, senza aiuti.')],
+    () => { ui.closeScreen(); this.begin(); });
   }
 
-  private get list() { return (this.g.monumenti ?? []).filter((m) => this.d.monuments.items.some((i) => i.m.nome === m.nome)); }
-  private get maxScore() { return this.list.reduce((t, m) => t + m.domande.length * 100 * this.level.mult, 0); }
+  private begin() {
+    const list = (this.g.monumenti ?? []).filter((m) => this.d.monuments.items.some((i) => i.m.nome === m.nome));
+    this.rounds = shuffle(list).flatMap((m) => (m.domande as DomandaSiNo[]).map((q) => ({ m, q })));
+    this.index = 0; this.score = 0; this.streak = 0; this.shownMonument = '';
+    this.ui.setScore(0);
+    this.ui.root.classList.add('g-mono');
+    this.round();
+  }
 
-  /** Elenco dei monumenti da esplorare. */
-  private chooser() {
-    this.release();
-    this.ui.hideCard();
-    this.ui.setProgress(this.completed.size, this.list.length);
-    if (this.completed.size >= this.list.length) {
-      resultScreen(this.ui, this.g, Math.round(this.score), Math.round(this.maxScore), () => { this.completed.clear(); this.score = 0; this.ui.setScore(0); this.ui.closeScreen(); this.chooser(); }, this.quit);
+  private get maxScore() { return this.rounds.length * 100 * this.level.mult; }
+
+  private round() {
+    this.ui.setProgress(this.index, this.rounds.length);
+    if (this.index >= this.rounds.length) {
+      this.viewer.hide();
+      this.ui.hideCard();
+      this.ui.root.classList.remove('g-mono');
+      resultScreen(this.ui, this.g, Math.round(this.score), Math.round(this.maxScore), () => { this.ui.closeScreen(); this.begin(); }, this.quit);
       return;
     }
-    const grid = el('div', 'g-choices');
-    for (const m of this.list) {
-      const ok = this.completed.has(m.nome);
-      const b = button('', `g-choice${ok ? ' done' : ''}`, () => { if (!ok) { this.ui.closeScreen(); this.open(m); } });
-      const img = this.d.content().items.find((i) => i.c.id === m.contenuto);
-      if (img) { const im = el('img'); im.src = img.c.file; im.alt = ''; b.append(im); }
-      b.append(el('b', '', m.titolo), el('span', '', ok ? 'Completato ✓' : `${m.domande.length} domande`));
-      grid.append(b);
+    const { m, q } = this.rounds[this.index];
+    if (this.shownMonument !== m.nome) {
+      const it = this.d.monuments.items.find((i) => i.m.nome === m.nome)!;
+      this.viewer.show(it.pivot);
+      this.shownMonument = m.nome;
     }
-    this.ui.screen(el('div', 'g-sub', `Livello ${this.level.name}`), el('h2', '', 'Scegli un monumento'), grid);
-    this.d.goAerial(true);
-  }
-
-  private item(m: MonumentoGioco) { return this.d.monuments.items.find((i) => i.m.nome === m.nome)!; }
-
-  /** Avvicina la camera al monumento ingrandito e libera la rotazione. */
-  private open(m: MonumentoGioco) {
-    this.current = m; this.qIndex = 0;
-    this.ui.root.classList.add('g-side');
-    const it = this.item(m);
-    this.d.monuments.emphasis.clear();
-    this.d.monuments.emphasis.set(m.nome, 4);
-    const scale = it.natural * 4 * it.factor;
-    const h = Math.max(60, it.height * scale);
-    const target = it.pivot.position.clone().add(new THREE.Vector3(0, h * 0.45, 0));
-    const dist = Math.max(900, h * 6);
-    this.d.flyTo(target.clone().add(new THREE.Vector3(0, dist * 0.45, dist)), target, 2.2);
-    const c = this.d.controls;
-    c.minDistance = Math.max(150, h * 1.2);
-    c.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
-    c.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
-    // dopo l'avvicinamento il modello inizia a ruotare piano, finché l'utente non lo prende in mano
-    setTimeout(() => { if (this.current === m) { c.autoRotate = true; c.autoRotateSpeed = 0.8; } }, 2400);
-    c.addEventListener('start', this.stopAuto);
-    this.host.minHeight = 30;
-    this.drone.obj.visible = true;
-    this.drone.obj.position.copy(target).add(new THREE.Vector3(h, h, 0));
-    this.ask();
-  }
-
-  private stopAuto = () => { this.d.controls.autoRotate = false; };
-
-  private release() {
-    const c = this.d.controls, s = this.saved;
-    c.removeEventListener('start', this.stopAuto);
-    c.minDistance = s.minDistance; c.mouseButtons = s.mouse; c.touches = s.touches;
-    c.autoRotate = s.autoRotate; c.autoRotateSpeed = s.speed;
-    this.host.minHeight = null;
-    this.d.monuments.emphasis.clear();
-    this.drone.obj.visible = false;
-    this.current = null;
-    this.ui.root.classList.remove('g-side');
-    this.d.stopSpeak();
-  }
-
-  private ask() {
-    const m = this.current!;
-    const q = m.domande[this.qIndex];
-    const wrongs = q.risposte.map((text, i) => ({ text, i })).filter((a) => a.i !== q.corretta);
-    const opts = shuffle([{ text: q.risposte[q.corretta], i: q.corretta }, ...wrongs.slice(0, this.level.options - 1)]);
-    let tries = 0, helps = 0;
+    let helps = 0;
+    const hint = el('p', 'g-hint', '');
     const extra: HTMLElement[] = [];
     if (this.level.helps) {
+      const cost = this.level.helpCost;
       const row = el('div', 'g-row g-helps');
+      const use = () => { helps++; };
       const cont = this.d.content().items.find((i) => i.c.id === m.contenuto);
-      if (cont) row.append(button('📷 Foto', 'ghost', () => { helps++; this.d.openContent(cont.c); }));
+      if (cont) row.append(button('📷 Foto', 'ghost small', () => { use(); this.d.openContent(cont.c); }));
       if (q.aiuto) {
-        row.append(button('📖 Testo', 'ghost', () => { helps++; const p = this.ui.card.querySelector('.g-hint'); if (p) p.textContent = q.aiuto!; }));
-        row.append(button('🔊 Ascolta', 'ghost', () => { helps++; this.d.speak(q.aiuto!); }));
+        row.append(button('📖 Testo', 'ghost small', () => { use(); hint.textContent = q.aiuto!; }));
+        row.append(button('🔊 Ascolta', 'ghost small', () => { use(); this.d.speak(`${m.titolo}. ${q.aiuto}`); }));
       }
-      extra.push(row, el('p', 'g-hint', ''));
+      row.append(el('span', 'g-cost', `aiuto −${cost}`));
+      extra.push(row, hint);
     }
-    extra.push(el('p', 'g-tip', 'Trascina per ruotare il monumento, pizzica o usa la rotella per avvicinarti.'));
-    this.ui.question(`${m.titolo} · domanda ${this.qIndex + 1} di ${m.domande.length}`, q.domanda, opts, (i, b) => {
-      if (i === q.corretta) {
-        const pts = Math.max(10, (100 - tries * 30 - helps * 10)) * this.level.mult;
-        this.score += pts; this.ui.setScore(Math.round(this.score));
-        b.classList.add('ok');
-        this.ui.toast(`Esatto! +${Math.round(pts)}`, true);
-        this.qIndex++;
-        const last = this.qIndex >= m.domande.length;
-        if (last) this.completed.add(m.nome);
-        const row = el('div', 'g-row');
-        row.append(button(last ? 'Altri monumenti' : 'Prossima domanda', 'primary', () => (last ? this.chooser() : this.ask())));
-        this.ui.showCard('Risposta corretta', el('h3', '', q.risposte[q.corretta]), q.aiuto ?? '', row);
+    const yesno = el('div', 'g-yesno');
+    const answer = (v: boolean) => {
+      yesno.querySelectorAll('button').forEach((x) => ((x as HTMLButtonElement).disabled = true));
+      this.d.stopSpeak();
+      const ok = v === q.risposta;
+      let pts = 0;
+      if (ok) {
+        this.streak++;
+        pts = Math.max(10, 100 - helps * this.level.helpCost) * this.level.mult + (this.streak >= 3 ? 20 : 0);
+        this.score += pts;
+        this.ui.setScore(Math.round(this.score));
+        this.ui.toast(this.streak >= 3 ? `Esatto! +${Math.round(pts)} · serie di ${this.streak}` : `Esatto! +${Math.round(pts)}`, true);
       } else {
-        tries++;
-        b.classList.add('ko'); b.disabled = true;
-        this.ui.toast('Non è così: osserva meglio', false);
+        this.streak = 0;
+        this.ui.toast('Sbagliato', false);
       }
-    }, extra);
+      const row = el('div', 'g-row');
+      row.append(button(this.index + 1 < this.rounds.length ? 'Avanti' : 'Risultato', 'primary', () => { this.index++; this.round(); }));
+      this.ui.showCard(`${m.titolo} · ${ok ? 'risposta esatta' : 'risposta sbagliata'}`,
+        el('h3', '', `${q.risposta ? 'Sì' : 'No'}: ${q.spiegazione ?? ''}`), row);
+    };
+    yesno.append(button('Sì', 'g-yes', () => answer(true)), button('No', 'g-no', () => answer(false)));
+    this.ui.showCard(`${m.titolo} · domanda ${this.index + 1} di ${this.rounds.length}`, el('h3', '', q.domanda), yesno, ...extra);
   }
 
-  pick() { return true; }   // in questo gioco i tocchi servono a ruotare il modello
-
-  update(dt: number) {
-    this.t += dt;
-    if (!this.current) return;
-    const it = this.item(this.current);
-    // il drone gira lentamente attorno al monumento
-    const h = Math.max(60, it.height * it.pivot.scale.x);
-    const a = this.t * 0.4;
-    const c = it.pivot.position;
-    this.drone.obj.position.set(c.x + Math.cos(a) * h * 0.9, c.y + h * 1.05, c.z + Math.sin(a) * h * 0.9);
-    this.drone.obj.rotation.y = -a;
-    this.drone.obj.scale.setScalar(screenScale(this.d.camera, this.drone.obj.position, 0.02, 4));
-    this.drone.animate(dt, 0);
-  }
+  pick() { return true; }
+  update() { /* il visore ha il suo ciclo di disegno */ }
 
   dispose() {
-    this.release();
-    this.d.routes.group.visible = this.routesVisible;
-    this.d.scene.remove(this.drone.obj);
+    this.viewer.hide();
+    this.viewer.canvas.remove();
+    this.d.stopSpeak();
+    this.ui.root.classList.remove('g-mono');
     this.ui.hideCard();
     this.ui.closeScreen();
+    void this.host;
   }
 }
