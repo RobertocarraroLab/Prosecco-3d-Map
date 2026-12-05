@@ -4,7 +4,7 @@
     "tipo": "caccia",
     "avatar": "drone",
     "abilitato": true,
-    "titolo": "Hidden Hills Quest",
+    "titolo": "Caccia al tesoro",
     "sottotitolo": "Caccia ai tesori · Esplorazione · Scoperta · Ricompense",
     "descrizione": "Pilota il drone sopra le Colline del Prosecco. Ogni indizio nasconde un luogo: tra i punti che pulsano sulla mappa, tocca quello giusto per sbloccare il tesoro e l'indizio successivo.",
     "tappe": [
@@ -50,7 +50,7 @@
     "tipo": "itinerario",
     "avatar": "bici",
     "abilitato": true,
-    "titolo": "Route Rider",
+    "titolo": "I segreti degli itinerari",
     "sottotitolo": "Completa l'itinerario · Percorsi · Progressione",
     "descrizione": "Sali in sella e percorri un itinerario. Ascolta il racconto di ogni tappa e rispondi alla domanda per ripartire: il percorso si colora d'oro man mano che lo completi.",
     "percorsi": [
@@ -291,7 +291,7 @@
     "tipo": "monumenti",
     "avatar": "drone",
     "abilitato": true,
-    "titolo": "Monument Master",
+    "titolo": "Monument Game",
     "sottotitolo": "Manipola i monumenti · Storia · Arte · Territorio",
     "descrizione": "Scegli un monumento: il drone ti porta vicino al modello 3D ingrandito. Ruotalo, osservalo, usa foto, testi e audioguida per rispondere. Risposte giuste al primo colpo e livello di difficoltà alzano il punteggio.",
     "monumenti": [
