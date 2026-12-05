@@ -230,7 +230,11 @@ function startFlight(id: number) {
  * e le icone dei luoghi che tocca; spariscono gli altri percorsi e i nomi delle località.
  */
 let savedRouteVis: Map<number, boolean> | null = null;
+let activeFlightId: number | null = null;
+/** Smartphone e tablet: durante il volo niente icone (stessa regola del CSS della barra ridotta). */
+const PHONE_QUERY = '(max-width: 640px), (max-height: 520px) and (orientation: landscape), (pointer: coarse) and (max-width: 1024px)';
 function simplifyFor(id: number | null) {
+  activeFlightId = id;
   if (id === null) {
     if (!savedRouteVis) return;
     for (const [rid, v] of savedRouteVis) routes.setVisible(rid, v);
@@ -246,7 +250,7 @@ function simplifyFor(id: number | null) {
   const pts = it.runner.curve.getSpacedPoints(Math.max(100, Math.round(it.runner.length / 150)));
   const R = CONFIG.flight.iconRadius;
   // su smartphone niente icone durante il volo: resta libera la mappa
-  const phone = matchMedia('(max-width: 640px), (max-height: 520px) and (orientation: landscape)').matches;
+  const phone = matchMedia(PHONE_QUERY).matches;
   content.only = phone ? new Set() : new Set(content.items.filter((c) => !c.onlyRoute).filter((c) => {
     const a = c.anchor();
     return pts.some((p) => (p.x - a.x) ** 2 + (p.z - a.z) ** 2 < R * R);
@@ -351,6 +355,8 @@ function rebuild() {
   labels.focusId = focus;
   content = new ContentLayer(contenuti, localita, map, H, monuments);
   scene.add(content.group);
+  // se i dati arrivano a volo già partito, lo sfondo resta semplificato
+  if (activeFlightId !== null && mode === 'volo') { const id = activeFlightId; activeFlightId = null; simplifyFor(id); }
   pois = buildPois(localita, monuments, contenuti, map, H);
   flight.audioData = audioData;
 
