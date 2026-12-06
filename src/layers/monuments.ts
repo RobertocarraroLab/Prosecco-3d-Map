@@ -11,6 +11,40 @@ interface Scaled { m: Monumento; pivot: THREE.Group; natural: number; factor: nu
  * in proporzione alla distanza fino alla dimensione naturale. Il ridimensionamento parte dalla base
  * (pivot a terra), così il monumento non affonda nel terreno e non fluttua.
  */
+/**
+ * Sostituisce i monumenti con le versioni a luci cotte (render to texture): luce, ombre e colori
+ * sono già nella texture, quindi il materiale non usa le luci della scena.
+ */
+export async function applyBakedMonuments(layer: MonumentsLayer, url: string) {
+  const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
+  const gltf = await new GLTFLoader().loadAsync(url);
+  gltf.scene.updateMatrixWorld(true);
+  let n = 0;
+  for (const it of layer.items) {
+    const node = gltf.scene.getObjectByName(it.m.node.name);
+    const baked = node?.children.find((c) => (c as THREE.Mesh).isMesh) as THREE.Mesh | undefined;
+    if (!baked) continue;
+    const std = baked.material as THREE.MeshStandardMaterial;
+    const map = std.map;
+    if (map) { map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; }
+    const mat = new THREE.MeshBasicMaterial({ map, color: map ? 0xffffff : std.color, fog: true });
+    // contrasto del chiaroscuro cotto: le luci si schiariscono, le ombre si scuriscono
+    const k = CONFIG.monuments.bakedContrast, b = CONFIG.monuments.bakedBrightness;
+    mat.onBeforeCompile = (sh) => {
+      sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+        diffuseColor.rgb = clamp((diffuseColor.rgb - 0.25) * ${k.toFixed(3)} + 0.25, 0.0, 1.0) * ${b.toFixed(3)};`);
+    };
+    baked.material = mat;
+    baked.name = `${it.m.nome} (luci cotte)`;
+    // la trasformazione del file (posizioni quantizzate a 16 bit) è nello spazio del pivot del monumento
+    baked.matrixWorld.decompose(baked.position, baked.quaternion, baked.scale);
+    it.pivot.remove(it.m.node);
+    it.pivot.add(baked);
+    n++;
+  }
+  console.info(`Monumenti con luci cotte: ${n}`);
+}
+
 export class MonumentsLayer {
   items: Scaled[] = [];
   /** Ingrandimento extra di tutti i monumenti (es. durante il volo lungo un itinerario). */
@@ -28,6 +62,10 @@ export class MonumentsLayer {
       parent.add(pivot);
       pivot.updateMatrixWorld(true);
       pivot.attach(m.node);
+      // dopo l'aggancio: il monumento ruota con il pivot
+      // rotazione attorno all'asse verticale (gradi), per vedere un monumento di scorcio
+      const rot = CONFIG.monuments.rotation[m.nome];
+      if (rot) pivot.rotation.y = THREE.MathUtils.degToRad(rot);
       // monumento fuori posto nel modello: sposta il pivot (con il monumento) sul punto corretto
       const ll = CONFIG.monuments.gps[m.nome];
       const fix = map && ll ? gpsToUV(ll[0], ll[1]) : null;

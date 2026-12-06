@@ -59,7 +59,6 @@ export class MonumentViewer {
     m.position.set(0, 0, 0);
     m.scale.setScalar(1);
     m.visible = true;
-    m.traverse((o) => { o.visible = true; });
     const holder = new THREE.Group();
     holder.add(m);
     m.updateMatrixWorld(true);

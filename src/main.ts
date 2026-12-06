@@ -5,7 +5,7 @@ import { loadPlastico, Plastico } from './scene/loadPlastico';
 import { MapFrame } from './scene/geo';
 import { LabelsLayer, Localita } from './layers/labels';
 import { RoutesLayer, ItinerarioData } from './layers/routes';
-import { MonumentsLayer } from './layers/monuments';
+import { MonumentsLayer, applyBakedMonuments } from './layers/monuments';
 import { ContentLayer, Contenuto, isLive } from './layers/content';
 import { ContentPopup, Viewer360 } from './ui/viewers';
 import { TopBar } from './ui/topbar';
@@ -96,6 +96,7 @@ let menu: Menu | null = null;
 const routes = new RoutesLayer(itinerariData, map, H, plastico.routeMeshes);
 scene.add(routes.group);
 const monuments = new MonumentsLayer(plastico.monumentiList, plastico.monumenti, H, map);
+applyBakedMonuments(monuments, CONFIG.bakedMonumentsUrl).catch((e) => console.warn('Monumenti a luci cotte non caricati:', e));
 const popup = new ContentPopup();
 const viewer360 = new Viewer360();
 const poiOf = (c: Contenuto) => pois.find((p) =>
@@ -125,6 +126,7 @@ function endIntro(skipReveal = false) {
   if (!intro) return;
   intro = null;
   idleT = CONFIG.sway.idle;   // appena la mappa è arrivata, inizia subito a oscillare
+  swayStopped = false;
   controls.enabled = true;
   if (skipReveal) routes.finishReveal(); else routes.startReveal();
 }
@@ -146,14 +148,16 @@ function updateIntro(dt: number) {
 // ---------- oscillazione lenta della veduta d'insieme (camera sempre a sud) ----------
 let idleT = 0;
 let swayPhase = 0;
+/** Un clic o un tocco ferma la mappa: riparte solo tornando alla veduta d'insieme. */
+let swayStopped = false;
 const overviewDist = new THREE.Vector3(...CONFIG.aerial.position).distanceTo(new THREE.Vector3(...CONFIG.aerial.target));
-for (const ev of ['pointerdown', 'wheel', 'touchstart'] as const) canvas.addEventListener(ev, () => { idleT = 0; }, { passive: true });
+for (const ev of ['pointerdown', 'wheel', 'touchstart'] as const) canvas.addEventListener(ev, () => { idleT = 0; if (!intro) swayStopped = true; }, { passive: true });
 addEventListener('keydown', () => { idleT = 0; });
 function updateSway(dt: number) {
   const S = CONFIG.sway;
   idleT += dt;
   const dist = camera.position.distanceTo(controls.target);
-  const active = S.enabled && mode === 'aerea' && !intro && !anim && !games.active && idleT >= S.idle
+  const active = S.enabled && !swayStopped && mode === 'aerea' && !intro && !anim && !games.active && idleT >= S.idle
     && dist >= overviewDist * S.minDistance;
   if (!active) return;
   swayPhase += (dt / S.period) * Math.PI * 2;
@@ -226,7 +230,7 @@ function goAerial(full: boolean) {
   const wasAerial = mode === 'aerea';
   setMode('aerea');
   if (!wasAerial) controls.target.copy(camera.position).addScaledVector(dir, 800);
-  if (full) flyTo(new THREE.Vector3(...CONFIG.aerial.position), new THREE.Vector3(...CONFIG.aerial.target), 2);
+  if (full) { flyTo(new THREE.Vector3(...CONFIG.aerial.position), new THREE.Vector3(...CONFIG.aerial.target), 2); swayStopped = false; idleT = 0; }
   else {
     const tgt = camera.position.clone().addScaledVector(dir.setY(0).normalize(), 600);
     tgt.y = H(tgt.x, tgt.z) ?? 0;
@@ -635,6 +639,13 @@ for (const ev of ['contextmenu', 'dragstart'] as const) {
   });
 }
 if (import.meta.env.VITE_EXPORT) {
+  import('./tools/exportMonuments').then((m) => {
+    (window as any).exportMonumentsB64 = async () => {
+      const buf = new Uint8Array(await m.exportMonuments(monuments));
+      let s = ''; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+      return btoa(s);
+    };
+  });
   import('./tools/exportModel').then((m) => {
     (window as any).exportModel = async () => {
       const blob = await m.exportModel(plastico, monuments, routes);

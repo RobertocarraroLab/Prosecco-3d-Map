@@ -6,7 +6,7 @@
     "abilitato": true,
     "titolo": "Caccia al tesoro",
     "sottotitolo": "Caccia ai tesori · Esplorazione · Scoperta · Ricompense",
-    "descrizione": "Pilota il drone sopra le Colline del Prosecco. Ogni indizio nasconde un luogo: tra i punti che pulsano sulla mappa, tocca quello giusto per sbloccare il tesoro e l'indizio successivo.",
+    "descrizione": "Individua sulla mappa 3D una serie di luoghi attraverso informazioni sul patrimonio culturale. Ogni indizio nasconde un luogo: tra i punti che pulsano sulla mappa, tocca quello giusto per sbloccare il tesoro e l'indizio successivo.",
     "tappe": [
       {
         "contenuto": "castello-di-conegliano",
@@ -59,80 +59,87 @@
         "tappe": [
           {
             "audio": "itinerario-2-combai",
-            "domanda": "Quale prodotto IGP si festeggia ogni autunno a Combai?",
+            "domanda": "Le colline sono patrimonio UNESCO anche per i “ciglioni”. Che cosa sono?",
             "risposte": [
-              "Il Marrone di Combai",
-              "Il formaggio Montasio",
-              "Il radicchio rosso"
+              "Terrazzamenti erbosi che sostengono i filari",
+              "Muri a secco in pietra calcarea",
+              "Canali scavati per l'irrigazione",
+              "Filari di gelsi tra le vigne"
             ],
             "corretta": 0,
-            "spiegazione": "Combai è la terra del Marrone di Combai IGP, tra castagneti e vigneti."
+            "spiegazione": "I ciglioni sono gradoni di terra inerbita: tengono il versante senza muri."
           },
           {
             "audio": "itinerario-2-miane",
-            "domanda": "Da chi deriverebbe il nome di Miane?",
+            "domanda": "Nel prossimo paese, Follina, quale attività ha segnato l'economia per secoli?",
             "risposte": [
-              "Da un veterano romano, Aemilius",
-              "Da un vescovo medievale",
-              "Da un torrente delle Prealpi"
+              "La lavorazione della lana",
+              "La filatura della seta",
+              "La lavorazione del vetro",
+              "La fusione del ferro"
             ],
             "corretta": 0,
-            "spiegazione": "Il nome deriverebbe da Aemilius, un veterano romano."
+            "spiegazione": "L'acqua dei torrenti muoveva le macchine dei lanifici."
           },
           {
             "audio": "itinerario-2-follina",
-            "domanda": "Quale ordine monastico costruì l'abbazia di Follina?",
+            "domanda": "Come si chiama lo storico lanificio di Follina, ancora attivo?",
             "risposte": [
-              "I Cistercensi",
-              "I Francescani",
-              "I Gesuiti"
+              "Paoletti",
+              "Marzotto",
+              "Zegna",
+              "Rossi"
             ],
             "corretta": 0,
-            "spiegazione": "Santa Maria di Follina è un'abbazia cistercense, con il chiostro del Duecento."
+            "spiegazione": "Il lanificio Paoletti porta avanti la tradizione della lana di Follina."
           },
           {
             "audio": "itinerario-2-cison-di-valmarino",
-            "domanda": "Quale famiglia visse per tre secoli a CastelBrando?",
+            "domanda": "Nella piazza di Cison di Valmarino un edificio storico è oggi usato come teatro. Quale?",
             "risposte": [
-              "I conti Brandolini",
-              "I conti di Collalto",
-              "I da Camino"
+              "La Loggia",
+              "Il Duomo",
+              "La Pescheria",
+              "Il Monte di Pietà"
             ],
             "corretta": 0,
-            "spiegazione": "CastelBrando fu per tre secoli la residenza dei conti Brandolini."
+            "spiegazione": "La Loggia affaccia su piazza Roma, ai piedi di CastelBrando."
           },
           {
             "audio": "itinerario-2-tovena",
-            "domanda": "Come si chiama la strada che sale al Passo San Boldo?",
+            "domanda": "Perché la strada del Passo San Boldo è detta “dei cento giorni”?",
             "risposte": [
-              "La Strada dei cento giorni",
-              "La Strada del vino",
-              "La Via dei mulini"
+              "Fu costruita in circa cento giorni",
+              "Ha cento tornanti",
+              "A piedi servono cento giorni",
+              "Fu aperta cento anni fa"
             ],
             "corretta": 0,
-            "spiegazione": "Fu completata a tempo di record nel 1918: per questo si chiama Strada dei cento giorni."
+            "spiegazione": "Fu completata a tempo di record nel 1918, durante la guerra."
           },
           {
             "audio": "itinerario-2-lago",
-            "domanda": "Che cosa ricostruisce il parco archeologico del Livelet?",
+            "domanda": "Le palafitte del Livelet ricostruiscono un sito archeologico scoperto tra i laghi. Quale?",
             "risposte": [
-              "Tre palafitte preistoriche",
-              "Un accampamento romano",
-              "Un castello medievale"
+              "Colmaggiore di Tarzo",
+              "Pian del Cansiglio",
+              "Monte Cesen",
+              "Castello Roganzuolo"
             ],
             "corretta": 0,
-            "spiegazione": "Le tre palafitte raccontano la vita dal Neolitico all'età del Bronzo."
+            "spiegazione": "I ritrovamenti vengono dal sito di Colmaggiore, al canale tra i due laghi."
           },
           {
             "audio": "itinerario-2-vittorio-veneto",
-            "domanda": "In che anno Ceneda e Serravalle si unirono, dando vita a Vittorio?",
+            "domanda": "In che giorno si concluse la battaglia di Vittorio Veneto, che chiuse la Grande Guerra in Italia?",
             "risposte": [
-              "1866",
-              "1918",
-              "1797"
+              "4 novembre 1918",
+              "24 maggio 1915",
+              "25 aprile 1945",
+              "2 giugno 1946"
             ],
             "corretta": 0,
-            "spiegazione": "Nel 1866, quando il Veneto entrò nel Regno d'Italia, con il nome di Vittorio in onore del re."
+            "spiegazione": "La città è diventata simbolo della pace dopo la Grande Guerra."
           }
         ]
       },
@@ -141,146 +148,159 @@
         "tappe": [
           {
             "audio": "itinerario-1-saccol",
-            "domanda": "Come si chiama la piccola collina più pregiata del Prosecco Superiore, attorno a Saccol?",
+            "domanda": "Tra quali località si estende il piccolo cru del Cartizze?",
             "risposte": [
-              "Cartizze",
-              "Montello",
-              "Col Visentin"
+              "San Pietro di Barbozza, Santo Stefano e Saccol",
+              "Conegliano, Ogliano e Scomigo",
+              "Follina, Cison e Revine",
+              "Susegana, Collalto e Parè"
             ],
             "corretta": 0,
-            "spiegazione": "Il Cartizze è un cru di poco più di cento ettari."
+            "spiegazione": "Il Cartizze occupa poco più di cento ettari tra queste tre frazioni di Valdobbiadene."
           },
           {
             "audio": "itinerario-1-guia",
-            "domanda": "Che cosa ospitano in primavera Guia e le altre frazioni di Valdobbiadene?",
+            "domanda": "Su pendii così ripidi la vigna si lavora quasi solo a mano. Come si chiama questa viticoltura?",
             "risposte": [
-              "Le mostre del vino",
-              "Una regata sul Piave",
-              "Il carnevale"
+              "Eroica",
+              "Intensiva",
+              "Meccanizzata",
+              "Idroponica"
             ],
             "corretta": 0,
-            "spiegazione": "In primavera le frazioni di Valdobbiadene ospitano le tradizionali mostre del vino."
+            "spiegazione": "Si parla di viticoltura eroica per le pendenze estreme."
           },
           {
             "audio": "itinerario-1-rolle",
-            "domanda": "Rolle è stato il primo borgo d'Italia tutelato da quale ente?",
+            "domanda": "Di quale comune è frazione il borgo di Rolle?",
             "risposte": [
-              "Il FAI",
-              "L'UNESCO",
-              "Il Touring Club"
+              "Cison di Valmarino",
+              "Conegliano",
+              "Follina",
+              "Susegana"
             ],
             "corretta": 0,
-            "spiegazione": "Nel 2004 Rolle è stato il primo borgo posto sotto la tutela del FAI."
+            "spiegazione": "Rolle è una frazione di Cison di Valmarino."
           },
           {
             "audio": "itinerario-1-tarzo",
-            "domanda": "Come si chiamano i terrazzamenti erbosi che sostengono i filari?",
+            "domanda": "Le colline hanno una forma detta “hogback”. Che cosa significa?",
             "risposte": [
-              "Ciglioni",
-              "Marogne",
-              "Lunette"
+              "Cordoni ripidi e allungati, come il dorso di un maiale",
+              "Colline coniche e isolate",
+              "Altopiani piatti",
+              "Valli larghe scavate dai ghiacciai"
             ],
             "corretta": 0,
-            "spiegazione": "I ciglioni sono uno dei tratti del paesaggio patrimonio UNESCO."
+            "spiegazione": "Hogback in inglese è la schiena di maiale: cordoni ripidi da un lato, più dolci dall'altro."
           },
           {
             "audio": "itinerario-1-ogliano",
-            "domanda": "Come si chiamano i vigneti più ripidi e rinomati di frazioni come Ogliano?",
+            "domanda": "Che cosa indica la parola “Rive” sulle bottiglie di Conegliano Valdobbiadene?",
             "risposte": [
-              "Rive",
-              "Terrazze",
-              "Prese"
+              "Vino da uve di un solo comune o frazione, spesso da vigneti ripidi",
+              "Un vino passito",
+              "Un vino rosso",
+              "Un'annata eccezionale"
             ],
             "corretta": 0,
-            "spiegazione": "Le Rive sono i vigneti in pendenza delle singole frazioni."
+            "spiegazione": "Le Rive indicano le uve di un'unica frazione, di solito da vigneti in pendenza."
           },
           {
             "audio": "itinerario-1-conegliano",
-            "domanda": "In che anno nacque a Conegliano la prima Scuola Enologica d'Italia?",
+            "domanda": "Chi fondò nel 1876 la Scuola Enologica di Conegliano?",
             "risposte": [
-              "1876",
-              "1918",
-              "1755"
+              "Giovanni Battista Cerletti",
+              "Cima da Conegliano",
+              "Andrea Zanzotto",
+              "Marcantonio Flaminio"
             ],
             "corretta": 0,
-            "spiegazione": "La Scuola Enologica fu fondata nel 1876."
+            "spiegazione": "Fu la prima Scuola Enologica d'Italia."
           },
           {
             "audio": "itinerario-1-san-pietro-di-feletto",
-            "domanda": "Quale raro affresco si trova nel portico della pieve di San Pietro di Feletto?",
+            "domanda": "A quando risale il primo nucleo della pieve di San Pietro di Feletto?",
             "risposte": [
-              "Il Cristo della Domenica",
-              "L'Ultima cena",
-              "La Pala di Castelfranco"
+              "VIII–IX secolo",
+              "XV secolo",
+              "XVIII secolo",
+              "Inizio del Novecento"
             ],
             "corretta": 0,
-            "spiegazione": "Il Cristo della Domenica è un raro soggetto medievale."
+            "spiegazione": "L'edificio attuale è dell'XI secolo, il portico affrescato del XIII."
           },
           {
             "audio": "itinerario-1-refrontolo",
-            "domanda": "Che cosa significa croda, nel nome del Molinetto della Croda?",
+            "domanda": "A che cosa servivano i locali aggiunti nei secoli al Molinetto della Croda?",
             "risposte": [
-              "Roccia",
-              "Ruota",
-              "Acqua"
+              "Abitazione dei mugnai",
+              "Cantina per il vino",
+              "Stalla per i cavalli",
+              "Cappella votiva"
             ],
             "corretta": 0,
-            "spiegazione": "Croda in veneto significa roccia: il mulino poggia proprio sulla roccia."
+            "spiegazione": "Il mulino del Seicento fu ampliato con le dimore dei mugnai."
           },
           {
             "audio": "itinerario-1-solighetto",
-            "domanda": "Quale ente ha sede nella settecentesca Villa Brandolini?",
+            "domanda": "Da quale città aveva origine la famiglia Brandolini, proprietaria della villa di Solighetto?",
             "risposte": [
-              "Il Consorzio di tutela del Prosecco Conegliano Valdobbiadene",
-              "Il Comune di Treviso",
-              "L'Università di Padova"
+              "Forlì",
+              "Venezia",
+              "Treviso",
+              "Udine"
             ],
             "corretta": 0,
-            "spiegazione": "La villa è sede del Consorzio e ospita un museo dedicato a Toti Dal Monte."
+            "spiegazione": "I Brandolini erano una nobile famiglia di antiche origini forlivesi."
           },
           {
             "audio": "itinerario-1-farra-di-soligo",
-            "domanda": "Di quale famiglia erano le Torri di Credazzo?",
+            "domanda": "Nella vicina Soligo c'è una chiesetta del Trecento con affreschi dello stesso secolo. Quale?",
             "risposte": [
-              "I da Camino",
-              "I Brandolini",
-              "I Collalto"
-            ],
-            "corretta": 0,
-            "spiegazione": "Sono i resti di un antico castello dei conti da Camino."
-          },
-          {
-            "audio": "itinerario-1-col-san-martino",
-            "domanda": "Quale chiesetta sorge in cima al colle di Col San Martino?",
-            "risposte": [
+              "Santa Maria Nova",
               "San Vigilio",
               "San Gallo",
               "San Lorenzo"
             ],
             "corretta": 0,
-            "spiegazione": "Da San Vigilio la vista arriva fino al Piave."
+            "spiegazione": "La chiesetta di Santa Maria Nova e i suoi affreschi risalgono al XIV secolo."
+          },
+          {
+            "audio": "itinerario-1-col-san-martino",
+            "domanda": "Al Tempietto di San Martino, per tradizione, che cosa chiedono le giovani coppie?",
+            "risposte": [
+              "Di diventare genitori",
+              "Una buona vendemmia",
+              "La pioggia per i campi",
+              "Un buon raccolto di castagne"
+            ],
+            "corretta": 0,
+            "spiegazione": "È una tradizione legata al tempietto del paese."
           },
           {
             "audio": "itinerario-1-colbertaldo",
-            "domanda": "Come sono chiamati poeticamente i piccoli coni collinari di Colbertaldo?",
+            "domanda": "Dal tempietto sul colle di San Gallo, poco lontano, che cosa si ammira?",
             "risposte": [
-              "Chiocciole",
-              "Panettoni",
-              "Onde"
+              "La valle del Piave",
+              "La laguna di Venezia",
+              "Il lago di Garda",
+              "Le Dolomiti di Brenta"
             ],
             "corretta": 0,
-            "spiegazione": "Le chiocciole sono punteggiate dalle antiche casére."
+            "spiegazione": "Dal colle di San Gallo la vista si apre sulla valle del Piave."
           },
           {
             "audio": "itinerario-1-valdobbiadene",
-            "domanda": "Quale attività si svolgeva a Villa dei Cedri nell'Ottocento?",
+            "domanda": "Come vengono chiamate Conegliano e Valdobbiadene?",
             "risposte": [
-              "La filatura della seta",
-              "La lavorazione del ferro",
-              "La stampa dei libri"
+              "Le due capitali del Prosecco Superiore",
+              "Le due città gemelle del Piave",
+              "I due porti della Marca",
+              "Le due capitali della seta"
             ],
             "corretta": 0,
-            "spiegazione": "Villa dei Cedri nacque come filatoio: oggi ospita il Museo dell'Opificio da Seta."
+            "spiegazione": "Il percorso le unisce: sono le due capitali del Conegliano Valdobbiadene Prosecco Superiore DOCG."
           }
         ]
       }
