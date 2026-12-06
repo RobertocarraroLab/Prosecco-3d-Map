@@ -149,7 +149,8 @@ export const CONFIG = {
     speechSpeed: 70,         // m/s (a 1×) durante un commento: la sfera rallenta molto
     audioLate: 2500,         // m: un commento superato da più di così viene saltato
     imageRadius: 800,        // m: solo le immagini collegate a punti entro questa distanza dal percorso
-    imageWindow: 3500,       // m: la finestra mostra l'immagine da questa distanza prima a questa dopo il punto
+    imageBefore: 500,        // m: l'immagine compare quando la sfera è a questa distanza dal punto (sul percorso)
+    imageAfter: 2200,        // m: e resta finché la sfera non lo ha superato di questa distanza
     monumentBoost: 0.6,        // ingrandimento dei monumenti durante il volo
     musicUrl: '',            // file musicale (MP3/OGG) facoltativo; vuoto = musica generata dalla pagina
     musicVolume: 0.5,
