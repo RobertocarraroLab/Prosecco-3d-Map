@@ -96,7 +96,7 @@ export const CONFIG = {
     shadowLift: 0.55,          // schiarimento delle ombre cotte (0 = come cotte, 1 = molto più chiare)
     rotation: { 'parco archeologico di livelet': 45 } as Record<string, number>, // gradi attorno all'asse verticale: le palafitte si vedono di scorcio
     naturalScale: {} as Record<string, number>, // eccezioni per nome, es. { 'campanile roganzuolo': 0.04 }
-    sizeFactor: { 'parco archeologico di livelet': 1.5, 'castello di san salvatore': 0.75, 'castello conegliano': 0.75, 'campanile roganzuolo': 0.75 } as Record<string, number>, // ingrandimento (o riduzione) a ogni distanza
+    sizeFactor: { 'parco archeologico di livelet': 1.5, 'castello di san salvatore': 0.75, 'castello conegliano': 0.75, 'campanile roganzuolo': 0.6 } as Record<string, number>, // ingrandimento (o riduzione) a ogni distanza
     // spostamenti: monumenti del modello fuori posto, riportati sul punto corretto (u, v della mappa)
     // posizione reale dei monumenti (coordinate GPS fornite dalla DMO): il modello viene spostato lì
     gps: {
