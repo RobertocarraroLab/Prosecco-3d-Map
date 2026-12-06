@@ -142,7 +142,7 @@ export const CONFIG = {
     audioLate: 2500,         // m: un commento superato da più di così viene saltato
     imageRadius: 800,        // m: solo le immagini collegate a punti entro questa distanza dal percorso
     imageWindow: 3500,       // m: la finestra mostra l'immagine da questa distanza prima a questa dopo il punto
-    monumentBoost: 1.2,        // ingrandimento dei monumenti durante il volo
+    monumentBoost: 0.6,        // ingrandimento dei monumenti durante il volo
     musicUrl: '',            // file musicale (MP3/OGG) facoltativo; vuoto = musica generata dalla pagina
     musicVolume: 0.5,
     musicDuck: 0.04,         // volume della musica durante il parlato
