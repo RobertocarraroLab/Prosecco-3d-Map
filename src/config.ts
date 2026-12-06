@@ -41,6 +41,8 @@ export const CONFIG = {
   // Veduta aerea da sud (assonometria simulata: prospettica a FOV stretto)
   // Intro: la mappa arriva da lontano ruotando fino alla veduta iniziale
   intro: { duration: 5, distance: 2.8, rotate: 0.7, enabled: true },  // s, moltiplicatore distanza, rad di rotazione
+  // Veduta d'insieme: la mappa oscilla lentamente da ovest a est e ritorno, con la camera sempre a sud
+  sway: { enabled: true, amplitude: 0.35, period: 60, idle: 6, minDistance: 0.8 },  // rad (~20°), s per un'andata e ritorno, s di inattività prima di ripartire, frazione della distanza d'insieme
 
   // Texture del territorio: saturazione (1 = originale) e luminosità (1 = originale)
   terrainLook: { saturation: 0.65, brightness: 0.85 },

@@ -124,6 +124,7 @@ function startIntro() {
 function endIntro(skipReveal = false) {
   if (!intro) return;
   intro = null;
+  idleT = CONFIG.sway.idle;   // appena la mappa è arrivata, inizia subito a oscillare
   controls.enabled = true;
   if (skipReveal) routes.finishReveal(); else routes.startReveal();
 }
@@ -142,6 +143,31 @@ function updateIntro(dt: number) {
   camera.lookAt(intro.target);
   if (intro.t >= 1) endIntro();
 }
+// ---------- oscillazione lenta della veduta d'insieme (camera sempre a sud) ----------
+let idleT = 0;
+let swayPhase = 0;
+const overviewDist = new THREE.Vector3(...CONFIG.aerial.position).distanceTo(new THREE.Vector3(...CONFIG.aerial.target));
+for (const ev of ['pointerdown', 'wheel', 'touchstart'] as const) canvas.addEventListener(ev, () => { idleT = 0; }, { passive: true });
+addEventListener('keydown', () => { idleT = 0; });
+function updateSway(dt: number) {
+  const S = CONFIG.sway;
+  idleT += dt;
+  const dist = camera.position.distanceTo(controls.target);
+  const active = S.enabled && mode === 'aerea' && !intro && !anim && !games.active && idleT >= S.idle
+    && dist >= overviewDist * S.minDistance;
+  if (!active) return;
+  swayPhase += (dt / S.period) * Math.PI * 2;
+  const off = camera.position.clone().sub(controls.target);
+  const sph = new THREE.Spherical().setFromVector3(off);
+  // theta 0 = camera a sud (il nord è verso -z); l'angolo voluto oscilla attorno a sud
+  const want = S.amplitude * Math.sin(swayPhase);
+  let diff = want - sph.theta;
+  diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+  sph.theta += diff * (1 - Math.exp(-dt * 0.6));
+  camera.position.setFromSpherical(sph).add(controls.target);
+  camera.lookAt(controls.target);
+}
+
 // un clic o un tocco durante l'arrivo lo conclude subito
 canvas.addEventListener('pointerdown', () => { if (intro) { intro.t = 1; updateIntro(0); } });
 
@@ -570,6 +596,7 @@ renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.5);
   if (viewer360.isOpen) { viewer360.render(); return; }
   updateIntro(dt);
+  updateSway(dt);
   if (anim && mode === 'aerea') {
     anim.t = Math.min(1, anim.t + dt / anim.dur);
     const k = anim.t < 0.5 ? 4 * anim.t ** 3 : 1 - (-2 * anim.t + 2) ** 3 / 2;
