@@ -322,7 +322,10 @@ export class RouteFlight {
   /** Finestra con le immagini del tratto che si sta sorvolando. */
   private updateGallery() {
     const W = CONFIG.flight.imageWindow;
-    const now = this.images.filter((im) => this.s >= im.s - W && this.s <= im.s + W).slice(0, 3);
+    let now = this.images.filter((im) => this.s >= im.s - W && this.s <= im.s + W).slice(0, 3);
+    // smartphone: una sola immagine, la più vicina alla sfera
+    if (now.length > 1 && matchMedia('(max-width: 640px), (max-height: 520px) and (orientation: landscape), (pointer: coarse) and (max-width: 1024px)').matches)
+      now = [now.reduce((a, b) => (Math.abs(b.s - this.s) < Math.abs(a.s - this.s) ? b : a))];
     const key = now.map((i) => i.id).join('|');
     if (key === this.shownImages) return;
     this.shownImages = key;

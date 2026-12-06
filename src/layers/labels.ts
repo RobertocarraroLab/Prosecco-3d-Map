@@ -19,6 +19,11 @@ export class LabelsLayer {
   visible = true;
   /** località evidenziata (ricerca, link diretto): sempre visibile e in primo piano */
   focusId: string | null = null;
+  /**
+   * Itinerari animati: se impostato, si vedono solo i nomi vicini a questo punto (la sfera),
+   * che si ingrandiscono man mano che la sfera si avvicina e si riducono quando si allontana.
+   */
+  nearPoint: THREE.Vector3 | null = null;
   private container: HTMLDivElement;
   private ray = new THREE.Raycaster();
   private frame = 0;
@@ -80,9 +85,17 @@ export class LabelsLayer {
       .sort((a, b) => Number(b.l.data.id === this.focusId) - Number(a.l.data.id === this.focusId)
         || a.l.data.livello - b.l.data.livello || a.d - b.d);
 
+    const N = CONFIG.labels.near;
     for (const { l, d } of cand) {
       const focus = l.data.id === this.focusId;
-      let show = focus || (l.data.visibile && d <= CONFIG.labels.maxDistance[l.data.livello]);
+      let scale = 1;
+      let show: boolean;
+      if (this.nearPoint) {
+        const dp = Math.hypot(l.pos.x - this.nearPoint.x, l.pos.z - this.nearPoint.z);
+        show = l.data.visibile && dp < N.radius;
+        const k = Math.max(0, 1 - dp / N.radius);
+        scale = N.minScale + (N.maxScale - N.minScale) * k * k;
+      } else show = focus || (l.data.visibile && d <= CONFIG.labels.maxDistance[l.data.livello]);
       let sx = 0, sy = 0;
       if (show) {
         this.tmp.copy(l.pos).project(camera);
@@ -100,11 +113,11 @@ export class LabelsLayer {
       l.el.classList.toggle('focus', focus);
       if (show) {
         // rettangolo: il punto è a sinistra, il testo a destra del punto
-        const r: [number, number, number, number] = [sx - 6, sy - l.h / 2, sx - 6 + l.w, sy + l.h / 2];
+        const r: [number, number, number, number] = [sx - 6, sy - (l.h * scale) / 2, sx - 6 + l.w * scale, sy + (l.h * scale) / 2];
         if (placed.some((p) => r[0] < p[2] + 4 && r[2] + 4 > p[0] && r[1] < p[3] + 2 && r[3] + 2 > p[1])) show = false;
         else placed.push(r);
       }
-      if (show) l.el.style.transform = `translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px)`;
+      if (show) l.el.style.transform = `translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px)${scale !== 1 ? ` scale(${scale.toFixed(3)})` : ''}`;
       l.el.classList.toggle('on', show);
     }
   }

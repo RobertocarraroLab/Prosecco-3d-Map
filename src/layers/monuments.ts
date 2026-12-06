@@ -44,7 +44,7 @@ export class MonumentsLayer {
       const natural = CONFIG.monuments.naturalScale[m.nome] ?? CONFIG.monuments.defaultNaturalScale;
 
       // Appoggio a terra: quota minima del terreno sotto l'impronta del monumento a scala naturale
-      const r = 0.3 * Math.max(box.max.x - box.min.x, box.max.z - box.min.z) * natural;
+      const r = 0.3 * Math.max(box.max.x - box.min.x, box.max.z - box.min.z) * natural * CONFIG.monuments.farScale;
       let ground = Infinity;
       for (let k = 0; k <= 8; k++) {
         const a = (k / 8) * Math.PI * 2, rr = k === 8 ? 0 : r;
@@ -71,7 +71,7 @@ export class MonumentsLayer {
   update(camera: THREE.Camera) {
     for (const it of this.items) {
       const d = camera.position.distanceTo(it.pivot.position);
-      const target = THREE.MathUtils.clamp(d / CONFIG.monuments.farDistance, it.natural, 1) * it.factor * this.boost * (this.emphasis.get(it.m.nome) ?? 1);
+      const target = THREE.MathUtils.clamp(d / CONFIG.monuments.farDistance, it.natural, 1) * CONFIG.monuments.farScale * it.factor * this.boost * (this.emphasis.get(it.m.nome) ?? 1);
       // transizione morbida
       const s = THREE.MathUtils.lerp(it.pivot.scale.x, target, 0.2);
       it.pivot.scale.setScalar(s);

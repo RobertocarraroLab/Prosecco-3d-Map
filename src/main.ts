@@ -240,7 +240,7 @@ function simplifyFor(id: number | null) {
     for (const [rid, v] of savedRouteVis) routes.setVisible(rid, v);
     savedRouteVis = null;
     content.only = null;
-    labels.setMuted(false);
+    labels.nearPoint = null;
     return;
   }
   const it = routes.itinerari.find((i) => i.data.id === id);
@@ -255,7 +255,8 @@ function simplifyFor(id: number | null) {
     const a = c.anchor();
     return pts.some((p) => (p.x - a.x) ** 2 + (p.z - a.z) ** 2 < R * R);
   }).map((c) => c.c.id));
-  labels.setMuted(true);
+  // i nomi restano solo vicino alla sfera, e crescono mentre si avvicina
+  labels.nearPoint = flight.marker.position;
 }
 
 // uscendo dal volo o alla fine dell'itinerario si torna alla veduta d'insieme

@@ -57,6 +57,8 @@ export const CONFIG = {
 
   // FASE 2 – Scale importance code: distanza massima della camera (m) a cui compare ogni livello
   labels: {
+    // itinerari animati: nomi delle località vicine alla sfera, più grandi quando la sfera è vicina
+    near: { radius: 4500, minScale: 0.8, maxScale: 2.2 },
     maxDistance: { 1: Infinity, 2: 40000, 3: 17000 } as Record<number, number>,
     heightOffset: 30,          // sollevamento del punto sopra il terreno
     occlusion: true,           // nasconde i nomi coperti dai rilievi
@@ -81,9 +83,10 @@ export const CONFIG = {
 
   // FASE 4 – Monumenti: scala 1 = come nel modello (ingranditi). Avvicinandosi scendono fino a "naturale".
   monuments: {
-    farDistance: 45000,
-    sink: 1,                   // m: affondamento nel terreno per evitare fessure sui pendii        // oltre questa distanza il monumento ha la scala del modello
-    defaultNaturalScale: 1 / 4, // dimensione minima da vicino rispetto al modello (1/20 sarebbe la scala reale: si riducono meno)
+    farDistance: 45000,        // m: oltre questa distanza il monumento ha la dimensione massima
+    farScale: 2.5,             // dimensione da lontano rispetto al modello (1 = come nel plastico)
+    sink: 1,                   // m: affondamento nel terreno per evitare fessure sui pendii
+    defaultNaturalScale: 0.7,  // da vicino si riducono a questa frazione della dimensione da lontano (riduzione leggera)
     naturalScale: {} as Record<string, number>, // eccezioni per nome, es. { 'campanile roganzuolo': 0.04 }
     sizeFactor: { 'parco archeologico di livelet': 1.5 } as Record<string, number>, // ingrandimento a ogni distanza
     // spostamenti: monumenti del modello fuori posto, riportati sul punto corretto (u, v della mappa)
@@ -139,7 +142,7 @@ export const CONFIG = {
     audioLate: 2500,         // m: un commento superato da più di così viene saltato
     imageRadius: 800,        // m: solo le immagini collegate a punti entro questa distanza dal percorso
     imageWindow: 3500,       // m: la finestra mostra l'immagine da questa distanza prima a questa dopo il punto
-    monumentBoost: 3,        // ingrandimento dei monumenti durante il volo
+    monumentBoost: 1.2,        // ingrandimento dei monumenti durante il volo
     musicUrl: '',            // file musicale (MP3/OGG) facoltativo; vuoto = musica generata dalla pagina
     musicVolume: 0.5,
     musicDuck: 0.04,         // volume della musica durante il parlato
@@ -155,7 +158,7 @@ export const CONFIG = {
     minClearance: 300,       // m: distanza minima della camera dal terreno
     approachSeconds: 2.5,
     audioRadius: 400,        // m: raggio di attivazione predefinito dei commenti audio
-    markerScreenSize: 0.03,  // sfera nel punto inquadrato: raggio in proporzione alla distanza dalla camera
+    markerScreenSize: 0.015, // sfera nel punto inquadrato: raggio in proporzione alla distanza dalla camera
     markerBorder: 0.38,      // spessore del bordo bianco della sfera, in proporzione al raggio
     markerMinRadius: 6,
   },

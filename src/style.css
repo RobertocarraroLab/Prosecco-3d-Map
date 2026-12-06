@@ -57,7 +57,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #2b2f33; }
 #labels { position: fixed; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
 .loc {
   position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 5px; white-space: nowrap;
-  opacity: 0; transition: opacity .35s ease; will-change: transform, opacity; margin-left: -4px;
+  opacity: 0; transition: opacity .35s ease; will-change: transform, opacity; margin-left: -4px; transform-origin: 4px 0;
 }
 .loc.on { opacity: 1; }
 .loc i { width: 7px; height: 7px; border-radius: 50%; background: #fff; border: 2px solid #26343b; flex: none; transform: translateY(-50%); }
