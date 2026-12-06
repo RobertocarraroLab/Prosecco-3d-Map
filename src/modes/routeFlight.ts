@@ -155,7 +155,7 @@ export class RouteFlight {
     this.marker.visible = false;
     this.marker.renderOrder = 3;
     // contorno bianco
-    this.marker.add(new THREE.Mesh(new THREE.SphereGeometry(1.18, 24, 16), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.BackSide })));
+    this.marker.add(new THREE.Mesh(new THREE.SphereGeometry(1 + CONFIG.flight.markerBorder, 32, 20), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.BackSide })));
     this.caption = document.createElement('div');
     this.caption.id = 'caption';
     this.caption.hidden = true;
@@ -401,7 +401,7 @@ export class RouteFlight {
 
     // sfera nel punto inquadrato, di dimensione costante sullo schermo
     const r = Math.max(F.markerMinRadius, camera.position.distanceTo(target) * F.markerScreenSize);
-    this.marker.position.copy(target).add(new THREE.Vector3(0, r * 0.8, 0));
+    this.marker.position.copy(target).add(new THREE.Vector3(0, r * (1 + CONFIG.flight.markerBorder), 0));
     this.marker.scale.setScalar(r);
 
     // commenti audio: partono quando il volo arriva al loro punto del percorso (quello d'inizio subito);

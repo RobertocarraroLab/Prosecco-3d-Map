@@ -155,7 +155,8 @@ export const CONFIG = {
     minClearance: 300,       // m: distanza minima della camera dal terreno
     approachSeconds: 2.5,
     audioRadius: 400,        // m: raggio di attivazione predefinito dei commenti audio
-    markerScreenSize: 0.016, // sfera nel punto inquadrato: raggio in proporzione alla distanza dalla camera
+    markerScreenSize: 0.03,  // sfera nel punto inquadrato: raggio in proporzione alla distanza dalla camera
+    markerBorder: 0.38,      // spessore del bordo bianco della sfera, in proporzione al raggio
     markerMinRadius: 6,
   },
 
