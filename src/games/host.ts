@@ -280,6 +280,9 @@ class TreasureHunt implements Game {
 // =====================================================================
 // 2. ROUTE RIDER – completa l'itinerario in bicicletta
 // =====================================================================
+/** Velocità della bici rispetto al volo normale. */
+const CONFIG_BIKE_SPEED = 0.4;
+
 class RouteRider implements Game {
   private bike: Avatar = makeBike();
   private percorso: { itinerario: number; tappe: TappaItinerario[] } | null = null;
@@ -332,6 +335,7 @@ class RouteRider implements Game {
     this.d.scene.add(this.bike.obj);
 
     this.d.flight.onStageEnd = (id) => this.stage(id);
+    this.d.flight.speedFactor = CONFIG_BIKE_SPEED;   // in bici si va più piano: le curve si vedono
     this.d.flight.onExit = () => this.quit();
     this.d.flight.onEnd = () => this.end();
     this.d.startFlight(p.itinerario);
@@ -383,14 +387,25 @@ class RouteRider implements Game {
     if (!this.percorso || !f.active) return;
     // bicicletta al posto della sfera
     f.marker.visible = false;
-    const p = f.marker.position;
+    const curve = f.path;
+    if (!curve) return;
+    // la bici sta esattamente sul tracciato e segue ogni curva: posizione e direzione dalla curva del percorso
+    const u = THREE.MathUtils.clamp(f.position / f.total, 0, 1);
+    const p = curve.getPointAt(u);
     const o = this.bike.obj;
-    const moved = p.clone().sub(this.lastPos).setY(0);
-    if (moved.lengthSq() > 0.5) o.rotation.y = Math.atan2(-moved.x, -moved.z);
-    const speed = moved.length() / Math.max(dt, 1e-3);
+    const ahead = curve.getPointAt(Math.min(1, u + 25 / f.total));
+    const behind = curve.getPointAt(Math.max(0, u - 25 / f.total));
+    const dx = ahead.x - behind.x, dz = ahead.z - behind.z;
+    if (dx * dx + dz * dz > 1) {
+      const want = Math.atan2(-dx, -dz);
+      let diff = want - o.rotation.y;
+      diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      o.rotation.y += diff * (1 - Math.exp(-dt * 14));
+    }
+    const speed = p.distanceTo(this.lastPos) / Math.max(dt, 1e-3);
     this.lastPos.copy(p);
-    o.position.copy(p).add(new THREE.Vector3(0, -f.marker.scale.x * 0.8, 0));
-    o.scale.setScalar(screenScale(this.d.camera, p, 0.05));
+    o.position.copy(p);
+    o.scale.setScalar(screenScale(this.d.camera, p, 0.045));
     this.bike.animate(dt, speed);
     // traccia d'oro: cresce fino all'ultima tappa completata
     if (this.gold) {
@@ -408,6 +423,7 @@ class RouteRider implements Game {
     this.cleanupRun();
     this.d.scene.remove(this.bike.obj);
     this.d.flight.onStageEnd = () => {};
+    this.d.flight.speedFactor = 1;
     this.d.flight.onExit = this.savedExit;
     this.d.flight.onEnd = this.savedEnd;
     this.ui.hideCard();

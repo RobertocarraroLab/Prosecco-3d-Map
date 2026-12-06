@@ -113,6 +113,10 @@ export class RouteFlight {
   private length = 1;
   private s = 0;
   private mul = 1;
+  /** Moltiplicatore di velocità impostato dai giochi (1 = normale). */
+  speedFactor = 1;
+  /** Curva del percorso in volo (per posizionare avatar esattamente sul tracciato). */
+  get path() { return this.curve; }
   private v = 0;   // velocità attuale (m/s), che si avvicina con dolcezza a quella richiesta
   private dir = new THREE.Vector3(0, 0, -1);
   private trans: { t: number; p0: THREE.Vector3; q0: THREE.Quaternion } | null = null;
@@ -364,7 +368,7 @@ export class RouteFlight {
     const F = CONFIG.flight;
     if (this.playing) {
       // veloce quando non c'è parlato; durante il commento rallenta molto, senza fermarsi
-      const want = (this.audio || this.speaking ? F.speechSpeed : F.speed) * this.mul;
+      const want = (this.audio || this.speaking ? F.speechSpeed : F.speed * this.speedFactor) * this.mul;
       this.v += (want - this.v) * (1 - Math.exp(-dt * 1.5));
       this.s += this.v * dt;
       if (this.s >= this.length) {
