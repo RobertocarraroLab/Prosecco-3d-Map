@@ -26,13 +26,15 @@ export async function applyBakedMonuments(layer: MonumentsLayer, url: string) {
     if (!baked) continue;
     const std = baked.material as THREE.MeshStandardMaterial;
     const map = std.map;
-    if (map) { map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; }
+    if (map) { map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; map.minFilter = THREE.LinearMipmapLinearFilter; map.generateMipmaps = true; }
     const mat = new THREE.MeshBasicMaterial({ map, color: map ? 0xffffff : std.color, fog: true });
     // contrasto del chiaroscuro cotto: le luci si schiariscono, le ombre si scuriscono
     const k = CONFIG.monuments.bakedContrast, b = CONFIG.monuments.bakedBrightness;
     mat.onBeforeCompile = (sh) => {
       sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-        diffuseColor.rgb = clamp((diffuseColor.rgb - 0.25) * ${k.toFixed(3)} + 0.25, 0.0, 1.0) * ${b.toFixed(3)};`);
+        diffuseColor.rgb = clamp((diffuseColor.rgb - 0.25) * ${k.toFixed(3)} + 0.25, 0.0, 1.0) * ${b.toFixed(3)};
+        // ombre meno scure: le parti in ombra vengono schiarite, le luci restano invariate
+        diffuseColor.rgb = mix(diffuseColor.rgb, sqrt(diffuseColor.rgb) * 0.62, ${CONFIG.monuments.shadowLift.toFixed(3)} * (1.0 - smoothstep(0.05, 0.5, dot(diffuseColor.rgb, vec3(0.333)))));`);
     };
     baked.material = mat;
     baked.name = `${it.m.nome} (luci cotte)`;

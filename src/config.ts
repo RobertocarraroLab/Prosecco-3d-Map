@@ -15,7 +15,7 @@ export const CONFIG = {
   // il modello è nel progetto (public/models); solo la pagina pubblicata su Claude lo legge dall'archivio della pagina
   modelUrl: import.meta.env.VITE_CLAUDE_ARTIFACT ? '/_blob/f1669437668eca63d073655983628dcd' : './models/plastico.glb',
   // monumenti con luci e ombre cotte nelle texture (render to texture, Blender/Cycles): vedi scripts/bake_monumenti.py
-  bakedMonumentsUrl: import.meta.env.VITE_CLAUDE_ARTIFACT ? '/_blob/67d9aa571f02b3b5846c5c329494ac33' : './models/monumenti_baked.glb',
+  bakedMonumentsUrl: import.meta.env.VITE_CLAUDE_ARTIFACT ? '/_blob/6fc0224dbf32b84f987ce410afdc24b4' : './models/monumenti_baked.glb',
   localitaUrl: './data/localita.json',
   itinerariUrl: './data/itinerari.json',
 
@@ -91,8 +91,9 @@ export const CONFIG = {
     farScale: 2.5,             // dimensione da lontano rispetto al modello (1 = come nel plastico)
     sink: 1,                   // m: affondamento nel terreno per evitare fessure sui pendii
     defaultNaturalScale: 0.7,  // da vicino si riducono a questa frazione della dimensione da lontano (riduzione leggera)
-    bakedContrast: 1.3,        // contrasto delle luci cotte nei monumenti (1 = come uscito da Blender)
-    bakedBrightness: 0.85,     // luminosità delle luci cotte
+    bakedContrast: 1.12,       // contrasto delle luci cotte nei monumenti (1 = come uscito da Blender)
+    bakedBrightness: 0.92,     // luminosità delle luci cotte
+    shadowLift: 0.55,          // schiarimento delle ombre cotte (0 = come cotte, 1 = molto più chiare)
     rotation: { 'parco archeologico di livelet': 45 } as Record<string, number>, // gradi attorno all'asse verticale: le palafitte si vedono di scorcio
     naturalScale: {} as Record<string, number>, // eccezioni per nome, es. { 'campanile roganzuolo': 0.04 }
     sizeFactor: { 'parco archeologico di livelet': 1.5, 'castello di san salvatore': 0.75, 'castello conegliano': 0.75, 'campanile roganzuolo': 0.75 } as Record<string, number>, // ingrandimento (o riduzione) a ogni distanza
