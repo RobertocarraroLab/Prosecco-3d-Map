@@ -45,7 +45,7 @@ export const CONFIG = {
   services: {
     sizeFar: 0.008, sizeNear: 0.02,           // dimensione delle icone da lontano e da vicino
     farDistance: 70000, nearDistance: 9000,    // m dalla camera
-    routeRadius: 800,                          // m dal percorso: ristoranti mostrati negli itinerari animati
+    routeRadius: 800,                          // m dal percorso: negli itinerari animati, se accesi, si vedono solo quelli vicini
   },
 
   // Intro: la mappa arriva da lontano ruotando fino alla veduta iniziale

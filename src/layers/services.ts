@@ -41,7 +41,7 @@ export class ServicesLayer {
   readonly group = new THREE.Group();
   items: Item[] = [];
   private visible = { albergo: false, ristorante: false };
-  /** Se impostato (durante un itinerario animato) si vedono solo questi id, a prescindere dagli interruttori. */
+  /** Durante un itinerario animato: tra quelli accesi dall'utente, si vedono solo questi id (vicini al percorso). */
   only: Set<string> | null = null;
   ready: Promise<void>;
 
@@ -88,7 +88,7 @@ export class ServicesLayer {
   update(camera: THREE.PerspectiveCamera) {
     const C = CONFIG.services;
     for (const it of this.items) {
-      const show = this.only ? this.only.has(it.s.id) : this.visible[it.s.tipo];
+      const show = this.visible[it.s.tipo] && (!this.only || this.only.has(it.s.id));
       it.sprite.visible = show;
       if (!show) continue;
       // piccole da lontano, più grandi avvicinandosi (dimensione sullo schermo, non nel mondo)

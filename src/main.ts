@@ -323,8 +323,8 @@ function simplifyFor(id: number | null) {
     const a = c.anchor();
     return pts.some((p) => (p.x - a.x) ** 2 + (p.z - a.z) ** 2 < R * R);
   }).map((c) => c.c.id));
-  // ristoranti lungo l'itinerario: compaiono durante l'animazione
-  if (services) services.only = new Set(services.nearPath(pts, CONFIG.services.routeRadius));
+  // alberghi e ristoranti: durante l'animazione solo se l'utente li ha accesi, e solo quelli lungo il percorso
+  if (services) services.only = new Set([...services.nearPath(pts, CONFIG.services.routeRadius, 'ristorante'), ...services.nearPath(pts, CONFIG.services.routeRadius, 'albergo')]);
   // i nomi restano solo vicino alla sfera, e crescono mentre si avvicina
   labels.nearPoint = flight.marker.position;
 }
