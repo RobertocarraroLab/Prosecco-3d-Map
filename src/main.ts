@@ -18,6 +18,7 @@ import { t } from './ui/i18n';
 import { mergeById, ClaudeDbStore, type Store, type Overrides } from './data/store';
 import { Editor, type GiocoRec, type Settings } from './admin/editor';
 import { GameHost, type GameData } from './games/host';
+import { ServicesLayer, type Servizio } from './layers/services';
 import { makeSpeaker } from './modes/routeFlight';
 import './style.css';
 
@@ -97,6 +98,42 @@ const routes = new RoutesLayer(itinerariData, map, H, plastico.routeMeshes);
 scene.add(routes.group);
 const monuments = new MonumentsLayer(plastico.monumentiList, plastico.monumenti, H, map);
 applyBakedMonuments(monuments, CONFIG.bakedMonumentsUrl).catch((e) => console.warn('Monumenti a luci cotte non caricati:', e));
+
+// ---------- alberghi e ristoranti da OpenStreetMap ----------
+let services: ServicesLayer | null = null;
+const svcCard = document.createElement('div');
+svcCard.id = 'svc-card';
+svcCard.hidden = true;
+document.body.appendChild(svcCard);
+const osmCredit = document.createElement('div');
+osmCredit.id = 'osm-credit';
+osmCredit.innerHTML = 'Alberghi e ristoranti: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+osmCredit.hidden = true;
+document.body.appendChild(osmCredit);
+function showService(s: Servizio) {
+  svcCard.replaceChildren();
+  const x = document.createElement('button'); x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', 'Chiudi');
+  x.addEventListener('click', () => (svcCard.hidden = true));
+  const k = document.createElement('div'); k.className = 'k';
+  k.textContent = s.tipo === 'albergo' ? (s.categoria && s.categoria !== 'hotel' ? ({ guest_house: 'Ospitalità / B&B', chalet: 'Casera / chalet', apartment: 'Appartamento', motel: 'Motel', hostel: 'Ostello' } as Record<string, string>)[s.categoria] ?? 'Alloggio' : 'Albergo') + (s.stelle ? ` · ${'★'.repeat(Math.min(5, +s.stelle || 0))}` : '') : 'Ristorante';
+  const h = document.createElement('h3'); h.textContent = s.nome;
+  svcCard.append(x, k, h);
+  const line = (txt: string) => { const p = document.createElement('p'); p.textContent = txt; svcCard.append(p); };
+  if (s.cucina) line(`Cucina: ${s.cucina.split(';').map((c) => c.replace(/_/g, ' ')).join(', ')}`);
+  if (s.comune) line(s.comune);
+  if (s.telefono) { const a = document.createElement('a'); a.href = `tel:${s.telefono.split(';')[0].replace(/\s/g, '')}`; a.textContent = s.telefono.split(';')[0]; svcCard.append(a); }
+  if (s.sito && /^(https?:\/\/|www\.)/.test(s.sito)) { const a = document.createElement('a'); a.href = s.sito.startsWith('http') ? s.sito : `https://${s.sito}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Sito web'; svcCard.append(a); }
+  const src = document.createElement('small'); src.textContent = 'Dati © OpenStreetMap contributors (ODbL)'; svcCard.append(src);
+  svcCard.hidden = false;
+}
+fetch('./data/servizi.json').then((r) => (r.ok ? r.json() : [])).then(async (list: Servizio[]) => {
+  if (!list.length) return;
+  services = new ServicesLayer(list, map, H);
+  (window as any).services = services;
+  await services.ready;
+  scene.add(services.group);
+  if (activeFlightId !== null) { const id = activeFlightId; activeFlightId = null; simplifyFor(id); }
+}).catch(() => {});
 const popup = new ContentPopup();
 const viewer360 = new Viewer360();
 const poiOf = (c: Contenuto) => pois.find((p) =>
@@ -271,6 +308,7 @@ function simplifyFor(id: number | null) {
     savedRouteVis = null;
     content.only = null;
     labels.nearPoint = null;
+    if (services) services.only = null;
     return;
   }
   const it = routes.itinerari.find((i) => i.data.id === id);
@@ -285,6 +323,8 @@ function simplifyFor(id: number | null) {
     const a = c.anchor();
     return pts.some((p) => (p.x - a.x) ** 2 + (p.z - a.z) ** 2 < R * R);
   }).map((c) => c.c.id));
+  // ristoranti lungo l'itinerario: compaiono durante l'animazione
+  if (services) services.only = new Set(services.nearPath(pts, CONFIG.services.routeRadius));
   // i nomi restano solo vicino alla sfera, e crescono mentre si avvicina
   labels.nearPoint = flight.marker.position;
 }
@@ -415,6 +455,11 @@ function rebuild() {
     onFly: (id) => navigate(`itinerario-${id}`),
     onOverview: () => { card.hide(); labels.focusId = null; goAerial(true); setHash(''); },
     onGame: (g) => startGame(g.id),
+    services: {
+      counts: () => services?.counts() ?? { albergo: 0, ristorante: 0 },
+      visible: (k) => services?.isVisible(k) ?? false,
+      onToggle: (k, v) => services?.setVisible(k, v),
+    },
   });
   if (openKey) { const p = pois.find((q) => q.key === openKey); if (p) card.show(p); else card.hide(); }
   editor?.refresh();
@@ -517,6 +562,9 @@ canvas.addEventListener('pointerup', (e) => {
     return;
   }
   if (games.active && games.pick(ndc)) return;
+  const svc = services?.pick(ndc, camera);
+  if (svc) { showService(svc); return; }
+  svcCard.hidden = true;
   const picked = content.group.visible ? content.pick(ndc, camera) : null;
   if (picked) { openContent(picked); return; }
   if (mode !== 'aerea') return;
@@ -621,6 +669,7 @@ renderer.setAnimationLoop(() => {
   fp.update(dt, camera);
   flight.update(dt, camera);
   games.update(dt);
+  if (services) { services.update(camera); osmCredit.hidden = !services.items.some((i) => i.sprite.visible); }
   updateNear(dt);
   monuments.boost = mode === 'volo' ? CONFIG.flight.monumentBoost : 1;
   monuments.update(camera);

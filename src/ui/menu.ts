@@ -17,6 +17,8 @@ interface MenuDeps {
   onFly: (id: number) => void;
   onGame: (g: Gioco) => void;
   onOverview: () => void;                       // torna alla vista d'insieme del territorio
+  /** Alberghi e ristoranti da OpenStreetMap: quanti sono, se sono visibili, e come accenderli o spegnerli. */
+  services?: { counts: () => { albergo: number; ristorante: number }; visible: (k: 'albergo' | 'ristorante') => boolean; onToggle: (k: 'albergo' | 'ristorante', v: boolean) => void };
 }
 
 const norm = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/['’]/g, ' ');
@@ -83,6 +85,26 @@ export class Menu {
     this.item(t('search'), '', () => this.showSearch(), I('M10.5 4a6.5 6.5 0 0 1 5.2 10.4l4 4-1.4 1.4-4-4A6.5 6.5 0 1 1 10.5 4zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z'));
     // gli itinerari animati sono nella barra in alto a sinistra (vedi main.ts)
     if (false) this.item(t('routes'), String(this.d.itinerari.length), () => this.showRoutes(), I('M5 18a2 2 0 1 0 0 .1zM19 6a2 2 0 1 0 0 .1zM6.5 17.5C10 14 7 10 12 9s5-2 5.5-2.5l1 1c-.8.8-2 1.8-6.2 2.6S11 15 7.5 18.5z'));
+    // alberghi e ristoranti: interruttori che li mostrano o li nascondono sulla mappa
+    const sv = this.d.services;
+    if (sv) {
+      const toggle = (k: 'albergo' | 'ristorante', label: string, icon: string) => {
+        const n = sv.counts()[k];
+        if (!n) return;
+        const b = this.item(label, String(n), () => {
+          const v = !sv.visible(k);
+          sv.onToggle(k, v);
+          b.classList.toggle('on', v);
+          b.setAttribute('aria-pressed', String(v));
+        }, icon);
+        b.classList.add('toggle');
+        b.classList.toggle('on', sv.visible(k));
+        b.setAttribute('aria-pressed', String(sv.visible(k)));
+        b.querySelector('.chev')!.innerHTML = '<span class="sw"></span>';
+      };
+      toggle('albergo', t('hotels'), '<img class="ic osm" src="./icons/osm-hotel.svg" alt="">');
+      toggle('ristorante', t('restaurants'), '<img class="ic osm" src="./icons/osm-restaurant.svg" alt="">');
+    }
     this.item(t('pois'), String(this.d.pois.length), () => this.showPois(), I('M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z'));
     // foto 360 tolte dal plastico: la voce compare solo se ce ne sono
     if (this.d.foto360.length) this.item(t('photos360'), String(this.d.foto360.length), () => this.showFoto(), I('M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm0 2c-1.5 1.8-2.3 4.3-2.3 7s.8 5.2 2.3 7c1.5-1.8 2.3-4.3 2.3-7S13.5 6.8 12 5zM4 12h16'));

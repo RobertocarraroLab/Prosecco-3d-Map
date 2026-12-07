@@ -507,3 +507,25 @@ body:has(#flightbar:not([hidden])) #game .g-card { bottom: calc(var(--fb-h, 90px
   #game.g-mono h3 { font-size: 15px; }
   #game .g-yesno .g-btn { min-height: 48px; }
 }
+
+/* ---------- alberghi e ristoranti (OpenStreetMap) ---------- */
+#menu .item .ic.osm { width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px currentColor inset; }
+#menu .item.toggle .sw { display: inline-block; width: 34px; height: 20px; border-radius: 10px; background: #c9d1d5; position: relative; vertical-align: middle; transition: background .2s; }
+#menu .item.toggle .sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .2s; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+#menu .item.toggle.on .sw { background: #2f7d45; }
+#menu .item.toggle.on .sw::after { left: 16px; }
+#svc-card {
+  position: fixed; left: 16px; bottom: 16px; z-index: 9; width: min(320px, calc(100vw - 32px)); padding: 14px 16px 12px;
+  background: #fff; color: #1f2a30; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.25); font-size: 14px;
+}
+#svc-card[hidden] { display: none; }
+#svc-card .x { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 22px; cursor: pointer; color: #6b7a80; }
+#svc-card .k { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #C77400; }
+#svc-card h3 { margin: 4px 28px 6px 0; font-size: 17px; }
+#svc-card p { margin: 2px 0; color: #4a5960; }
+#svc-card a { display: inline-block; margin: 6px 12px 0 0; color: #0a6aa1; font-weight: 600; text-decoration: none; }
+#svc-card small { display: block; margin-top: 8px; color: #8a979c; font-size: 11px; }
+#osm-credit { position: fixed; right: 8px; bottom: 6px; z-index: 6; font-size: 11px; color: rgba(255,255,255,.75); text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+#osm-credit a { color: inherit; }
+#osm-credit[hidden] { display: none; }
+body:has(#flightbar:not([hidden])) #osm-credit { bottom: calc(var(--fb-h, 90px) + 22px); }

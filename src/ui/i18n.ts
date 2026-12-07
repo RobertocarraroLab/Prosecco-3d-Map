@@ -11,6 +11,8 @@ const it = {
   noResults: 'Nessun risultato',
   routes: 'Itinerari animati',
   pois: 'Punti di interesse',
+  hotels: 'Alberghi',
+  restaurants: 'Ristoranti',
   photos360: 'Foto 360',
   game: 'Game',
   gameSoon: 'Prossimamente: giochi e sfide sul territorio delle Colline del Prosecco.',

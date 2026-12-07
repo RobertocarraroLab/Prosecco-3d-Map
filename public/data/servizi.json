@@ -1,0 +1,3785 @@
+[
+ {
+  "id": "n10069257029",
+  "tipo": "albergo",
+  "nome": "A casa della zia",
+  "lat": 45.905093,
+  "lon": 12.127153,
+  "categoria": "guest_house",
+  "comune": "Farra di Soligo",
+  "telefono": "+39 333 3734982"
+ },
+ {
+  "id": "n1799200499",
+  "tipo": "albergo",
+  "nome": "Agriturismo al Capitello",
+  "lat": 45.836284,
+  "lon": 11.918825,
+  "categoria": "guest_house",
+  "comune": "Monfumo",
+  "sito": "aziendagricolalcapitello.it",
+  "telefono": "+39 0423 545167"
+ },
+ {
+  "id": "n7877843934",
+  "tipo": "albergo",
+  "nome": "Agriturismo Col Vidor",
+  "lat": 45.865881,
+  "lon": 12.040935,
+  "categoria": "guest_house"
+ },
+ {
+  "id": "n2872846376",
+  "tipo": "albergo",
+  "nome": "Agriturismo La Bella",
+  "lat": 45.934295,
+  "lon": 12.137327,
+  "categoria": "hotel",
+  "sito": "http://www.agriturismolabella.it",
+  "telefono": "+39 0438 970309"
+ },
+ {
+  "id": "w198799369",
+  "tipo": "albergo",
+  "nome": "Agriturismo La Pina",
+  "lat": 45.961058,
+  "lon": 12.197755,
+  "categoria": "guest_house",
+  "comune": "Tarzo"
+ },
+ {
+  "id": "w146542852",
+  "tipo": "albergo",
+  "nome": "Agriturismo La Vigna Di Sarah",
+  "lat": 45.96064,
+  "lon": 12.286576,
+  "categoria": "hotel",
+  "comune": "Cozzuolo"
+ },
+ {
+  "id": "n1373658967",
+  "tipo": "albergo",
+  "nome": "Agriturismo Le Noci",
+  "lat": 45.954792,
+  "lon": 12.193674,
+  "categoria": "guest_house",
+  "comune": "Arfanta",
+  "sito": "https://www.agriturismolenoci.net/",
+  "telefono": "+39 0438 925095"
+ },
+ {
+  "id": "w148344673",
+  "tipo": "albergo",
+  "nome": "Agriturismo Paradiso",
+  "lat": 45.818981,
+  "lon": 12.183343,
+  "categoria": "guest_house"
+ },
+ {
+  "id": "n5084365721",
+  "tipo": "albergo",
+  "nome": "Agriturismo Sant'Andrea",
+  "lat": 45.815332,
+  "lon": 11.98343,
+  "categoria": "guest_house",
+  "comune": "Maser",
+  "sito": "https://www.agrsantandrea.it/",
+  "telefono": "+39 0423 565358"
+ },
+ {
+  "id": "n10742168428",
+  "tipo": "albergo",
+  "nome": "Agriturismo ValBaré",
+  "lat": 45.985058,
+  "lon": 12.355385,
+  "categoria": "guest_house",
+  "sito": "https://instagram.com/valbare_?igshid=YmMyMTA2M2Y=",
+  "telefono": "+39 324 661 3260"
+ },
+ {
+  "id": "w1529753805",
+  "tipo": "albergo",
+  "nome": "Agriturismo Vedova",
+  "lat": 45.894943,
+  "lon": 12.015054,
+  "categoria": "hotel",
+  "sito": "https://www.agriturismovedova.it/"
+ },
+ {
+  "id": "n1420213179",
+  "tipo": "albergo",
+  "nome": "Al Marcanto",
+  "lat": 45.892846,
+  "lon": 12.161588,
+  "categoria": "hotel"
+ },
+ {
+  "id": "n846729313",
+  "tipo": "albergo",
+  "nome": "Albergo Belvedere \"Da Tullio\"",
+  "lat": 45.962281,
+  "lon": 12.203587,
+  "categoria": "hotel",
+  "comune": "Tarzo",
+  "sito": "www.datullio.it",
+  "telefono": "+39 0438 587093"
+ },
+ {
+  "id": "n1432762595",
+  "tipo": "albergo",
+  "nome": "Albergo Ristorante Al Cavallino",
+  "lat": 45.951756,
+  "lon": 12.119261,
+  "categoria": "hotel"
+ },
+ {
+  "id": "n1398927775",
+  "tipo": "albergo",
+  "nome": "Albergo Solagna",
+  "lat": 45.938735,
+  "lon": 11.936088,
+  "categoria": "hotel"
+ },
+ {
+  "id": "n1435422907",
+  "tipo": "albergo",
+  "nome": "Albergo Sport",
+  "lat": 45.850642,
+  "lon": 12.250927,
+  "categoria": "hotel"
+ },
+ {
+  "id": "n4653627428",
+  "tipo": "albergo",
+  "nome": "Alice Relais nelle Vigne",
+  "lat": 45.951783,
+  "lon": 12.288946,
+  "categoria": "hotel",
+  "comune": "Vittorio Veneto"
+ },
+ {
+  "id": "n5568735721",
+  "tipo": "albergo",
+  "nome": "Azienda",
+  "lat": 45.890773,
+  "lon": 12.00369,
+  "categoria": "guest_house"
+ },
+ {
+  "id": "n5092260022",
+  "tipo": "albergo",
+  "nome": "B&B Aquadolce",
+  "lat": 45.986916,
+  "lon": 12.219093,
+  "categoria": "guest_house",
+  "telefono": "+39 340 3571305"
+ },
+ {
+  "id": "n6582597070",
+  "tipo": "albergo",
+  "nome": "B&B Benvenuti",
+  "lat": 45.896232,
+  "lon": 12.29571,
+  "categoria": "guest_house",
+  "comune": "Conegliano",
+  "telefono": "+39 349 4939263"
+ },
+ {
+  "id": "w146598658",
+  "tipo": "albergo",
+  "nome": "B&B Ca' di Minù",
+  "lat": 45.986611,
+  "lon": 12.248678,
+  "categoria": "guest_house",
+  "comune": "Nogarolo",
+  "sito": "http://www.cadiminu.com"
+ },
+ {
+  "id": "n12443601185",
+  "tipo": "albergo",
+  "nome": "B&B Casale dei Pavoni",
+  "lat": 45.905951,
+  "lon": 11.942507,
+  "categoria": "guest_house"
+ },
+ {
+  "id": "n13762402000",
+  "tipo": "albergo",
+  "nome": "B&B Da Time",
+  "lat": 45.980206,
+  "lon": 12.299986,
+  "categoria": "guest_house",
+  "comune": "Vittorio Veneto"
+ },
+ {
+  "id": "n6604675846",
+  "tipo": "albergo",
+  "nome": "B&B Delle Rose",
+  "lat": 45.886361,
+  "lon": 12.299803,
+  "categoria": "guest_house",
+  "comune": "Conegliano",
+  "telefono": "+39 3400514163"
+ },
+ {
+  "id": "n7877840502",
+  "tipo": "albergo",
+  "nome": "B&B Elis' Room",
+  "lat": 45.859597,
+  "lon": 12.127434,
+  "categoria": "guest_house",
+  "sito": "https://www.elisrooms.it/it-it",
+  "telefono": "+39 0438 173 6348"
+ },
+ {
+  "id": "n8921434900",
+  "tipo": "albergo",
+  "nome": "B&B Four Winds",
+  "lat": 45.932082,
+  "lon": 12.146393,
+  "categoria": "guest_house",
+  "comune": "Follina",
+  "sito": "https://bbfourwinds.it/",
+  "telefono": "+39 0438 841841"
+ },
+ {
+  "id": "n6538179056",
+  "tipo": "albergo",
+  "nome": "B&B La Casa del Conte",
+  "lat": 45.911097,
+  "lon": 12.161115,
+  "categoria": "guest_house",
+  "telefono": "+393381807969"
+ },
+ {
+  "id": "n3915352768",
+  "tipo": "albergo",
+  "nome": "B&B La Fara",
+  "lat": 45.900543,
+  "lon": 12.144996,
+  "categoria": "guest_house"
+ },
+ {
+  "id": "w162691212",
+  "tipo": "albergo",
+  "nome": "B&B Terre di Bea",
+  "lat": 45.85221,
+  "lon": 12.010072,
+  "categoria": "guest_house",
+  "comune": "Covolo di Pederobba",
+  "telefono": "+39 335 748 8994"
+ },
+ {
+  "id": "n3723388890",
+  "tipo": "albergo",
+  "nome": "B&B Vecchia Venezia",
+  "lat": 45.798575,
+  "lon": 12.171524,
+  "categoria": "hotel",
+  "comune": "Giavera del Montello",
+  "sito": "http://www.vecchiavenezia.it",
+  "telefono": "+39 3463050611"
+ },
+ {
+  "id": "n4383871864",
+  "tipo": "albergo",
+  "nome": "Bed & Breakfast 3B \"B&B 3B\"",
+  "lat": 45.878448,
+  "lon": 12.280479,
+  "categoria": "guest_house",
+  "comune": "Conegliano",
+  "sito": "www.bb-3b.it",
+  "telefono": "+39 328 1338218"
+ },
+ {
+  "id": "n1983072259",
+  "tipo": "albergo",
+  "nome": "Bed And Breakfast Millennio",
+  "lat": 45.792011,
+  "lon": 11.986651,
+  "categoria": "guest_house"
+ },
+ {
+  "id": "n7877944504",
+  "tipo": "albergo",
+  "nome": "Ca' del Ciliegio",
+  "lat": 45.988643,
+  "lon": 12.394448,
+  "categoria": "guest_house",
+  "sito": "https://www.cadelciliegio.it/wordpress/",
+  "telefono": "+39 0438 959778;+39 380 5090944"
+ },
+ {
+  "id": "w145702311",
+  "tipo": "albergo",
+  "nome": "Ca' Recantina",
+  "lat": 45.805827,
+  "lon": 11.926812,
+  "categoria": "guest_house",
+  "sito": "http://www.ca-recantina.it/"
+ },
+ {
+  "id": "w146543216",
+  "tipo": "albergo",
+  "nome": "Ca'Perenzin",
+  "lat": 45.968145,
+  "lon": 12.228381,
+  "categoria": "guest_house",
+  "comune": "Tarzo",
+  "sito": "https://www.caperenzin.it"
+ },
+ {
+  "id": "n13759560994",
+  "tipo": "albergo",
+  "nome": "Campus San Francesco",
+  "lat": 45.88733,
+  "lon": 12.295414,
+  "categoria": "guest_house"
+ },
+ {
+  "id": "w145702609",
+  "tipo": "albergo",
+  "nome": "Casa Bellvedere",
+  "lat": 45.803137,
+  "lon": 11.925183,
+  "categoria": "chalet"
+ },
+ {
+  "id": "n12790629073",
+  "tipo": "albergo",
+  "nome": "Casa dello Studente",
+  "lat": 45.991355,
+  "lon": 12.295981,
+  "categoria": "guest_house",
+  "sito": "https://www.cdsvittorioveneto.it/",
+  "telefono": "+39 0438 1918211"
+ },
+ {
+  "id": "n10807481882",
+  "tipo": "albergo",
+  "nome": "Casa di Spiritualità Santuario dei Ss. Vittore e Corona",
+  "lat": 46.001682,
+  "lon": 11.941332,
+  "categoria": "guest_house",
+  "comune": "Feltre",
+  "sito": "https://ospitalitareligiosa.it/strutture/ad/santuario-vittore-corona-feltre,6394",
+  "telefono": "+39 0439 2115"
+ },
+ {
+  "id": "n10118455961",
+  "tipo": "albergo",
+  "nome": "Casa Marinelli",
+  "lat": 45.89736,
+  "lon": 12.09026,
+  "categoria": "guest_house"
+ },
+ {
+  "id": "n13144737006",
+  "tipo": "albergo",
+  "nome": "Casa Oliva Quero",
+  "lat": 45.922752,
+  "lon": 11.931484,
+  "categoria": "hotel",
+  "sito": "https://casaolivaquero.it/",
+  "telefono": "+39 338 287 4990"
+ },
+ {
+  "id": "w175251623",
+  "tipo": "albergo",
+  "nome": "Casa Pian di Farnè",
+  "lat": 45.920419,
+  "lon": 12.033503,
+  "categoria": "chalet"
+ },
+ {
+  "id": "n1617966538",
+  "tipo": "albergo",
+  "nome": "Casa Rossi",
+  "lat": 45.89891,
+  "lon": 12.290498,
+  "categoria": "guest_house",
+  "sito": "http://www.casa-rossi.com/"
+ },
+ {
+  "id": "w173619637",
+  "tipo": "albergo",
+  "nome": "Casadesergio",
+  "lat": 45.921836,
+  "lon": 12.204047,
+  "categoria": "guest_house",
+  "comune": "Refrontolo",
+  "sito": "http://www.casadesergio.it/",
+  "telefono": "+39 329 620 5433"
+ },
+ {
+  "id": "n743150838",
+  "tipo": "albergo",
+  "nome": "Casera dei Cecchoni",
+  "lat": 46.014659,
+  "lon": 12.177649,
+  "categoria": "chalet"
+ },
+ {
+  "id": "n4253163237",
+  "tipo": "albergo",
+  "nome": "Casera Garda Bassa",
+  "lat": 45.971777,
+  "lon": 12.001624,
+  "categoria": "chalet"
+ },
+ {
+  "id": "n4253161438",
+  "tipo": "albergo",
+  "nome": "Casera Garda di Sopra",
+  "lat": 45.983952,
+  "lon": 12.011784,
+  "categoria": "chalet"
+ },
+ {
+  "id": "n4253161936",
+  "tipo": "albergo",
+  "nome": "Casera Garda di Sotto",
+  "lat": 45.979636,
+  "lon": 12.014885,
+  "categoria": "chalet"
+ },
+ {
+  "id": "n738858747",
+  "tipo": "albergo",
+  "nome": "Casera Masetina",
+  "lat": 46.016058,
+  "lon": 12.173149,
+  "categoria": "chalet"
+ },
+ {
+  "id": "n4253161434",
+  "tipo": "albergo",
+  "nome": "Casera Saline",
+  "lat": 45.970703,
+  "lon": 12.017057,
+  "categoria": "chalet"
+ },
+ {
+  "id": "n1432859721",
+  "tipo": "albergo",
+  "nome": "Castel Brando",
+  "lat": 45.968712,
+  "lon": 12.135777,
+  "categoria": "hotel",
+  "sito": "https://www.hotelcastelbrando.com/",
+  "telefono": "+39 0438 9761"
+ },
+ {
+  "id": "n4956365823",
+  "tipo": "albergo",
+  "nome": "Colonìa Resort",
+  "lat": 45.936266,
+  "lon": 12.270161,
+  "categoria": "hotel",
+  "comune": "Vittorio Veneto",
+  "stelle": "5",
+  "sito": "https://www.coloniaresort.com/"
+ },
+ {
+  "id": "n13759560995",
+  "tipo": "albergo",
+  "nome": "da Meri tra le colline del prosecco DOCG locazione turistica",
+  "lat": 45.895,
+  "lon": 12.088955,
+  "categoria": "guest_house"
+ },
+ {
+  "id": "w253925745",
+  "tipo": "albergo",
+  "nome": "Dolce Colle",
+  "lat": 45.798524,
+  "lon": 12.09185,
+  "categoria": "chalet",
+  "comune": "Volpago del Montello",
+  "sito": "https://www.dolcecolle.it/",
+  "telefono": "+39 0423 604886"
+ },
+ {
+  "id": "n8957673717",
+  "tipo": "albergo",
+  "nome": "Duca Di Dolle",
+  "lat": 45.952535,
+  "lon": 12.176132,
+  "categoria": "hotel",
+  "sito": "https://ducadidolle.it/",
+  "telefono": "+39 0438 975809"
+ },
+ {
+  "id": "w175252458",
+  "tipo": "albergo",
+  "nome": "Due Carpini",
+  "lat": 45.901825,
+  "lon": 12.035681,
+  "categoria": "guest_house",
+  "sito": "https://www.duecarpini.it/"
+ },
+ {
+  "id": "n1957274864",
+  "tipo": "albergo",
+  "nome": "el Canevon",
+  "lat": 45.901414,
+  "lon": 12.253952,
+  "categoria": "guest_house",
+  "sito": "http://www.elcanevon.it/",
+  "telefono": "+39 0438 486646"
+ },
+ {
+  "id": "n1432500791",
+  "tipo": "albergo",
+  "nome": "Ernestina",
+  "lat": 45.944623,
+  "lon": 12.093227,
+  "categoria": "guest_house"
+ },
+ {
+  "id": "n1036363722",
+  "tipo": "albergo",
+  "nome": "Hotel \"Villa Soligo\"",
+  "lat": 45.911591,
+  "lon": 12.156562,
+  "categoria": "hotel",
+  "comune": "Farra di Soligo",
+  "stelle": "4",
+  "sito": "https://www.hotelvillasoligo.it",
+  "telefono": "+39 0438 842025"
+ },
+ {
+  "id": "n3039938747",
+  "tipo": "albergo",
+  "nome": "Hotel Calvi",
+  "lat": 46.007168,
+  "lon": 12.286003,
+  "categoria": "hotel",
+  "stelle": "3"
+ },
+ {
+  "id": "n6508948420",
+  "tipo": "albergo",
+  "nome": "Hotel Canon d'Oro",
+  "lat": 45.887972,
+  "lon": 12.2992,
+  "categoria": "hotel",
+  "comune": "Conegliano",
+  "stelle": "4",
+  "sito": "https://www.hotelcanondoro.it/",
+  "telefono": "+39 043834246"
+ },
+ {
+  "id": "w230987352",
+  "tipo": "albergo",
+  "nome": "Hotel Canova Sport & Relax",
+  "lat": 45.85923,
+  "lon": 11.930479,
+  "categoria": "hotel",
+  "comune": "Cavaso del Tomba",
+  "sito": "https://hotelcanova.net/",
+  "telefono": "+39 0423 562561;+39 0423 942044"
+ },
+ {
+  "id": "w97963650",
+  "tipo": "albergo",
+  "nome": "Hotel Città di Conegliano",
+  "lat": 45.888792,
+  "lon": 12.305777,
+  "categoria": "hotel",
+  "stelle": "4",
+  "sito": "https://www.hotelcittadiconegliano.it/"
+ },
+ {
+  "id": "n1859094021",
+  "tipo": "albergo",
+  "nome": "Hotel Contà",
+  "lat": 45.90133,
+  "lon": 12.174425,
+  "categoria": "hotel",
+  "stelle": "4",
+  "sito": "https://www.hotelconta.it/",
+  "telefono": "+39 0438 980435"
+ },
+ {
+  "id": "n3196371574",
+  "tipo": "albergo",
+  "nome": "Hotel Cristallo",
+  "lat": 45.887548,
+  "lon": 12.299397,
+  "categoria": "hotel",
+  "comune": "Conegliano",
+  "sito": "https://hotelcristalloconegliano.it/",
+  "telefono": "+39 0438 35445"
+ },
+ {
+  "id": "n1432765562",
+  "tipo": "albergo",
+  "nome": "Hotel dei Chiostri",
+  "lat": 45.953006,
+  "lon": 12.11855,
+  "categoria": "hotel"
+ },
+ {
+  "id": "n1434493395",
+  "tipo": "albergo",
+  "nome": "Hotel Diana",
+  "lat": 45.901726,
+  "lon": 11.994504,
+  "categoria": "hotel"
+ },
+ {
+  "id": "n10563578199",
+  "tipo": "albergo",
+  "nome": "Hotel Eurorest",
+  "lat": 45.887203,
+  "lon": 12.320535,
+  "categoria": "hotel"
+ },
+ {
+  "id": "w154159989",
+  "tipo": "albergo",
+  "nome": "Hotel Liberty",
+  "lat": 45.790667,
+  "lon": 12.255503,
+  "categoria": "hotel",
+  "comune": "Spresiano",
+  "telefono": "+39 0422 722933"
+ },
+ {
+  "id": "n2321129262",
+  "tipo": "albergo",
+  "nome": "Hotel Mirella",
+  "lat": 45.935251,
+  "lon": 12.418765,
+  "categoria": "hotel"
+ },
+ {
+  "id": "n10576238831",
+  "tipo": "albergo",
+  "nome": "Hotel Palladio",
+  "lat": 45.905829,
+  "lon": 12.335631,
+  "categoria": "hotel"
+ },
+ {
+  "id": "n4108451898",
+  "tipo": "albergo",
+  "nome": "Hotel Parè",
+  "lat": 45.87649,
+  "lon": 12.280774,
+  "categoria": "hotel"
+ },
+ {
+  "id": "n7313709229",
+  "tipo": "albergo",
+  "nome": "Hotel Primavera",
+  "lat": 45.931655,
+  "lon": 12.404776,
+  "categoria": "hotel",
+  "comune": "Godega di Sant'Urbano",
+  "stelle": "3"
+ },
+ {
+  "id": "n7640212929",
+  "tipo": "albergo",
+  "nome": "Hotel Ristorante Cima",
+  "lat": 45.892573,
+  "lon": 12.311305,
+  "categoria": "hotel"
+ },
+ {
+  "id": "n1883541912",
+  "tipo": "albergo",
+  "nome": "Hotel San Carlo",
+  "lat": 45.82574,
+  "lon": 12.25446,
+  "categoria": "hotel",
+  "sito": "https://www.hotelsancarlo.net/home.htm"
+ },
+ {
+  "id": "w183087225",
+  "tipo": "albergo",
+  "nome": "Hotel Tegorzo",
+  "lat": 45.907964,
+  "lon": 11.933646,
+  "categoria": "hotel",
+  "comune": "Setteville",
+  "stelle": "3",
+  "sito": "www.hoteltegorzo.it",
+  "telefono": "+39 0439 779547"
+ },
+ {
+  "id": "w152697807",
+  "tipo": "albergo",
+  "nome": "Hotel Terme",
+  "lat": 45.986844,
+  "lon": 12.29569,
+  "categoria": "hotel",
+  "comune": "Vittorio Veneto",
+  "sito": "http://www.hotelterme.tv",
+  "telefono": "+39 0438 554345"
+ },
+ {
+  "id": "n2426886875",
+  "tipo": "albergo",
+  "nome": "Hotel Villaguarda",
+  "lat": 45.927026,
+  "lon": 12.153105,
+  "categoria": "hotel",
+  "stelle": "3",
+  "sito": "https://www.villaguarda.it",
+  "telefono": "+39 0438 980814"
+ },
+ {
+  "id": "n2049493379",
+  "tipo": "albergo",
+  "nome": "I Balbi",
+  "lat": 45.864279,
+  "lon": 12.175902,
+  "categoria": "guest_house",
+  "sito": "http://www.ibalbi.com/",
+  "telefono": "+39 0438 895166"
+ },
+ {
+  "id": "n9136080817",
+  "tipo": "albergo",
+  "nome": "Il Giardino di San Paolo B&B",
+  "lat": 46.014403,
+  "lon": 11.921024,
+  "categoria": "guest_house",
+  "telefono": "+39 328 1252240"
+ },
+ {
+  "id": "w194590431",
+  "tipo": "albergo",
+  "nome": "Kefiko, l'alloggio",
+  "lat": 45.987077,
+  "lon": 12.402516,
+  "categoria": "guest_house",
+  "sito": "https://www.kefiko.it",
+  "telefono": "+393475234809"
+ },
+ {
+  "id": "n1750922849",
+  "tipo": "albergo",
+  "nome": "La casa del podestà",
+  "lat": 45.976725,
+  "lon": 12.291358,
+  "categoria": "guest_house"
+ },
+ {
+  "id": "n2154746404",
+  "tipo": "albergo",
+  "nome": "La Locanda",
+  "lat": 45.809408,
+  "lon": 11.975429,
+  "categoria": "hotel"
+ },
+ {
+  "id": "n9955851106",
+  "tipo": "albergo",
+  "nome": "La Meridiana",
+  "lat": 45.819518,
+  "lon": 12.037303,
+  "categoria": "guest_house",
+  "comune": "Crocetta del Montello",
+  "sito": "https://m.bb30.it/str.asp?id=22487",
+  "telefono": "+39 348 858 3054;+39 0423 665323"
+ },
+ {
+  "id": "n13064076757",
+  "tipo": "albergo",
+  "nome": "Le camere del nonno Momi",
+  "lat": 45.849615,
+  "lon": 12.311479,
+  "categoria": "guest_house",
+  "comune": "Mareno di Piave",
+  "sito": "https://www.nonnomomi.it/"
+ },
+ {
+  "id": "n5252993801",
+  "tipo": "albergo",
+  "nome": "Le Macine",
+  "lat": 45.978453,
+  "lon": 12.309497,
+  "categoria": "hotel",
+  "comune": "Vittorio Veneto",
+  "sito": "https://www.hotelristorantelemacine.it/",
+  "telefono": "+39 0438 940291"
+ },
+ {
+  "id": "w174468328",
+  "tipo": "albergo",
+  "nome": "Le Pervinche",
+  "lat": 45.92684,
+  "lon": 12.200416,
+  "categoria": "guest_house",
+  "comune": "Refrontolo",
+  "sito": "http://www.lepervinche.it/de/index.php",
+  "telefono": "+39 347 2289508"
+ },
+ {
+  "id": "n13762401999",
+  "tipo": "albergo",
+  "nome": "Locazione Turistica Adriana",
+  "lat": 45.970209,
+  "lon": 12.302457,
+  "categoria": "guest_house",
+  "comune": "Vittorio Veneto"
+ },
+ {
+  "id": "n13759357049",
+  "tipo": "albergo",
+  "nome": "Locazione Turistica El Sghirlo",
+  "lat": 45.858546,
+  "lon": 12.04733,
+  "categoria": "guest_house",
+  "comune": "Vidor"
+ },
+ {
+  "id": "n1798242909",
+  "tipo": "albergo",
+  "nome": "LOST PLACE (EX B&B)",
+  "lat": 45.971018,
+  "lon": 12.196648,
+  "categoria": "guest_house"
+ },
+ {
+  "id": "n2271962665",
+  "tipo": "albergo",
+  "nome": "Malga Doc de Fora",
+  "lat": 45.95868,
+  "lon": 11.968792,
+  "categoria": "chalet"
+ },
+ {
+  "id": "n8251520163",
+  "tipo": "albergo",
+  "nome": "Marco Polo Suite Resort",
+  "lat": 45.984107,
+  "lon": 12.309743,
+  "categoria": "hotel"
+ },
+ {
+  "id": "n13957516301",
+  "tipo": "albergo",
+  "nome": "Margi House",
+  "lat": 45.866039,
+  "lon": 12.016806,
+  "categoria": "apartment",
+  "sito": "https://bigolinocasa.wixsite.com/margihouse",
+  "telefono": "00393337385692"
+ },
+ {
+  "id": "n8121402065",
+  "tipo": "albergo",
+  "nome": "MARIKA Rooms & Breakfast",
+  "lat": 45.893505,
+  "lon": 12.167379,
+  "categoria": "guest_house"
+ },
+ {
+  "id": "w1148082621",
+  "tipo": "albergo",
+  "nome": "Nuova Filanda",
+  "lat": 45.897055,
+  "lon": 12.00014,
+  "categoria": "hotel",
+  "sito": "https://www.nuovafilanda.it/"
+ },
+ {
+  "id": "w857912556",
+  "tipo": "albergo",
+  "nome": "Prealpi Hotel",
+  "lat": 45.892417,
+  "lon": 12.327903,
+  "categoria": "hotel"
+ },
+ {
+  "id": "n1957274853",
+  "tipo": "albergo",
+  "nome": "Relais Le Betulle",
+  "lat": 45.898723,
+  "lon": 12.282441,
+  "categoria": "hotel",
+  "stelle": "4",
+  "sito": "http://www.relaislebetulle.com"
+ },
+ {
+  "id": "w198779967",
+  "tipo": "albergo",
+  "nome": "Rifugio San Bernardo",
+  "lat": 45.937808,
+  "lon": 12.039339,
+  "categoria": "guest_house",
+  "comune": "Valdobbiadene",
+  "sito": "https://rifugiosanbernardo.it/",
+  "telefono": "+39 0423 1993494"
+ },
+ {
+  "id": "w179701236",
+  "tipo": "albergo",
+  "nome": "Riva del Tor",
+  "lat": 45.92214,
+  "lon": 12.07554,
+  "categoria": "guest_house"
+ },
+ {
+  "id": "n12999269601",
+  "tipo": "albergo",
+  "nome": "Tenuta degli Ulivi",
+  "lat": 45.808521,
+  "lon": 12.151918,
+  "categoria": "guest_house"
+ },
+ {
+  "id": "n6327757792",
+  "tipo": "albergo",
+  "nome": "Vigneto Vecio",
+  "lat": 45.903742,
+  "lon": 12.035439,
+  "categoria": "guest_house",
+  "comune": "Valdobbiadene",
+  "telefono": "+39 0423 900338"
+ },
+ {
+  "id": "n1432765560",
+  "tipo": "albergo",
+  "nome": "Villa Abazzia",
+  "lat": 45.952861,
+  "lon": 12.118262,
+  "categoria": "hotel"
+ },
+ {
+  "id": "n7255166483",
+  "tipo": "albergo",
+  "nome": "Villa Barberina",
+  "lat": 45.903254,
+  "lon": 11.999114,
+  "categoria": "hotel"
+ },
+ {
+  "id": "n1432856838",
+  "tipo": "albergo",
+  "nome": "Villa Marcello Marinelli",
+  "lat": 45.970415,
+  "lon": 12.143018,
+  "categoria": "hotel"
+ },
+ {
+  "id": "w148338271",
+  "tipo": "albergo",
+  "nome": "Villa Novella B&B",
+  "lat": 45.825928,
+  "lon": 12.042632,
+  "categoria": "hotel",
+  "comune": "Crocetta del Montello"
+ },
+ {
+  "id": "w146059507",
+  "tipo": "albergo",
+  "nome": "Wanderlust",
+  "lat": 45.909583,
+  "lon": 12.269891,
+  "categoria": "apartment",
+  "sito": "https://wanderlust.kross.travel/"
+ },
+ {
+  "id": "n8000398446",
+  "tipo": "ristorante",
+  "nome": "A Casa Mia",
+  "lat": 45.845362,
+  "lon": 12.355421,
+  "comune": "Mareno di Piave",
+  "cucina": "pizza;italian"
+ },
+ {
+  "id": "n1411389369",
+  "tipo": "ristorante",
+  "nome": "Agnoletti",
+  "lat": 45.802758,
+  "lon": 12.168692
+ },
+ {
+  "id": "n10583883599",
+  "tipo": "ristorante",
+  "nome": "Agribirreria Petra Rubla",
+  "lat": 45.863462,
+  "lon": 11.954049
+ },
+ {
+  "id": "w148426341",
+  "tipo": "ristorante",
+  "nome": "Agriturismo \"Casera Vecia\"",
+  "lat": 46.015205,
+  "lon": 12.226217
+ },
+ {
+  "id": "n410885057",
+  "tipo": "ristorante",
+  "nome": "Agriturismo \"Da Gelsomina\"",
+  "lat": 45.948227,
+  "lon": 12.226145,
+  "cucina": "italian"
+ },
+ {
+  "id": "n7747191387",
+  "tipo": "ristorante",
+  "nome": "Agriturismo Al Castagno",
+  "lat": 45.824928,
+  "lon": 12.101098,
+  "cucina": "italian"
+ },
+ {
+  "id": "w306984337",
+  "tipo": "ristorante",
+  "nome": "Agriturismo al Col di Stella",
+  "lat": 45.943808,
+  "lon": 12.134977,
+  "comune": "Follina"
+ },
+ {
+  "id": "n12892125094",
+  "tipo": "ristorante",
+  "nome": "Agriturismo Camoi",
+  "lat": 45.885202,
+  "lon": 12.214762,
+  "comune": "Susegana",
+  "cucina": "regional",
+  "sito": "https://www.camoi.it/",
+  "telefono": "+39 0438 840423"
+ },
+ {
+  "id": "n882560287",
+  "tipo": "ristorante",
+  "nome": "Agriturismo Cantine Miraval",
+  "lat": 45.961692,
+  "lon": 12.221698
+ },
+ {
+  "id": "w425077769",
+  "tipo": "ristorante",
+  "nome": "Agriturismo Castelet",
+  "lat": 45.909381,
+  "lon": 11.996931,
+  "comune": "Valdobbiadene",
+  "cucina": "regional",
+  "sito": "https://www.agriturismocastelet.it/",
+  "telefono": "+39 334 1323566"
+ },
+ {
+  "id": "w198776348",
+  "tipo": "ristorante",
+  "nome": "AGRITURISMO Claudia Augusta Altinate",
+  "lat": 45.981833,
+  "lon": 12.119632,
+  "comune": "Valmareno, Follina",
+  "sito": "https://www.agriturismoclaudiaaugustaaltinate.com/",
+  "telefono": "+39 0438 971294 +39 329 603 5550"
+ },
+ {
+  "id": "n5062692776",
+  "tipo": "ristorante",
+  "nome": "Agriturismo da Luigino",
+  "lat": 45.827128,
+  "lon": 12.132058
+ },
+ {
+  "id": "n4879006102",
+  "tipo": "ristorante",
+  "nome": "Agriturismo da Zambon",
+  "lat": 45.8463,
+  "lon": 12.179901,
+  "telefono": "+390422885377"
+ },
+ {
+  "id": "n1760701657",
+  "tipo": "ristorante",
+  "nome": "Agriturismo Il Pettirosso",
+  "lat": 45.81708,
+  "lon": 12.133204
+ },
+ {
+  "id": "n1921723951",
+  "tipo": "ristorante",
+  "nome": "Agriturismo La Paterna",
+  "lat": 45.799672,
+  "lon": 12.153951,
+  "cucina": "regional",
+  "sito": "https://www.agriturismolapaterna.com/",
+  "telefono": "+393477118124"
+ },
+ {
+  "id": "n3097814698",
+  "tipo": "ristorante",
+  "nome": "Agriturismo La Violetta",
+  "lat": 45.794343,
+  "lon": 11.990625,
+  "cucina": "italian"
+ },
+ {
+  "id": "n11080635396",
+  "tipo": "ristorante",
+  "nome": "Agriturismo Le Colline",
+  "lat": 45.963971,
+  "lon": 12.273031,
+  "comune": "Cozzuolo, Vittorio Veneto",
+  "cucina": "regional;italian",
+  "sito": "lecollinecozzuolo.it",
+  "telefono": "+39 0438 560282"
+ },
+ {
+  "id": "n11414792751",
+  "tipo": "ristorante",
+  "nome": "Agriturismo Luca Corin",
+  "lat": 45.984422,
+  "lon": 12.122777
+ },
+ {
+  "id": "n800536666",
+  "tipo": "ristorante",
+  "nome": "Agriturismo Malga Canidi",
+  "lat": 45.993381,
+  "lon": 12.103609,
+  "comune": "Borgo Valbelluna",
+  "sito": "https://www.infodolomiti.it/dormire-e-mangiare/malghe/malga-canidi/6870-l1.html",
+  "telefono": "+393687536061"
+ },
+ {
+  "id": "w198772235",
+  "tipo": "ristorante",
+  "nome": "Agriturismo Malga Mont",
+  "lat": 45.974036,
+  "lon": 12.081293,
+  "telefono": "+393357215859"
+ },
+ {
+  "id": "n4828974719",
+  "tipo": "ristorante",
+  "nome": "Agriturismo Paradiso",
+  "lat": 45.818954,
+  "lon": 12.183455
+ },
+ {
+  "id": "n3913373846",
+  "tipo": "ristorante",
+  "nome": "Agriturismo Pian de Farnè",
+  "lat": 45.91706,
+  "lon": 12.034688
+ },
+ {
+  "id": "n3458149810",
+  "tipo": "ristorante",
+  "nome": "Agriturismo Pra De Roda",
+  "lat": 45.80251,
+  "lon": 12.003982,
+  "comune": "Caerano di San Marco",
+  "cucina": "italian",
+  "telefono": "+39 0423 650562"
+ },
+ {
+  "id": "n4704084259",
+  "tipo": "ristorante",
+  "nome": "Agriturismo Vecchio Tornio",
+  "lat": 45.883079,
+  "lon": 12.217522,
+  "comune": "Collalto",
+  "cucina": "italian",
+  "sito": "http://www.vecchiotornio.it",
+  "telefono": "+39 0438 840438"
+ },
+ {
+  "id": "w75310846",
+  "tipo": "ristorante",
+  "nome": "Agritursimo Col Maòr",
+  "lat": 45.849976,
+  "lon": 11.960091,
+  "comune": "Onigo di Pederobba",
+  "cucina": "italian",
+  "sito": "https://www.colmaor.it/",
+  "telefono": "+39 0423 560105"
+ },
+ {
+  "id": "n5301909209",
+  "tipo": "ristorante",
+  "nome": "Ai Gir",
+  "lat": 46.011142,
+  "lon": 12.051176,
+  "cucina": "regional"
+ },
+ {
+  "id": "n12100057966",
+  "tipo": "ristorante",
+  "nome": "Al Barique",
+  "lat": 45.986435,
+  "lon": 12.21723,
+  "cucina": "italian"
+ },
+ {
+  "id": "n7762287494",
+  "tipo": "ristorante",
+  "nome": "Al Caminetto",
+  "lat": 45.952444,
+  "lon": 12.118825
+ },
+ {
+  "id": "w146543505",
+  "tipo": "ristorante",
+  "nome": "Al Capitello",
+  "lat": 45.953326,
+  "lon": 12.233624,
+  "telefono": "+39 0438564279"
+ },
+ {
+  "id": "w175240477",
+  "tipo": "ristorante",
+  "nome": "Al Cartizze da Bepi Boret",
+  "lat": 45.887943,
+  "lon": 12.032517,
+  "cucina": "regional"
+ },
+ {
+  "id": "w148355917",
+  "tipo": "ristorante",
+  "nome": "Al Castear",
+  "lat": 45.793543,
+  "lon": 12.142969
+ },
+ {
+  "id": "n1431713119",
+  "tipo": "ristorante",
+  "nome": "Al Castelletto",
+  "lat": 45.968715,
+  "lon": 12.352927
+ },
+ {
+  "id": "w234280631",
+  "tipo": "ristorante",
+  "nome": "Al Cichetin",
+  "lat": 45.866301,
+  "lon": 12.39849
+ },
+ {
+  "id": "n8807333316",
+  "tipo": "ristorante",
+  "nome": "Al Cippo degli Arditi Osteria con Cucina",
+  "lat": 45.835142,
+  "lon": 12.117928,
+  "comune": "Volpago del Montello",
+  "telefono": "+39 0423 619767"
+ },
+ {
+  "id": "w183142031",
+  "tipo": "ristorante",
+  "nome": "Al Credazzo",
+  "lat": 45.906045,
+  "lon": 12.109908,
+  "comune": "Farra di Soligo",
+  "sito": "https://www.alcredazzo.it/"
+ },
+ {
+  "id": "n5911448733",
+  "tipo": "ristorante",
+  "nome": "Al Crostino",
+  "lat": 45.989427,
+  "lon": 12.296839,
+  "comune": "Vittorio Veneto",
+  "cucina": "pizza",
+  "telefono": "+39 0438 940454"
+ },
+ {
+  "id": "n1420206138",
+  "tipo": "ristorante",
+  "nome": "Al Gallo",
+  "lat": 45.899011,
+  "lon": 12.171996
+ },
+ {
+  "id": "n2787564313",
+  "tipo": "ristorante",
+  "nome": "Al Larin",
+  "lat": 45.945449,
+  "lon": 12.279575
+ },
+ {
+  "id": "n10693791110",
+  "tipo": "ristorante",
+  "nome": "Al Portego",
+  "lat": 45.866757,
+  "lon": 12.10328,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n6346004185",
+  "tipo": "ristorante",
+  "nome": "Albarossa Vini",
+  "lat": 45.920859,
+  "lon": 12.188053
+ },
+ {
+  "id": "n4148003389",
+  "tipo": "ristorante",
+  "nome": "Albergo Ristorante Flora",
+  "lat": 45.990209,
+  "lon": 12.294037,
+  "cucina": "local",
+  "stelle": "3",
+  "sito": "http://www.albergoristoranteflora.it",
+  "telefono": "+39 0438 53142"
+ },
+ {
+  "id": "n893062669",
+  "tipo": "ristorante",
+  "nome": "All'Oste Dia",
+  "lat": 45.971783,
+  "lon": 12.23395,
+  "cucina": "italian"
+ },
+ {
+  "id": "w148424220",
+  "tipo": "ristorante",
+  "nome": "Alle Grotte",
+  "lat": 46.007269,
+  "lon": 12.330971,
+  "comune": "Fregona",
+  "cucina": "fish;regional",
+  "sito": "https://www.danereoallegrotte.it",
+  "telefono": "+390438585493"
+ },
+ {
+  "id": "n13136541539",
+  "tipo": "ristorante",
+  "nome": "Antica Osteria",
+  "lat": 45.914175,
+  "lon": 12.170072
+ },
+ {
+  "id": "w152859536",
+  "tipo": "ristorante",
+  "nome": "Antica osteria Ester Muri",
+  "lat": 45.804574,
+  "lon": 12.118702,
+  "comune": "Volpago del Montello (TV)",
+  "telefono": "+39 0423 619958"
+ },
+ {
+  "id": "w175249434",
+  "tipo": "ristorante",
+  "nome": "Antica Osteria il Borgo",
+  "lat": 45.902366,
+  "lon": 12.009737
+ },
+ {
+  "id": "n4218071763",
+  "tipo": "ristorante",
+  "nome": "Antica Trattoria Stella",
+  "lat": 45.887099,
+  "lon": 12.296712
+ },
+ {
+  "id": "w173650528",
+  "tipo": "ristorante",
+  "nome": "Awel Mor Pub e Cucina Tipica",
+  "lat": 45.923191,
+  "lon": 12.15613,
+  "comune": "Follina",
+  "cucina": "regional",
+  "telefono": "+39 331 250 8284"
+ },
+ {
+  "id": "w146600611",
+  "tipo": "ristorante",
+  "nome": "Azienda Agricola Ca' Piadera",
+  "lat": 45.981094,
+  "lon": 12.254207,
+  "comune": "Tarzo",
+  "sito": "https://www.capiadera.com",
+  "telefono": "+390438586768"
+ },
+ {
+  "id": "n12231650123",
+  "tipo": "ristorante",
+  "nome": "Bar Casagrande Roberto",
+  "lat": 45.875192,
+  "lon": 12.345772,
+  "telefono": "+390438777159"
+ },
+ {
+  "id": "n34548834",
+  "tipo": "ristorante",
+  "nome": "Bar pizzeria 395",
+  "lat": 45.930414,
+  "lon": 12.071541,
+  "comune": "Combài",
+  "telefono": "+39 345 029 2799"
+ },
+ {
+  "id": "n1434182502",
+  "tipo": "ristorante",
+  "nome": "Belvedere",
+  "lat": 45.9053,
+  "lon": 12.039739
+ },
+ {
+  "id": "w198795689",
+  "tipo": "ristorante",
+  "nome": "Biss Badaliss",
+  "lat": 45.925943,
+  "lon": 12.065803,
+  "comune": "Combai",
+  "telefono": "+39 0438 960133"
+ },
+ {
+  "id": "n6564453335",
+  "tipo": "ristorante",
+  "nome": "Bosco del Falco",
+  "lat": 45.820751,
+  "lon": 12.125789,
+  "cucina": "regional",
+  "sito": "https://www.boscodelfalco.it/en/",
+  "telefono": "+39 0423 619797"
+ },
+ {
+  "id": "n6903630686",
+  "tipo": "ristorante",
+  "nome": "Busa dea Messa",
+  "lat": 45.820346,
+  "lon": 12.117229,
+  "cucina": "buschenschank;grill"
+ },
+ {
+  "id": "n7341073288",
+  "tipo": "ristorante",
+  "nome": "Ca Del Poggio",
+  "lat": 45.926391,
+  "lon": 12.248425,
+  "comune": "San Pietro di Feletto",
+  "sito": "https://www.cadelpoggio.it/",
+  "telefono": "+39 0438 486795"
+ },
+ {
+  "id": "n10544443575",
+  "tipo": "ristorante",
+  "nome": "Capolinea",
+  "lat": 45.878976,
+  "lon": 12.305015,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n4586813796",
+  "tipo": "ristorante",
+  "nome": "Casa Caldart",
+  "lat": 45.870431,
+  "lon": 12.008688,
+  "comune": "Valdobbiadene",
+  "sito": "https://www.ristorantecasacaldart.it/",
+  "telefono": "+39 0423 980333"
+ },
+ {
+  "id": "n2637133333",
+  "tipo": "ristorante",
+  "nome": "Casa Rossa",
+  "lat": 45.878294,
+  "lon": 11.95633
+ },
+ {
+  "id": "w146105389",
+  "tipo": "ristorante",
+  "nome": "Clou & Bella Vista",
+  "lat": 45.900909,
+  "lon": 12.346006,
+  "cucina": "italian"
+ },
+ {
+  "id": "n1750922829",
+  "tipo": "ristorante",
+  "nome": "Club degli spaghetti \"La Loggia\"",
+  "lat": 45.9768,
+  "lon": 12.293969,
+  "comune": "Vittorio Veneto",
+  "cucina": "italian"
+ },
+ {
+  "id": "w148336258",
+  "tipo": "ristorante",
+  "nome": "Col del Bosco",
+  "lat": 45.823966,
+  "lon": 12.155852
+ },
+ {
+  "id": "n2263376098",
+  "tipo": "ristorante",
+  "nome": "da Baiocco",
+  "lat": 46.015302,
+  "lon": 12.030427,
+  "comune": "Lentiai",
+  "telefono": "+39 0437 55 20 04"
+ },
+ {
+  "id": "n1579734266",
+  "tipo": "ristorante",
+  "nome": "Da Geronazzo",
+  "lat": 45.894791,
+  "lon": 12.024088
+ },
+ {
+  "id": "n1432500709",
+  "tipo": "ristorante",
+  "nome": "Da Gigetto",
+  "lat": 45.942147,
+  "lon": 12.090106
+ },
+ {
+  "id": "n2637289827",
+  "tipo": "ristorante",
+  "nome": "Da Nando",
+  "lat": 45.856837,
+  "lon": 11.989954
+ },
+ {
+  "id": "n10693789403",
+  "tipo": "ristorante",
+  "nome": "Da Toronto",
+  "lat": 45.867373,
+  "lon": 12.104135,
+  "cucina": "italian"
+ },
+ {
+  "id": "n2641928924",
+  "tipo": "ristorante",
+  "nome": "Da Ugo",
+  "lat": 45.865591,
+  "lon": 12.019032
+ },
+ {
+  "id": "w148425552",
+  "tipo": "ristorante",
+  "nome": "Dal Selvaggio",
+  "lat": 46.006374,
+  "lon": 12.31454,
+  "cucina": "regional"
+ },
+ {
+  "id": "n6221894685",
+  "tipo": "ristorante",
+  "nome": "de Gusto",
+  "lat": 45.812824,
+  "lon": 11.977847
+ },
+ {
+  "id": "n10560564126",
+  "tipo": "ristorante",
+  "nome": "Doppio Zero \"00\"",
+  "lat": 45.88545,
+  "lon": 12.298643,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n9993137346",
+  "tipo": "ristorante",
+  "nome": "Due Torri",
+  "lat": 45.873441,
+  "lon": 12.195867
+ },
+ {
+  "id": "n5600643322",
+  "tipo": "ristorante",
+  "nome": "Ecosteria Parco Santi Angeli",
+  "lat": 45.830779,
+  "lon": 12.140109,
+  "sito": "https://www.ecosteriasantiangeli.it/",
+  "telefono": "0039422771225"
+ },
+ {
+  "id": "n3265269697",
+  "tipo": "ristorante",
+  "nome": "Emozioni Enoteca Veneta",
+  "lat": 45.88011,
+  "lon": 12.283558,
+  "cucina": "pizza;italian"
+ },
+ {
+  "id": "n1859094020",
+  "tipo": "ristorante",
+  "nome": "Enoteca ristorante Al buon vino",
+  "lat": 45.900935,
+  "lon": 12.174209
+ },
+ {
+  "id": "n1431725928",
+  "tipo": "ristorante",
+  "nome": "Europa",
+  "lat": 45.98798,
+  "lon": 12.313476
+ },
+ {
+  "id": "n1757029613",
+  "tipo": "ristorante",
+  "nome": "Frank Baracca pizzeria e ristorante di pesce",
+  "lat": 45.824536,
+  "lon": 12.211387,
+  "cucina": "fish",
+  "sito": "https://www.frankbaracca.it",
+  "telefono": "+39 0422 779778"
+ },
+ {
+  "id": "n1519344843",
+  "tipo": "ristorante",
+  "nome": "Fuori Orario",
+  "lat": 45.893174,
+  "lon": 12.296691,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n4262230071",
+  "tipo": "ristorante",
+  "nome": "Ginza",
+  "lat": 45.871873,
+  "lon": 12.279898,
+  "cucina": "asian"
+ },
+ {
+  "id": "n1539203025",
+  "tipo": "ristorante",
+  "nome": "Giordano's Pizza",
+  "lat": 45.887543,
+  "lon": 12.302172,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n12151894362",
+  "tipo": "ristorante",
+  "nome": "Globus Ristopub",
+  "lat": 45.834193,
+  "lon": 12.27878
+ },
+ {
+  "id": "n10885288575",
+  "tipo": "ristorante",
+  "nome": "HC Ristorante Sushi",
+  "lat": 45.878411,
+  "lon": 12.295567,
+  "cucina": "japanese"
+ },
+ {
+  "id": "n12042283082",
+  "tipo": "ristorante",
+  "nome": "Horu - Ramen & Donburi",
+  "lat": 45.88267,
+  "lon": 12.294294,
+  "comune": "Conegliano",
+  "cucina": "ramen",
+  "sito": "https://www.horu.it/menu/",
+  "telefono": "+39 0438 937942"
+ },
+ {
+  "id": "n4653665840",
+  "tipo": "ristorante",
+  "nome": "Hostaria Via Caprera",
+  "lat": 46.005292,
+  "lon": 12.285562,
+  "comune": "Vittorio Veneto",
+  "cucina": "regional",
+  "sito": "https://hostariaviacaprera.com/",
+  "telefono": "+390438575220"
+ },
+ {
+  "id": "w198792980",
+  "tipo": "ristorante",
+  "nome": "Hosteria Al Babau",
+  "lat": 45.993229,
+  "lon": 12.174176
+ },
+ {
+  "id": "w234279328",
+  "tipo": "ristorante",
+  "nome": "Hotel Ristorante Pizzeria Calinferno",
+  "lat": 45.864604,
+  "lon": 12.404308,
+  "cucina": "pizza",
+  "stelle": "3",
+  "sito": "https://www.calinferno.it/home/structures/hotel-calinferno/"
+ },
+ {
+  "id": "n1491601264",
+  "tipo": "ristorante",
+  "nome": "I Templari",
+  "lat": 45.873842,
+  "lon": 12.24208
+ },
+ {
+  "id": "n10541876877",
+  "tipo": "ristorante",
+  "nome": "I-Sushi",
+  "lat": 45.886385,
+  "lon": 12.295262,
+  "cucina": "sushi"
+ },
+ {
+  "id": "n4217348700",
+  "tipo": "ristorante",
+  "nome": "Il Crostino",
+  "lat": 45.885245,
+  "lon": 12.298836,
+  "cucina": "pizza"
+ },
+ {
+  "id": "w144728985",
+  "tipo": "ristorante",
+  "nome": "Il Montello",
+  "lat": 45.817167,
+  "lon": 12.012669,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n2597201288",
+  "tipo": "ristorante",
+  "nome": "Il Pescatore",
+  "lat": 45.881312,
+  "lon": 11.959288
+ },
+ {
+  "id": "n1917503620",
+  "tipo": "ristorante",
+  "nome": "Istanbul City Kebap-Pizza-Grill Vittorio Vemeto",
+  "lat": 45.990102,
+  "lon": 12.298805,
+  "cucina": "grill;kebab;pizza"
+ },
+ {
+  "id": "n7179616561",
+  "tipo": "ristorante",
+  "nome": "Japan House",
+  "lat": 45.881188,
+  "lon": 12.325151,
+  "cucina": "japanese"
+ },
+ {
+  "id": "n2422152591",
+  "tipo": "ristorante",
+  "nome": "Japanhouse",
+  "lat": 45.855883,
+  "lon": 12.257043,
+  "comune": "Susegana",
+  "cucina": "chinese;japanese",
+  "telefono": "+39 0438 73422"
+ },
+ {
+  "id": "n13047914433",
+  "tipo": "ristorante",
+  "nome": "K2 Doner kebab",
+  "lat": 45.928724,
+  "lon": 12.39609,
+  "cucina": "kebab"
+ },
+ {
+  "id": "n1493414882",
+  "tipo": "ristorante",
+  "nome": "Kami",
+  "lat": 45.848556,
+  "lon": 12.256387
+ },
+ {
+  "id": "n1510206449",
+  "tipo": "ristorante",
+  "nome": "Kisaaki",
+  "lat": 45.815113,
+  "lon": 12.248029,
+  "cucina": "japanese"
+ },
+ {
+  "id": "n4820437422",
+  "tipo": "ristorante",
+  "nome": "L'Appetitosa",
+  "lat": 45.972493,
+  "lon": 12.231353,
+  "cucina": "pizza;chicken;burger;local;italian_pizza",
+  "telefono": "+39 0438 586352"
+ },
+ {
+  "id": "n9775731117",
+  "tipo": "ristorante",
+  "nome": "La Caveja Piadineria",
+  "lat": 45.98729,
+  "lon": 12.29908
+ },
+ {
+  "id": "n7761782885",
+  "tipo": "ristorante",
+  "nome": "La Corte",
+  "lat": 45.95277,
+  "lon": 12.11804
+ },
+ {
+  "id": "n1753750681",
+  "tipo": "ristorante",
+  "nome": "La Cucina di Crema",
+  "lat": 45.795496,
+  "lon": 12.158835,
+  "sito": "https://www.lacucinadicrema.it/",
+  "telefono": "+390422776042"
+ },
+ {
+  "id": "n2505574432",
+  "tipo": "ristorante",
+  "nome": "La Fenice",
+  "lat": 45.979691,
+  "lon": 12.310824,
+  "comune": "Vittorio Veneto",
+  "cucina": "pizza",
+  "telefono": "+390438552868"
+ },
+ {
+  "id": "n1432770749",
+  "tipo": "ristorante",
+  "nome": "La Fucina",
+  "lat": 45.96858,
+  "lon": 12.136023,
+  "cucina": "italian_pizza",
+  "sito": "https://www.castelbrando.it/ristoranti-bar/bar-ristorante-pizzeria-la-fucina/",
+  "telefono": "+3904389761"
+ },
+ {
+  "id": "n7227648788",
+  "tipo": "ristorante",
+  "nome": "La Ghiacciaia",
+  "lat": 45.852084,
+  "lon": 12.012481,
+  "cucina": "fine_dining",
+  "sito": "https://www.ristorantelaghiacciaia.com/",
+  "telefono": "+393928852228"
+ },
+ {
+  "id": "n3039870048",
+  "tipo": "ristorante",
+  "nome": "La Giraffa",
+  "lat": 45.999749,
+  "lon": 12.289838,
+  "cucina": "italian",
+  "sito": "http://osterialagiraffa.blogspot.com",
+  "telefono": "+39 0438 550269"
+ },
+ {
+  "id": "n2154746403",
+  "tipo": "ristorante",
+  "nome": "La Locanda",
+  "lat": 45.809391,
+  "lon": 11.975426
+ },
+ {
+  "id": "n7698519252",
+  "tipo": "ristorante",
+  "nome": "La me Diga",
+  "lat": 45.826465,
+  "lon": 12.210349
+ },
+ {
+  "id": "n10585165581",
+  "tipo": "ristorante",
+  "nome": "La Muchacha",
+  "lat": 45.888537,
+  "lon": 12.299594,
+  "cucina": "mexican"
+ },
+ {
+  "id": "n1636984563",
+  "tipo": "ristorante",
+  "nome": "La Perla",
+  "lat": 45.891671,
+  "lon": 12.312431,
+  "comune": "Conegliano",
+  "cucina": "chinese",
+  "telefono": "+39 0438 418214"
+ },
+ {
+  "id": "n10685129254",
+  "tipo": "ristorante",
+  "nome": "La Poke",
+  "lat": 45.883275,
+  "lon": 12.295173
+ },
+ {
+  "id": "n2029732884",
+  "tipo": "ristorante",
+  "nome": "La Rosa dei Venti",
+  "lat": 45.886626,
+  "lon": 12.309064,
+  "cucina": "pizza",
+  "sito": "https://larosadeiventipizzeria.it/",
+  "telefono": "+39 0438 418276"
+ },
+ {
+  "id": "n9862158911",
+  "tipo": "ristorante",
+  "nome": "La Rotonda",
+  "lat": 45.930732,
+  "lon": 11.93554
+ },
+ {
+  "id": "n2515582363",
+  "tipo": "ristorante",
+  "nome": "La Staccionata",
+  "lat": 45.927519,
+  "lon": 12.1532
+ },
+ {
+  "id": "n1435423962",
+  "tipo": "ristorante",
+  "nome": "La Vela",
+  "lat": 45.855085,
+  "lon": 12.2558
+ },
+ {
+  "id": "n1570926842",
+  "tipo": "ristorante",
+  "nome": "LaloPace pizzeria & bristro",
+  "lat": 45.833001,
+  "lon": 11.941842
+ },
+ {
+  "id": "n10544443574",
+  "tipo": "ristorante",
+  "nome": "Le 4 Stagioni",
+  "lat": 45.879589,
+  "lon": 12.30328,
+  "cucina": "pizza",
+  "telefono": "+39 0438 251296"
+ },
+ {
+  "id": "n12846826255",
+  "tipo": "ristorante",
+  "nome": "Le Grave Agriturismo",
+  "lat": 45.804935,
+  "lon": 12.285344
+ },
+ {
+  "id": "n5252993802",
+  "tipo": "ristorante",
+  "nome": "Le Macine",
+  "lat": 45.978655,
+  "lon": 12.309728,
+  "comune": "Vittorio Veneto",
+  "cucina": "regional",
+  "sito": "https://www.hotelristorantelemacine.it/",
+  "telefono": "+39 0438 940291"
+ },
+ {
+  "id": "n10685129251",
+  "tipo": "ristorante",
+  "nome": "Le Papere",
+  "lat": 45.883409,
+  "lon": 12.29527
+ },
+ {
+  "id": "n11482798518",
+  "tipo": "ristorante",
+  "nome": "Leo Pizza",
+  "lat": 45.835327,
+  "lon": 12.414298,
+  "comune": "Visnà",
+  "cucina": "pizza",
+  "telefono": "+390438740911"
+ },
+ {
+  "id": "n1434117506",
+  "tipo": "ristorante",
+  "nome": "Locanda Archi",
+  "lat": 45.895484,
+  "lon": 12.087138
+ },
+ {
+  "id": "w146599567",
+  "tipo": "ristorante",
+  "nome": "Locanda Codirosso",
+  "lat": 45.987459,
+  "lon": 12.248525,
+  "comune": "Nogarolo",
+  "cucina": "regional",
+  "sito": "http://www.locandalcodirosso.it/",
+  "telefono": "+390438523037"
+ },
+ {
+  "id": "n10138214412",
+  "tipo": "ristorante",
+  "nome": "Locanda da Condo",
+  "lat": 45.896977,
+  "lon": 12.08856,
+  "comune": "Col San Martino",
+  "sito": "locandadacondo.it"
+ },
+ {
+  "id": "n4933082420",
+  "tipo": "ristorante",
+  "nome": "Locanda da Gerry",
+  "lat": 45.830565,
+  "lon": 11.920837,
+  "sito": "https://www.ristorantedagerry.com",
+  "telefono": "+39 0423 545082"
+ },
+ {
+  "id": "n2304212661",
+  "tipo": "ristorante",
+  "nome": "Locanda da Lino",
+  "lat": 45.917365,
+  "lon": 12.16298
+ },
+ {
+  "id": "n6763213323",
+  "tipo": "ristorante",
+  "nome": "Locanda del Re",
+  "lat": 46.00454,
+  "lon": 11.937752,
+  "comune": "Feltre",
+  "cucina": "indian;italian;pizza",
+  "telefono": "+39 0439 1980105"
+ },
+ {
+  "id": "w173648703",
+  "tipo": "ristorante",
+  "nome": "Locanda La Candola",
+  "lat": 45.916005,
+  "lon": 12.14562,
+  "comune": "Soligo",
+  "cucina": "regional;fish",
+  "sito": "http://www.locandacandola.com/",
+  "telefono": "+39 04381863050"
+ },
+ {
+  "id": "n3326378952",
+  "tipo": "ristorante",
+  "nome": "Locanda La Lanterna",
+  "lat": 45.906494,
+  "lon": 12.125642
+ },
+ {
+  "id": "n1591348941",
+  "tipo": "ristorante",
+  "nome": "Locanda Ristorante San Daniele",
+  "lat": 45.872374,
+  "lon": 12.131224
+ },
+ {
+  "id": "w175240428",
+  "tipo": "ristorante",
+  "nome": "Locanda Sandi",
+  "lat": 45.885076,
+  "lon": 12.005096,
+  "comune": "Valdobbiadene",
+  "telefono": "+39 0423 976239"
+ },
+ {
+  "id": "n5054056371",
+  "tipo": "ristorante",
+  "nome": "Locanda Santa Mama",
+  "lat": 45.831081,
+  "lon": 12.09547
+ },
+ {
+  "id": "n10861340927",
+  "tipo": "ristorante",
+  "nome": "Luna's",
+  "lat": 45.883726,
+  "lon": 12.314813
+ },
+ {
+  "id": "n1230300453",
+  "tipo": "ristorante",
+  "nome": "Malga Barbaria",
+  "lat": 45.933636,
+  "lon": 12.019587,
+  "cucina": "regional"
+ },
+ {
+  "id": "n1230300762",
+  "tipo": "ristorante",
+  "nome": "Malga Mariech",
+  "lat": 45.941111,
+  "lon": 12.028955,
+  "cucina": "regional"
+ },
+ {
+  "id": "n4351264607",
+  "tipo": "ristorante",
+  "nome": "Malga Molvine Binot",
+  "lat": 45.937266,
+  "lon": 11.984277,
+  "comune": "Segusino"
+ },
+ {
+  "id": "w233843054",
+  "tipo": "ristorante",
+  "nome": "Mama's Pizza",
+  "lat": 45.927678,
+  "lon": 12.39723,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n10989490521",
+  "tipo": "ristorante",
+  "nome": "Me Gusta di Ciribolla Airis",
+  "lat": 45.904762,
+  "lon": 12.119549,
+  "comune": "Farra di Soligo",
+  "cucina": "pizza",
+  "telefono": "+39 0438 900004"
+ },
+ {
+  "id": "n7968011531",
+  "tipo": "ristorante",
+  "nome": "Merkanto",
+  "lat": 45.892665,
+  "lon": 12.161315
+ },
+ {
+  "id": "n2348343449",
+  "tipo": "ristorante",
+  "nome": "Metropolis",
+  "lat": 45.892269,
+  "lon": 12.309108,
+  "cucina": "pizza;italian",
+  "sito": "https://www.pizzeriametropolis.com/",
+  "telefono": "+39 0438 370491"
+ },
+ {
+  "id": "n1539203022",
+  "tipo": "ristorante",
+  "nome": "Mi Sa Sushi",
+  "lat": 45.875068,
+  "lon": 12.284851,
+  "cucina": "sushi"
+ },
+ {
+  "id": "n7770771760",
+  "tipo": "ristorante",
+  "nome": "Mocambo",
+  "lat": 45.965483,
+  "lon": 12.134717,
+  "sito": "https://ristorantebarmocambo.it/",
+  "telefono": "+390438975680"
+ },
+ {
+  "id": "n1262487643",
+  "tipo": "ristorante",
+  "nome": "mondaresca",
+  "lat": 45.946917,
+  "lon": 12.207214
+ },
+ {
+  "id": "n11134326966",
+  "tipo": "ristorante",
+  "nome": "Mulan Restaurant",
+  "lat": 45.98979,
+  "lon": 12.294307,
+  "comune": "Vittorio Veneto",
+  "cucina": "asian;chinese;japanese",
+  "sito": "https://vittorio.mulanrestaurant.com",
+  "telefono": "+39 334 242 6566"
+ },
+ {
+  "id": "n4391621391",
+  "tipo": "ristorante",
+  "nome": "Namaste",
+  "lat": 45.86994,
+  "lon": 12.276029,
+  "cucina": "indian",
+  "sito": "https://www.facebook.com/namasteconegliano"
+ },
+ {
+  "id": "n6350749292",
+  "tipo": "ristorante",
+  "nome": "Nettuno",
+  "lat": 45.876493,
+  "lon": 12.338598,
+  "cucina": "italian;pizza"
+ },
+ {
+  "id": "w145829070",
+  "tipo": "ristorante",
+  "nome": "New Garden",
+  "lat": 45.82853,
+  "lon": 12.255254
+ },
+ {
+  "id": "n10875761561",
+  "tipo": "ristorante",
+  "nome": "New Pizza 2000",
+  "lat": 45.883648,
+  "lon": 12.293658,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n10555383903",
+  "tipo": "ristorante",
+  "nome": "Oca Bianca",
+  "lat": 45.886446,
+  "lon": 12.295622
+ },
+ {
+  "id": "n4262225111",
+  "tipo": "ristorante",
+  "nome": "Old Wild West",
+  "lat": 45.871307,
+  "lon": 12.278609,
+  "cucina": "american"
+ },
+ {
+  "id": "n4058601741",
+  "tipo": "ristorante",
+  "nome": "Ombralonga",
+  "lat": 45.90154,
+  "lon": 11.998735
+ },
+ {
+  "id": "n10875761581",
+  "tipo": "ristorante",
+  "nome": "Ostaria Al Bacareto",
+  "lat": 45.885152,
+  "lon": 12.294935
+ },
+ {
+  "id": "n4130884618",
+  "tipo": "ristorante",
+  "nome": "Ostaria al Contadino",
+  "lat": 45.88421,
+  "lon": 12.308732,
+  "comune": "Conegliano",
+  "cucina": "regional;italian;coffee_shop;seafood;sandwich",
+  "telefono": "+39043822299"
+ },
+ {
+  "id": "n1608620113",
+  "tipo": "ristorante",
+  "nome": "Ostaria Cima",
+  "lat": 45.886974,
+  "lon": 12.298052
+ },
+ {
+  "id": "n3039938748",
+  "tipo": "ristorante",
+  "nome": "Ostaria Concordia",
+  "lat": 46.014988,
+  "lon": 12.283738
+ },
+ {
+  "id": "n9775732418",
+  "tipo": "ristorante",
+  "nome": "Osteria",
+  "lat": 45.968789,
+  "lon": 12.144002
+ },
+ {
+  "id": "n1432775737",
+  "tipo": "ristorante",
+  "nome": "Osteria A La Becasse",
+  "lat": 45.969378,
+  "lon": 12.127969,
+  "comune": "Valmareno",
+  "cucina": "regional"
+ },
+ {
+  "id": "n5263598121",
+  "tipo": "ristorante",
+  "nome": "Osteria Ae Perdonanze",
+  "lat": 45.971447,
+  "lon": 12.281874,
+  "cucina": "italian;local;buschenschank",
+  "sito": "http://www.aeperdonanze.it",
+  "telefono": "+39 348 6103898"
+ },
+ {
+  "id": "w148336442",
+  "tipo": "ristorante",
+  "nome": "Osteria ai Pioppi",
+  "lat": 45.843192,
+  "lon": 12.180438,
+  "comune": "Nervesa della Battaglia",
+  "sito": "https://www.aipioppi.com/",
+  "telefono": "+39 0422 773303"
+ },
+ {
+  "id": "n11423549130",
+  "tipo": "ristorante",
+  "nome": "Osteria Aidolà",
+  "lat": 45.883015,
+  "lon": 12.291602,
+  "cucina": "regional;italian"
+ },
+ {
+  "id": "n8244881384",
+  "tipo": "ristorante",
+  "nome": "Osteria al Bagolaro",
+  "lat": 45.807954,
+  "lon": 12.393438
+ },
+ {
+  "id": "n12101986250",
+  "tipo": "ristorante",
+  "nome": "Osteria al Becher",
+  "lat": 45.984802,
+  "lon": 12.235682,
+  "cucina": "italian",
+  "telefono": "+39 349 859 4837"
+ },
+ {
+  "id": "n2515582364",
+  "tipo": "ristorante",
+  "nome": "Osteria al Capolinea",
+  "lat": 45.929435,
+  "lon": 12.150213
+ },
+ {
+  "id": "n14206158483",
+  "tipo": "ristorante",
+  "nome": "Osteria al Castagner",
+  "lat": 45.814865,
+  "lon": 11.981302
+ },
+ {
+  "id": "w173645268",
+  "tipo": "ristorante",
+  "nome": "Osteria al Castelletto",
+  "lat": 45.921487,
+  "lon": 12.158033
+ },
+ {
+  "id": "n5556229324",
+  "tipo": "ristorante",
+  "nome": "Osteria Al Contadin",
+  "lat": 45.929725,
+  "lon": 12.073035
+ },
+ {
+  "id": "n1420213177",
+  "tipo": "ristorante",
+  "nome": "Osteria Al Portego",
+  "lat": 45.898594,
+  "lon": 12.172266
+ },
+ {
+  "id": "n1957274820",
+  "tipo": "ristorante",
+  "nome": "Osteria all'Antica Guizza",
+  "lat": 45.905254,
+  "lon": 12.26364,
+  "comune": "Conegliano",
+  "cucina": "italian;regional",
+  "sito": "https://www.osteriaguizza.it/",
+  "telefono": "+39 0438 189 3012"
+ },
+ {
+  "id": "n4933109781",
+  "tipo": "ristorante",
+  "nome": "Osteria alla Baracca",
+  "lat": 45.840303,
+  "lon": 11.918578
+ },
+ {
+  "id": "w173650910",
+  "tipo": "ristorante",
+  "nome": "Osteria alla Baracca",
+  "lat": 45.907639,
+  "lon": 12.134401,
+  "comune": "Farra di Soligo",
+  "cucina": "regional",
+  "telefono": "+39 0438 801357"
+ },
+ {
+  "id": "n4933041747",
+  "tipo": "ristorante",
+  "nome": "Osteria alla Chiesa",
+  "lat": 45.830272,
+  "lon": 11.920961
+ },
+ {
+  "id": "n1957274844",
+  "tipo": "ristorante",
+  "nome": "Osteria alla Sorte",
+  "lat": 45.900349,
+  "lon": 12.280163,
+  "comune": "Conegliano",
+  "cucina": "italian;regional",
+  "telefono": "+39 0438 24128"
+ },
+ {
+  "id": "n13063272601",
+  "tipo": "ristorante",
+  "nome": "Osteria ca' dei Loff",
+  "lat": 45.968163,
+  "lon": 12.146874,
+  "cucina": "italian",
+  "sito": "https://www.cadeiloff.it/",
+  "telefono": "+393396040166"
+ },
+ {
+  "id": "n12062068742",
+  "tipo": "ristorante",
+  "nome": "Osteria Cescato",
+  "lat": 45.807333,
+  "lon": 12.096259,
+  "cucina": "italian",
+  "telefono": "+39 042323874"
+ },
+ {
+  "id": "n13359164319",
+  "tipo": "ristorante",
+  "nome": "Osteria Ciao Bei",
+  "lat": 45.858811,
+  "lon": 12.186338,
+  "comune": "Susegana",
+  "telefono": "+39 0438895243"
+ },
+ {
+  "id": "n13727767955",
+  "tipo": "ristorante",
+  "nome": "Osteria Colombina",
+  "lat": 45.98522,
+  "lon": 11.960743,
+  "comune": "Feltre"
+ },
+ {
+  "id": "n1434210191",
+  "tipo": "ristorante",
+  "nome": "Osteria Da Coce",
+  "lat": 45.87427,
+  "lon": 12.028827
+ },
+ {
+  "id": "n1593400638",
+  "tipo": "ristorante",
+  "nome": "Osteria da Coche",
+  "lat": 45.875138,
+  "lon": 12.029845
+ },
+ {
+  "id": "n10945719519",
+  "tipo": "ristorante",
+  "nome": "Osteria da Coche",
+  "lat": 45.874449,
+  "lon": 12.029592,
+  "telefono": "+39 0423 982 007"
+ },
+ {
+  "id": "n1487497367",
+  "tipo": "ristorante",
+  "nome": "Osteria da Elio",
+  "lat": 45.888432,
+  "lon": 12.363632
+ },
+ {
+  "id": "w59578660",
+  "tipo": "ristorante",
+  "nome": "Osteria da Guarnier",
+  "lat": 45.826737,
+  "lon": 12.010691
+ },
+ {
+  "id": "w173648010",
+  "tipo": "ristorante",
+  "nome": "Osteria da Norio",
+  "lat": 45.912683,
+  "lon": 12.154131,
+  "comune": "Farra di Soligo",
+  "cucina": "regional",
+  "telefono": "+39 331 940 5195"
+ },
+ {
+  "id": "n3232958769",
+  "tipo": "ristorante",
+  "nome": "Osteria da Tenno",
+  "lat": 45.86196,
+  "lon": 12.302082,
+  "comune": "Santa Lucia di Piave",
+  "cucina": "regional"
+ },
+ {
+  "id": "n12969344193",
+  "tipo": "ristorante",
+  "nome": "Osteria di Collalbrigo",
+  "lat": 45.885073,
+  "lon": 12.265262,
+  "cucina": "regional",
+  "telefono": "+39 0438 189 9816"
+ },
+ {
+  "id": "n1644002328",
+  "tipo": "ristorante",
+  "nome": "Osteria di Lancio",
+  "lat": 45.792647,
+  "lon": 11.939189
+ },
+ {
+  "id": "n1510035102",
+  "tipo": "ristorante",
+  "nome": "Osteria Jodo",
+  "lat": 45.79209,
+  "lon": 11.980465
+ },
+ {
+  "id": "n718038124",
+  "tipo": "ristorante",
+  "nome": "Osteria La Muda",
+  "lat": 46.005732,
+  "lon": 12.169836,
+  "cucina": "regional",
+  "sito": "https://www.lamudadisanboldo.it"
+ },
+ {
+  "id": "n693022343",
+  "tipo": "ristorante",
+  "nome": "Osteria Montello",
+  "lat": 45.804864,
+  "lon": 12.18839
+ },
+ {
+  "id": "n4058599644",
+  "tipo": "ristorante",
+  "nome": "Osteria Pellegrina",
+  "lat": 45.899072,
+  "lon": 11.993847
+ },
+ {
+  "id": "n1781398974",
+  "tipo": "ristorante",
+  "nome": "Osteria Romolet",
+  "lat": 45.947241,
+  "lon": 11.967813
+ },
+ {
+  "id": "n4579809319",
+  "tipo": "ristorante",
+  "nome": "Osteria Strachin",
+  "lat": 45.81785,
+  "lon": 11.922276,
+  "telefono": "+39 0423 952795"
+ },
+ {
+  "id": "n1321507848",
+  "tipo": "ristorante",
+  "nome": "Osteria Tre Corone",
+  "lat": 45.895955,
+  "lon": 12.295079
+ },
+ {
+  "id": "n1296729265",
+  "tipo": "ristorante",
+  "nome": "Osteria Vin e Pit",
+  "lat": 46.003574,
+  "lon": 12.108214
+ },
+ {
+  "id": "n2939117675",
+  "tipo": "ristorante",
+  "nome": "Osti-nati",
+  "lat": 45.797104,
+  "lon": 12.049815,
+  "comune": "Montebelluna",
+  "sito": "http://www.osti-nati.it/",
+  "telefono": "+39 0423300375"
+ },
+ {
+  "id": "w146596417",
+  "tipo": "ristorante",
+  "nome": "Our Rustica",
+  "lat": 45.98365,
+  "lon": 12.256047,
+  "sito": "https://www.ourrustica.com/",
+  "telefono": "+39 348 785 8669"
+ },
+ {
+  "id": "n4787694030",
+  "tipo": "ristorante",
+  "nome": "Pizza Loca di Da Dalt William",
+  "lat": 45.848661,
+  "lon": 12.285941,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n2107688851",
+  "tipo": "ristorante",
+  "nome": "Pizzeria",
+  "lat": 45.987742,
+  "lon": 12.150825
+ },
+ {
+  "id": "n1539203015",
+  "tipo": "ristorante",
+  "nome": "Pizzeria \"Il Saraceno\"",
+  "lat": 45.870643,
+  "lon": 12.272108,
+  "cucina": "pizza",
+  "sito": "www.pizzeriailsaraceno.com"
+ },
+ {
+  "id": "n1062349606",
+  "tipo": "ristorante",
+  "nome": "Pizzeria \"Lo Straniero\"",
+  "lat": 45.884894,
+  "lon": 12.307275,
+  "cucina": "pizza",
+  "sito": "https://www.lostraniero.com/",
+  "telefono": "+39 0438 31851"
+ },
+ {
+  "id": "n3034877633",
+  "tipo": "ristorante",
+  "nome": "Pizzeria 900",
+  "lat": 45.858524,
+  "lon": 12.052558,
+  "comune": "Vidor",
+  "cucina": "pizza"
+ },
+ {
+  "id": "n2830434768",
+  "tipo": "ristorante",
+  "nome": "Pizzeria Agli Angeli",
+  "lat": 45.898804,
+  "lon": 12.163737,
+  "comune": "Pieve di Soligo",
+  "cucina": "pizza",
+  "telefono": "+39 0438 1794966"
+ },
+ {
+  "id": "n14049461415",
+  "tipo": "ristorante",
+  "nome": "Pizzeria Ai Laghi",
+  "lat": 45.984985,
+  "lon": 12.210274
+ },
+ {
+  "id": "n1575560461",
+  "tipo": "ristorante",
+  "nome": "Pizzeria al 128",
+  "lat": 45.999426,
+  "lon": 12.28936,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n10541876875",
+  "tipo": "ristorante",
+  "nome": "Pizzeria al Cantonet - Conegliano",
+  "lat": 45.887324,
+  "lon": 12.298586,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n1705180607",
+  "tipo": "ristorante",
+  "nome": "Pizzeria Al Fogher",
+  "lat": 45.888112,
+  "lon": 12.30023,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n6845352126",
+  "tipo": "ristorante",
+  "nome": "Pizzeria al Glicine",
+  "lat": 45.800843,
+  "lon": 12.039497,
+  "comune": "Montebelluna",
+  "cucina": "pizza",
+  "sito": "https://m.facebook.com/Pizzeria-Al-Glicine-957797467639273/",
+  "telefono": "+39 331 968 3808"
+ },
+ {
+  "id": "n1432901078",
+  "tipo": "ristorante",
+  "nome": "Pizzeria al Lido",
+  "lat": 45.98484,
+  "lon": 12.216272,
+  "cucina": "pizza",
+  "telefono": "+390438562030"
+ },
+ {
+  "id": "n1740081976",
+  "tipo": "ristorante",
+  "nome": "Pizzeria al Tiglio",
+  "lat": 45.811499,
+  "lon": 12.185497
+ },
+ {
+  "id": "n3034877634",
+  "tipo": "ristorante",
+  "nome": "Pizzeria Al Tropical",
+  "lat": 45.861577,
+  "lon": 12.0801
+ },
+ {
+  "id": "n6542724727",
+  "tipo": "ristorante",
+  "nome": "Pizzeria Azzurra",
+  "lat": 45.855947,
+  "lon": 12.024316,
+  "cucina": "pizza;italian",
+  "telefono": "+390423 688710"
+ },
+ {
+  "id": "n542693965",
+  "tipo": "ristorante",
+  "nome": "Pizzeria California",
+  "lat": 45.9201,
+  "lon": 12.355332,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n4398996559",
+  "tipo": "ristorante",
+  "nome": "Pizzeria Casa Della Pasqualina",
+  "lat": 45.867674,
+  "lon": 12.311319,
+  "comune": "Conegliano",
+  "telefono": "+39 0438 32680"
+ },
+ {
+  "id": "n10612623825",
+  "tipo": "ristorante",
+  "nome": "Pizzeria D'asporto 23",
+  "lat": 45.856612,
+  "lon": 11.989383,
+  "cucina": "pizza",
+  "telefono": "+39 3285455727"
+ },
+ {
+  "id": "n1420210414",
+  "tipo": "ristorante",
+  "nome": "Pizzeria da asporto Tramonti",
+  "lat": 45.909166,
+  "lon": 12.173295,
+  "telefono": "+39 0438 980466"
+ },
+ {
+  "id": "n1417472270",
+  "tipo": "ristorante",
+  "nome": "Pizzeria da Gigi",
+  "lat": 45.93452,
+  "lon": 12.414706,
+  "cucina": "italian"
+ },
+ {
+  "id": "n4244808777",
+  "tipo": "ristorante",
+  "nome": "Pizzeria Da Michele",
+  "lat": 45.815702,
+  "lon": 12.013022,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n14097433951",
+  "tipo": "ristorante",
+  "nome": "Pizzeria Da Renata",
+  "lat": 45.850137,
+  "lon": 12.005447,
+  "cucina": "pizza",
+  "telefono": "+393942364197"
+ },
+ {
+  "id": "n4058595483",
+  "tipo": "ristorante",
+  "nome": "Pizzeria Darling",
+  "lat": 45.900668,
+  "lon": 11.994045
+ },
+ {
+  "id": "n1435517140",
+  "tipo": "ristorante",
+  "nome": "Pizzeria Eldorado",
+  "lat": 45.905255,
+  "lon": 12.126378
+ },
+ {
+  "id": "n1432909053",
+  "tipo": "ristorante",
+  "nome": "Pizzeria Fronte Lago",
+  "lat": 45.982808,
+  "lon": 12.226807,
+  "cucina": "italian"
+ },
+ {
+  "id": "n8804670697",
+  "tipo": "ristorante",
+  "nome": "Pizzeria I due sposi",
+  "lat": 45.848084,
+  "lon": 12.286704
+ },
+ {
+  "id": "n1438708959",
+  "tipo": "ristorante",
+  "nome": "Pizzeria L'Amalfitana",
+  "lat": 45.815533,
+  "lon": 12.351332
+ },
+ {
+  "id": "n11088337641",
+  "tipo": "ristorante",
+  "nome": "Pizzeria L'Angolino",
+  "lat": 45.891743,
+  "lon": 12.305315,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n4108475592",
+  "tipo": "ristorante",
+  "nome": "Pizzeria La Botte",
+  "lat": 45.876503,
+  "lon": 12.280906,
+  "comune": "Conegliano",
+  "cucina": "pizza;friture",
+  "sito": "https://restaurantguru.com/Pizzeria-alla-Botte-Conegliano",
+  "telefono": "+390438453346"
+ },
+ {
+  "id": "n1432859726",
+  "tipo": "ristorante",
+  "nome": "Pizzeria la Serenissima",
+  "lat": 45.96633,
+  "lon": 12.141889
+ },
+ {
+  "id": "n1405800299",
+  "tipo": "ristorante",
+  "nome": "Pizzeria La Spiga d'Oro",
+  "lat": 45.877566,
+  "lon": 11.958379
+ },
+ {
+  "id": "n2378343058",
+  "tipo": "ristorante",
+  "nome": "Pizzeria La Strana Coppia",
+  "lat": 45.823824,
+  "lon": 12.216368,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n1420210375",
+  "tipo": "ristorante",
+  "nome": "Pizzeria La Terrazza di Padoin Silvio",
+  "lat": 45.907331,
+  "lon": 12.173753,
+  "cucina": "pizza",
+  "sito": "https://www.pizzerialaterrazza.it/",
+  "telefono": "+39 0438 980310"
+ },
+ {
+  "id": "w365916291",
+  "tipo": "ristorante",
+  "nome": "Pizzeria La VacaMatta",
+  "lat": 45.908406,
+  "lon": 12.134512,
+  "comune": "Farra di Soligo",
+  "cucina": "pizza",
+  "telefono": "+39 0438 900120"
+ },
+ {
+  "id": "n1432963391",
+  "tipo": "ristorante",
+  "nome": "Pizzeria Le Fronde",
+  "lat": 45.926448,
+  "lon": 12.208955
+ },
+ {
+  "id": "n10239137300",
+  "tipo": "ristorante",
+  "nome": "Pizzeria Mura Bastia",
+  "lat": 45.864567,
+  "lon": 11.980959,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n8000398447",
+  "tipo": "ristorante",
+  "nome": "Pizzeria Nettuno",
+  "lat": 45.842899,
+  "lon": 12.34832,
+  "comune": "Mareno di Piave",
+  "cucina": "pizza"
+ },
+ {
+  "id": "n13138885590",
+  "tipo": "ristorante",
+  "nome": "Pizzeria Oriente",
+  "lat": 45.962384,
+  "lon": 12.325047,
+  "telefono": "+390438501681"
+ },
+ {
+  "id": "w198792752",
+  "tipo": "ristorante",
+  "nome": "Pizzeria Paradiso",
+  "lat": 45.990654,
+  "lon": 12.172582,
+  "cucina": "italian",
+  "telefono": "+390438 85747"
+ },
+ {
+  "id": "n6627135916",
+  "tipo": "ristorante",
+  "nome": "Pizzeria Rico's 2",
+  "lat": 45.899634,
+  "lon": 12.173778,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n4567153247",
+  "tipo": "ristorante",
+  "nome": "Pizzeria ristorante Don Matteo",
+  "lat": 45.855546,
+  "lon": 12.017355,
+  "comune": "Covolo di Pederobba",
+  "telefono": "+39 0423 868461;+39 3737821624"
+ },
+ {
+  "id": "n5770944395",
+  "tipo": "ristorante",
+  "nome": "Pizzeria Ristorante Margherita",
+  "lat": 45.988493,
+  "lon": 12.297583,
+  "comune": "Vittorio Veneto",
+  "sito": "https://www.facebook.com/pizzeriamargheritavv"
+ },
+ {
+  "id": "n10336933957",
+  "tipo": "ristorante",
+  "nome": "Pizzeria Ristorante Panta Rei",
+  "lat": 45.878957,
+  "lon": 12.306071,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n13954580561",
+  "tipo": "ristorante",
+  "nome": "Pizzeria San Remo2",
+  "lat": 45.99304,
+  "lon": 12.297139,
+  "cucina": "pizza",
+  "sito": "https://www.facebook.com/p/Pizzeria-San-Remo-2-61574780112191/"
+ },
+ {
+  "id": "n10560564125",
+  "tipo": "ristorante",
+  "nome": "Pokè Club Conegliano",
+  "lat": 45.885484,
+  "lon": 12.298614,
+  "cucina": "asian"
+ },
+ {
+  "id": "n1753755092",
+  "tipo": "ristorante",
+  "nome": "Prosciutteria al Giardino",
+  "lat": 45.793349,
+  "lon": 12.170073
+ },
+ {
+  "id": "n10861211395",
+  "tipo": "ristorante",
+  "nome": "Reebs",
+  "lat": 45.881018,
+  "lon": 12.313474
+ },
+ {
+  "id": "w148387151",
+  "tipo": "ristorante",
+  "nome": "Rifugio Alpino Pian delle Femene",
+  "lat": 46.01346,
+  "lon": 12.227691
+ },
+ {
+  "id": "n4218000042",
+  "tipo": "ristorante",
+  "nome": "Ristorante A Casa De Giorgio",
+  "lat": 45.886014,
+  "lon": 12.294591,
+  "sito": "http://ristorantecasadegiorgio.it",
+  "telefono": "+39 0438 336918"
+ },
+ {
+  "id": "n1748598684",
+  "tipo": "ristorante",
+  "nome": "Ristorante Ai Pini",
+  "lat": 45.970788,
+  "lon": 12.234349,
+  "cucina": "italian"
+ },
+ {
+  "id": "n3714397054",
+  "tipo": "ristorante",
+  "nome": "Ristorante al Castello",
+  "lat": 45.889712,
+  "lon": 12.294638,
+  "comune": "Conegliano",
+  "telefono": "+39 0438 22379"
+ },
+ {
+  "id": "n4215815171",
+  "tipo": "ristorante",
+  "nome": "Ristorante al Corso",
+  "lat": 45.878526,
+  "lon": 12.293891
+ },
+ {
+  "id": "n1433250496",
+  "tipo": "ristorante",
+  "nome": "Ristorante al ponte di Maset",
+  "lat": 45.941568,
+  "lon": 12.243337
+ },
+ {
+  "id": "n4218013294",
+  "tipo": "ristorante",
+  "nome": "Ristorante Al Salisà",
+  "lat": 45.886205,
+  "lon": 12.295326,
+  "sito": "https://www.ristorantealsalisa.com/",
+  "telefono": "+39 0438 24288"
+ },
+ {
+  "id": "n4109711689",
+  "tipo": "ristorante",
+  "nome": "Ristorante Amadio",
+  "lat": 45.845854,
+  "lon": 12.150664,
+  "comune": "Nervesa della Battaglia",
+  "cucina": "italian",
+  "telefono": "+39 0422 771194"
+ },
+ {
+  "id": "w148426481",
+  "tipo": "ristorante",
+  "nome": "Ristorante Antica Vittorio",
+  "lat": 46.006325,
+  "lon": 12.285527,
+  "sito": "http://www.anticavittorio.it/"
+ },
+ {
+  "id": "w97476853",
+  "tipo": "ristorante",
+  "nome": "Ristorante Bar Da John",
+  "lat": 45.890666,
+  "lon": 12.329425,
+  "cucina": "italian"
+ },
+ {
+  "id": "n1444361008",
+  "tipo": "ristorante",
+  "nome": "Ristorante Boomerang",
+  "lat": 45.831589,
+  "lon": 12.140982
+ },
+ {
+  "id": "w492972624",
+  "tipo": "ristorante",
+  "nome": "Ristorante Bragosso",
+  "lat": 45.834502,
+  "lon": 12.021065,
+  "comune": "Cornuda",
+  "cucina": "regional",
+  "sito": "https://www.ristorantebragosso.com/",
+  "telefono": "+39 0423 665473"
+ },
+ {
+  "id": "w174478964",
+  "tipo": "ristorante",
+  "nome": "Ristorante Calizia",
+  "lat": 45.897315,
+  "lon": 12.090255,
+  "comune": "Col San Martino",
+  "cucina": "italian",
+  "telefono": "+393335834043"
+ },
+ {
+  "id": "n1430421698",
+  "tipo": "ristorante",
+  "nome": "Ristorante Casa Brusada",
+  "lat": 45.81247,
+  "lon": 12.039417,
+  "cucina": "italian"
+ },
+ {
+  "id": "n1435500687",
+  "tipo": "ristorante",
+  "nome": "Ristorante Casa Rossa",
+  "lat": 45.915618,
+  "lon": 12.147708
+ },
+ {
+  "id": "n11584096980",
+  "tipo": "ristorante",
+  "nome": "Ristorante Da Brun",
+  "lat": 45.947358,
+  "lon": 12.184351
+ },
+ {
+  "id": "n1820713539",
+  "tipo": "ristorante",
+  "nome": "Ristorante Galivm",
+  "lat": 45.996747,
+  "lon": 12.29133,
+  "comune": "Vittorio Veneto",
+  "sito": "https://www.galivm.it/"
+ },
+ {
+  "id": "w147812790",
+  "tipo": "ristorante",
+  "nome": "Ristorante Grillo",
+  "lat": 46.011298,
+  "lon": 12.371808,
+  "cucina": "barbecue;steak_house"
+ },
+ {
+  "id": "n897525415",
+  "tipo": "ristorante",
+  "nome": "Ristorante il \"Mondragon\"",
+  "lat": 45.957238,
+  "lon": 12.209341
+ },
+ {
+  "id": "n1405820098",
+  "tipo": "ristorante",
+  "nome": "Ristorante il Ciliegio",
+  "lat": 45.795879,
+  "lon": 11.931657
+ },
+ {
+  "id": "n13858972727",
+  "tipo": "ristorante",
+  "nome": "Ristorante la 28° buca",
+  "lat": 45.863132,
+  "lon": 11.931015
+ },
+ {
+  "id": "n1757040784",
+  "tipo": "ristorante",
+  "nome": "Ristorante La Baita",
+  "lat": 45.810281,
+  "lon": 12.147331
+ },
+ {
+  "id": "n1757029653",
+  "tipo": "ristorante",
+  "nome": "Ristorante La Panoramica",
+  "lat": 45.831188,
+  "lon": 12.198968
+ },
+ {
+  "id": "n842261099",
+  "tipo": "ristorante",
+  "nome": "Ristorante La Pineta",
+  "lat": 46.007777,
+  "lon": 12.169003,
+  "cucina": "italian"
+ },
+ {
+  "id": "n842261209",
+  "tipo": "ristorante",
+  "nome": "Ristorante Laris",
+  "lat": 46.007002,
+  "lon": 12.169242,
+  "cucina": "italian",
+  "sito": "www.ristorantelaris.it"
+ },
+ {
+  "id": "n1900173171",
+  "tipo": "ristorante",
+  "nome": "Ristorante Pizzeria \"Le Motte\"",
+  "lat": 45.802918,
+  "lon": 11.965482,
+  "cucina": "italian",
+  "telefono": "+39 0423 565849"
+ },
+ {
+  "id": "n1917503619",
+  "tipo": "ristorante",
+  "nome": "Ristorante Pizzeria Da Gennaro",
+  "lat": 45.87734,
+  "lon": 12.302839,
+  "cucina": "pizza",
+  "sito": "http://www.ristorantedagennaro.com/"
+ },
+ {
+  "id": "n1359899939",
+  "tipo": "ristorante",
+  "nome": "Ristorante Pizzeria Gianca",
+  "lat": 45.879256,
+  "lon": 12.326873,
+  "cucina": "pizza",
+  "sito": "http://www.pizzeriaristorantegianca.com/",
+  "telefono": "+39 0438 403313"
+ },
+ {
+  "id": "n8797653250",
+  "tipo": "ristorante",
+  "nome": "Ristorante Pizzeria Oasi Campagnola",
+  "lat": 45.84704,
+  "lon": 12.325299,
+  "sito": "https://www.oasicampagnola.it/",
+  "telefono": "+39 346 615 6651"
+ },
+ {
+  "id": "n1135855326",
+  "tipo": "ristorante",
+  "nome": "Ristorante Pizzeria Rio",
+  "lat": 45.892743,
+  "lon": 12.333419
+ },
+ {
+  "id": "n10730956808",
+  "tipo": "ristorante",
+  "nome": "Ristorante Pizzeria Tabialà",
+  "lat": 45.960673,
+  "lon": 12.361123,
+  "comune": "Cappella Maggiore",
+  "cucina": "pizza;fish;steak_house",
+  "sito": "https://www.ristorantetabiala.com/",
+  "telefono": "+390438580899"
+ },
+ {
+  "id": "n1435398936",
+  "tipo": "ristorante",
+  "nome": "Ristorante Ponte Priula",
+  "lat": 45.820163,
+  "lon": 12.253193
+ },
+ {
+  "id": "n7313709231",
+  "tipo": "ristorante",
+  "nome": "Ristorante Primavera",
+  "lat": 45.931479,
+  "lon": 12.40439,
+  "comune": "Godega di Sant'Urbano"
+ },
+ {
+  "id": "n4680982189",
+  "tipo": "ristorante",
+  "nome": "Ristorante San Lorenzo",
+  "lat": 45.988577,
+  "lon": 12.276399,
+  "cucina": "local;italian",
+  "telefono": "+39 334 184 8687"
+ },
+ {
+  "id": "n1783282456",
+  "tipo": "ristorante",
+  "nome": "Ristorante Sbeghen",
+  "lat": 45.816466,
+  "lon": 12.108214
+ },
+ {
+  "id": "w1122034704",
+  "tipo": "ristorante",
+  "nome": "Ristorante Villa Tre Panoce",
+  "lat": 45.876312,
+  "lon": 12.271908,
+  "comune": "Conegliano",
+  "cucina": "regional",
+  "telefono": "+39 0438 60071"
+ },
+ {
+  "id": "w1112005327",
+  "tipo": "ristorante",
+  "nome": "Ristoro Collagú",
+  "lat": 45.920258,
+  "lon": 12.127744,
+  "sito": "https://www.lerivedenadal.com/"
+ },
+ {
+  "id": "w175241510",
+  "tipo": "ristorante",
+  "nome": "Riva de Milan",
+  "lat": 45.887317,
+  "lon": 12.000389,
+  "comune": "Valdobbiadene",
+  "cucina": "regional",
+  "sito": "http://www.agriturismorivademilan.it/",
+  "telefono": "+39 0423 973496"
+ },
+ {
+  "id": "w179702488",
+  "tipo": "ristorante",
+  "nome": "Riva dei Tör",
+  "lat": 45.921871,
+  "lon": 12.07632,
+  "comune": "Combai",
+  "cucina": "italian",
+  "sito": "https://www.rivadeitor.it/",
+  "telefono": "+39 0438 893540"
+ },
+ {
+  "id": "n6528179474",
+  "tipo": "ristorante",
+  "nome": "Roadhouse",
+  "lat": 45.907371,
+  "lon": 12.338345,
+  "cucina": "steak_house"
+ },
+ {
+  "id": "n11423549135",
+  "tipo": "ristorante",
+  "nome": "Rosticceria Kyoto",
+  "lat": 45.882725,
+  "lon": 12.292123,
+  "cucina": "chinese"
+ },
+ {
+  "id": "n8957261117",
+  "tipo": "ristorante",
+  "nome": "Salis Ristorante Enoteca",
+  "lat": 45.900708,
+  "lon": 12.033759,
+  "cucina": "italian",
+  "sito": "https://salisristorante.it/",
+  "telefono": "+390423900561"
+ },
+ {
+  "id": "n10157197855",
+  "tipo": "ristorante",
+  "nome": "San Fermo",
+  "lat": 46.011054,
+  "lon": 11.916063
+ },
+ {
+  "id": "n1454995532",
+  "tipo": "ristorante",
+  "nome": "San Martino",
+  "lat": 45.901016,
+  "lon": 12.174148
+ },
+ {
+  "id": "n10544443573",
+  "tipo": "ristorante",
+  "nome": "Sanshi Conegliano",
+  "lat": 45.87694,
+  "lon": 12.297809,
+  "cucina": "sushi"
+ },
+ {
+  "id": "n7250828641",
+  "tipo": "ristorante",
+  "nome": "Secco Pizza",
+  "lat": 45.902165,
+  "lon": 11.994856
+ },
+ {
+  "id": "n4653549222",
+  "tipo": "ristorante",
+  "nome": "Semprequeo",
+  "lat": 45.997442,
+  "lon": 12.291633,
+  "comune": "Vittorio Veneto",
+  "cucina": "regional"
+ },
+ {
+  "id": "n13766868953",
+  "tipo": "ristorante",
+  "nome": "Shiko' Lounge and Restaurant - Pederobba - Sushi",
+  "lat": 45.869464,
+  "lon": 11.968839,
+  "comune": "Pederobba",
+  "cucina": "asian;fusion",
+  "sito": "https://shiko.eatbu.com/",
+  "telefono": "+39 351 988 6680"
+ },
+ {
+  "id": "n8795923889",
+  "tipo": "ristorante",
+  "nome": "Soffio di Romagna Il Cavallino",
+  "lat": 45.844869,
+  "lon": 12.286599,
+  "comune": "Santa Lucia di Piave"
+ },
+ {
+  "id": "n1456270024",
+  "tipo": "ristorante",
+  "nome": "Solis SAS di Casagrande Renato & C.",
+  "lat": 45.904313,
+  "lon": 12.171511,
+  "cucina": "pizza"
+ },
+ {
+  "id": "w198779734",
+  "tipo": "ristorante",
+  "nome": "Stella Alpina",
+  "lat": 45.924971,
+  "lon": 12.015654,
+  "comune": "Pianezza di Valdobbiadene",
+  "cucina": "italian_pizza;regional",
+  "sito": "https://www.pianezzecesen.it",
+  "telefono": "+390423975690"
+ },
+ {
+  "id": "n5296448525",
+  "tipo": "ristorante",
+  "nome": "Sushi",
+  "lat": 45.866327,
+  "lon": 11.976215
+ },
+ {
+  "id": "n7041773328",
+  "tipo": "ristorante",
+  "nome": "TAPPA OBBLIGATORIA - Al Campanile",
+  "lat": 46.000454,
+  "lon": 12.339831,
+  "telefono": "+39 0438 1792378"
+ },
+ {
+  "id": "n2029736967",
+  "tipo": "ristorante",
+  "nome": "Taverna Alpina",
+  "lat": 45.927538,
+  "lon": 12.299835,
+  "cucina": "spanish",
+  "telefono": "+39 0438 788146"
+ },
+ {
+  "id": "n10585165554",
+  "tipo": "ristorante",
+  "nome": "Taverna San Martino",
+  "lat": 45.887249,
+  "lon": 12.30171
+ },
+ {
+  "id": "n2515596733",
+  "tipo": "ristorante",
+  "nome": "Terrazza da Andrea",
+  "lat": 45.951506,
+  "lon": 12.168484
+ },
+ {
+  "id": "n11865977916",
+  "tipo": "ristorante",
+  "nome": "Tesake Sushi",
+  "lat": 45.860712,
+  "lon": 12.263048,
+  "comune": "Susegana",
+  "cucina": "japanese;sushi",
+  "sito": "https://tesakesushi.com/it/",
+  "telefono": "+39 0438 682463"
+ },
+ {
+  "id": "n1433258942",
+  "tipo": "ristorante",
+  "nome": "Tomasi",
+  "lat": 45.930495,
+  "lon": 12.269344
+ },
+ {
+  "id": "w365954421",
+  "tipo": "ristorante",
+  "nome": "Tonino Pizza",
+  "lat": 45.906416,
+  "lon": 12.158612,
+  "comune": "Farra di Soligo",
+  "cucina": "pizza",
+  "telefono": "+39 0438 981472"
+ },
+ {
+  "id": "w173647675",
+  "tipo": "ristorante",
+  "nome": "Trattoria Addis Abeba",
+  "lat": 45.905715,
+  "lon": 12.15957,
+  "comune": "Farra di Soligo",
+  "cucina": "regional",
+  "telefono": "+39 0438 840856"
+ },
+ {
+  "id": "n3006997533",
+  "tipo": "ristorante",
+  "nome": "Trattoria Al Borgo",
+  "lat": 45.795243,
+  "lon": 12.335407,
+  "comune": "Cimadolmo",
+  "cucina": "seafood",
+  "sito": "https://trattoria-al-borgo.eatbu.com/",
+  "telefono": "+39 0422 748075"
+ },
+ {
+  "id": "n1404583310",
+  "tipo": "ristorante",
+  "nome": "Trattoria al Forno",
+  "lat": 45.924585,
+  "lon": 12.207909
+ },
+ {
+  "id": "n12142692617",
+  "tipo": "ristorante",
+  "nome": "Trattoria Al Molinetto",
+  "lat": 45.926468,
+  "lon": 12.19935,
+  "cucina": "italian"
+ },
+ {
+  "id": "n2102769647",
+  "tipo": "ristorante",
+  "nome": "Trattoria al Parco ex Duca di Baviera",
+  "lat": 45.800458,
+  "lon": 11.982067
+ },
+ {
+  "id": "n7228231656",
+  "tipo": "ristorante",
+  "nome": "Trattoria Al Vecchio Torcio",
+  "lat": 45.837499,
+  "lon": 11.993248
+ },
+ {
+  "id": "n1435524493",
+  "tipo": "ristorante",
+  "nome": "Trattoria All'Edera",
+  "lat": 45.929222,
+  "lon": 12.106742
+ },
+ {
+  "id": "w57740000",
+  "tipo": "ristorante",
+  "nome": "Trattoria Alla Beccaccia",
+  "lat": 45.840766,
+  "lon": 11.970118,
+  "cucina": "regional"
+ },
+ {
+  "id": "n4153470090",
+  "tipo": "ristorante",
+  "nome": "Trattoria alla Bionda",
+  "lat": 45.810866,
+  "lon": 12.249596,
+  "telefono": "+39 0422 881018"
+ },
+ {
+  "id": "n4398948362",
+  "tipo": "ristorante",
+  "nome": "Trattoria Alla Bolda",
+  "lat": 45.844832,
+  "lon": 12.305049,
+  "comune": "Santa Lucia di Piave",
+  "telefono": "+39 0438 460134"
+ },
+ {
+  "id": "n1431694273",
+  "tipo": "ristorante",
+  "nome": "Trattoria alla Cerva",
+  "lat": 45.99936,
+  "lon": 12.290109,
+  "cucina": "regional"
+ },
+ {
+  "id": "n4883563025",
+  "tipo": "ristorante",
+  "nome": "Trattoria Alla Cima",
+  "lat": 45.894278,
+  "lon": 12.009106,
+  "cucina": "italian",
+  "sito": "https://www.trattoriacima.it/",
+  "telefono": "+390423972711"
+ },
+ {
+  "id": "n4793371775",
+  "tipo": "ristorante",
+  "nome": "Trattoria Alla Torre Vecchia",
+  "lat": 45.872987,
+  "lon": 12.195373,
+  "comune": "Susegana",
+  "telefono": "+39 0438 82946"
+ },
+ {
+  "id": "n1724618720",
+  "tipo": "ristorante",
+  "nome": "Trattoria Alla Tripolitania",
+  "lat": 45.933403,
+  "lon": 12.228755,
+  "comune": "Refrontolo",
+  "cucina": "regional;italian;barbecue",
+  "telefono": "+39 0438 894112"
+ },
+ {
+  "id": "n8255846797",
+  "tipo": "ristorante",
+  "nome": "Trattoria Argentina",
+  "lat": 45.921365,
+  "lon": 12.207492
+ },
+ {
+  "id": "n1510206444",
+  "tipo": "ristorante",
+  "nome": "Trattoria Bidasio",
+  "lat": 45.811305,
+  "lon": 12.235259
+ },
+ {
+  "id": "w234283547",
+  "tipo": "ristorante",
+  "nome": "Trattoria Campocervaro",
+  "lat": 45.866008,
+  "lon": 12.420767,
+  "cucina": "italian"
+ },
+ {
+  "id": "n4159496262",
+  "tipo": "ristorante",
+  "nome": "Trattoria Chies Milva",
+  "lat": 46.015749,
+  "lon": 12.328211,
+  "comune": "Fregona",
+  "telefono": "+39 0438 585596"
+ },
+ {
+  "id": "n8238614811",
+  "tipo": "ristorante",
+  "nome": "Trattoria Città di Venezia",
+  "lat": 45.887365,
+  "lon": 12.298302
+ },
+ {
+  "id": "n3307930513",
+  "tipo": "ristorante",
+  "nome": "Trattoria Coan",
+  "lat": 45.949135,
+  "lon": 12.417586,
+  "comune": "Cordignano",
+  "cucina": "italian",
+  "sito": "https://www.trattoriacoan.com/",
+  "telefono": "+39 0438 999154"
+ },
+ {
+  "id": "n2507767164",
+  "tipo": "ristorante",
+  "nome": "Trattoria Costabella di Rocchi Clara",
+  "lat": 45.882208,
+  "lon": 12.275357,
+  "comune": "Conegliano",
+  "cucina": "regional"
+ },
+ {
+  "id": "n3018467817",
+  "tipo": "ristorante",
+  "nome": "Trattoria da Angela",
+  "lat": 45.950578,
+  "lon": 12.236309
+ },
+ {
+  "id": "n1432885358",
+  "tipo": "ristorante",
+  "nome": "Trattoria da Carlo",
+  "lat": 45.96819,
+  "lon": 12.202783
+ },
+ {
+  "id": "n7227718127",
+  "tipo": "ristorante",
+  "nome": "Trattoria da Giuliana",
+  "lat": 45.834839,
+  "lon": 12.024772
+ },
+ {
+  "id": "n1757024460",
+  "tipo": "ristorante",
+  "nome": "Trattoria Da Mario",
+  "lat": 45.843705,
+  "lon": 12.139618,
+  "cucina": "pasta;buschenschank;italian;breakfast;diner;coffee_shop",
+  "telefono": "+39 0422 771137"
+ },
+ {
+  "id": "w194590679",
+  "tipo": "ristorante",
+  "nome": "Trattoria Da Toni",
+  "lat": 45.985602,
+  "lon": 12.396873,
+  "comune": "Rugolo di Sarmede",
+  "cucina": "regional"
+ },
+ {
+  "id": "n10024003510",
+  "tipo": "ristorante",
+  "nome": "Trattoria dalla Libera",
+  "lat": 45.877508,
+  "lon": 12.132055,
+  "comune": "Sernaglia della Battaglia",
+  "cucina": "regional",
+  "sito": "https://www.trattoriadallalibera.it/"
+ },
+ {
+  "id": "n1579482809",
+  "tipo": "ristorante",
+  "nome": "Trattoria Dalla Marianna",
+  "lat": 45.902067,
+  "lon": 12.013913
+ },
+ {
+  "id": "n2820237281",
+  "tipo": "ristorante",
+  "nome": "Trattoria San Bastian",
+  "lat": 45.883296,
+  "lon": 11.947615
+ },
+ {
+  "id": "n3018467816",
+  "tipo": "ristorante",
+  "nome": "Trattoria Vanzella",
+  "lat": 45.951783,
+  "lon": 12.234625
+ },
+ {
+  "id": "n1757040831",
+  "tipo": "ristorante",
+  "nome": "Trattoria Vettorel",
+  "lat": 45.808008,
+  "lon": 12.155828,
+  "sito": "https://www.vettorel.it/",
+  "telefono": "+390422776045"
+ },
+ {
+  "id": "n4217314652",
+  "tipo": "ristorante",
+  "nome": "Tre Caravelle",
+  "lat": 45.883198,
+  "lon": 12.295113
+ },
+ {
+  "id": "n611731793",
+  "tipo": "ristorante",
+  "nome": "Villa Castagna",
+  "lat": 45.822999,
+  "lon": 12.020962,
+  "cucina": "regional",
+  "telefono": "+39 0423 868177"
+ },
+ {
+  "id": "n8241731801",
+  "tipo": "ristorante",
+  "nome": "Villa Circe",
+  "lat": 45.816809,
+  "lon": 12.336228
+ },
+ {
+  "id": "n1859105423",
+  "tipo": "ristorante",
+  "nome": "Villa Luisa Francesca",
+  "lat": 45.790721,
+  "lon": 12.064108,
+  "cucina": "italian",
+  "sito": "http://www.villaluisafrancesca.it/"
+ },
+ {
+  "id": "n9992141395",
+  "tipo": "ristorante",
+  "nome": "Villa Soligo",
+  "lat": 45.91208,
+  "lon": 12.15646,
+  "cucina": "italian;regional"
+ },
+ {
+  "id": "n10542181795",
+  "tipo": "ristorante",
+  "nome": "Voglia di Pizza",
+  "lat": 45.873358,
+  "lon": 12.28036,
+  "cucina": "pizza"
+ },
+ {
+  "id": "n1430421699",
+  "tipo": "ristorante",
+  "nome": "Yuri's Risto Pub",
+  "lat": 45.820934,
+  "lon": 12.032293,
+  "cucina": "burger;italian;pasta;sandwich"
+ }
+]

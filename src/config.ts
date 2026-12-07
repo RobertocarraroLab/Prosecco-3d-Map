@@ -41,6 +41,13 @@ export const CONFIG = {
   baseNode: 'Basamento',
 
   // Veduta aerea da sud (assonometria simulata: prospettica a FOV stretto)
+  // Alberghi e ristoranti (OpenStreetMap)
+  services: {
+    sizeFar: 0.008, sizeNear: 0.02,           // dimensione delle icone da lontano e da vicino
+    farDistance: 70000, nearDistance: 9000,    // m dalla camera
+    routeRadius: 800,                          // m dal percorso: ristoranti mostrati negli itinerari animati
+  },
+
   // Intro: la mappa arriva da lontano ruotando fino alla veduta iniziale
   intro: { duration: 5, distance: 2.8, rotate: 0.7, enabled: true },  // s, moltiplicatore distanza, rad di rotazione
   // Veduta d'insieme: la mappa oscilla lentamente da ovest a est e ritorno, con la camera sempre a sud
