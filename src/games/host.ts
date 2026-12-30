@@ -10,6 +10,7 @@ import type { RouteFlight } from '../modes/routeFlight';
 import { makeDrone, makeBike, makeBeacon, type Avatar } from './avatars';
 import { GameUI, el, button, shuffle, badgeFor, best } from './ui';
 import { MonumentViewer } from './monumentViewer';
+import { splitMonument, Puzzle, type Split } from './recomposition';
 
 // ---------- dati dei giochi (public/data/giochi.json, testi modificabili dalla redazione) ----------
 export interface TappaCaccia { contenuto: string; indizio: string; rivelazione: string; }
@@ -17,9 +18,9 @@ export interface Domanda { domanda: string; risposte: string[]; corretta: number
 export interface TappaItinerario extends Domanda { audio: string; }
 /** Domanda a risposta sì/no del gioco sui monumenti. */
 export interface DomandaSiNo { domanda: string; risposta: boolean; aiuto?: string; spiegazione?: string; }
-export interface MonumentoGioco { nome: string; titolo: string; contenuto?: string; domande: DomandaSiNo[] | Domanda[]; }
+export interface MonumentoGioco { nome: string; titolo: string; contenuto?: string; domande?: DomandaSiNo[] | Domanda[]; }
 export interface GameData {
-  id: string; tipo: 'caccia' | 'itinerario' | 'monumenti' | string;
+  id: string; tipo: 'caccia' | 'itinerario' | 'monumenti' | 'ricomposizione' | string;
   titolo: string; sottotitolo?: string; descrizione?: string; avatar?: 'drone' | 'bici';
   immagine?: string | null; abilitato: boolean;
   tappe?: TappaCaccia[];
@@ -67,6 +68,7 @@ export class GameHost {
     if (g.tipo === 'caccia') this.game = new TreasureHunt(g, this.d, this.ui, () => this.exit());
     else if (g.tipo === 'itinerario') this.game = new RouteRider(g, this.d, this.ui, () => this.exit());
     else if (g.tipo === 'monumenti') this.game = new MonumentMaster(g, this.d, this.ui, this, () => this.exit());
+    else if (g.tipo === 'ricomposizione') this.game = new Recomposer(g, this.d, this.ui, () => this.exit());
     else { this.ui.hide(); return; }
   }
 
@@ -465,7 +467,7 @@ class MonumentMaster implements Game {
 
   private begin() {
     const list = (this.g.monumenti ?? []).filter((m) => this.d.monuments.items.some((i) => i.m.nome === m.nome));
-    this.rounds = shuffle(list).flatMap((m) => (m.domande as DomandaSiNo[]).map((q) => ({ m, q })));
+    this.rounds = shuffle(list).flatMap((m) => ((m.domande ?? []) as DomandaSiNo[]).map((q) => ({ m, q })));
     this.index = 0; this.score = 0; this.streak = 0; this.shownMonument = '';
     this.ui.setScore(0);
     this.ui.root.classList.add('g-mono');
@@ -541,5 +543,219 @@ class MonumentMaster implements Game {
     this.ui.hideCard();
     this.ui.closeScreen();
     void this.host;
+  }
+}
+
+// =====================================================================
+// 4. RECOMPOSITION – monumenti originali scomposti in 4 pezzi da ricomporre
+// =====================================================================
+const RLEVELS = [
+  { key: 'facile', name: 'Facile', mult: 1, rotate: false, helps: true },
+  { key: 'medio', name: 'Medio', mult: 1.5, rotate: true, helps: true },
+  { key: 'esperto', name: 'Esperto', mult: 2, rotate: true, helps: false },
+];
+const PREVIEW_COST = 60, PHOTO_COST = 20;
+/** Distacco fra i pezzi, in frazione dell'altezza del monumento. */
+const GAP = 0.14;
+
+class Recomposer implements Game {
+  private viewer = new MonumentViewer();
+  private level = RLEVELS[1];
+  private list: MonumentoGioco[] = [];
+  private index = 0;
+  private score = 0;
+  private split: Split | null = null;
+  private puzzle: Puzzle | null = null;
+  private holder = new THREE.Group();
+  private selected = -1;
+  private moves = 0;
+  private helps = 0;
+  private solved = false;
+  private preview = 0;              // secondi di anteprima della soluzione ancora da mostrare
+  private gap = 0;                  // distacco attuale fra i pezzi
+  private ray = new THREE.Raycaster();
+  private cache = new Map<string, Split>();
+
+  constructor(private g: GameData, private d: GameDeps, private ui: GameUI, private quit: () => void) {
+    const levels = el('div', 'g-levels');
+    for (const l of RLEVELS) {
+      const b = button(`${l.name}${l.mult > 1 ? ` ×${l.mult}` : ''}`, l === this.level ? 'on' : '', () => {
+        this.level = l;
+        levels.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+      });
+      levels.append(b);
+    }
+    introScreen(ui, g, [el('div', 'g-label', 'Difficoltà'), levels,
+      el('p', 'g-tip', 'Facile: basta rimettere i pezzi nell\'ordine giusto. Medio: i pezzi sono anche ruotati. Esperto: pezzi ruotati, punti doppi, senza aiuti.')],
+    () => { ui.closeScreen(); this.begin(); });
+  }
+
+  private begin() {
+    this.list = shuffle((this.g.monumenti ?? []).filter((m) => this.d.monuments.items.some((i) => i.m.nome === m.nome)));
+    this.index = 0; this.score = 0;
+    this.ui.setScore(0);
+    this.ui.root.classList.add('g-mono');
+    this.round();
+  }
+
+  private get maxScore() { return this.list.length * 300 * this.level.mult; }
+
+  private round() {
+    this.ui.setProgress(this.index, this.list.length);
+    if (this.index >= this.list.length) {
+      this.viewer.hide();
+      this.ui.hideCard();
+      this.ui.root.classList.remove('g-mono');
+      resultScreen(this.ui, this.g, Math.round(this.score), Math.round(this.maxScore), () => { this.ui.closeScreen(); this.begin(); }, this.quit);
+      return;
+    }
+    const m = this.list[this.index];
+    const it = this.d.monuments.items.find((i) => i.m.nome === m.nome)!;
+    // modello originale, senza luci cotte: la luce è quella del visore
+    let split = this.cache.get(m.nome);
+    if (!split) { split = splitMonument(it.m.node); this.cache.set(m.nome, split); }
+    this.split = split;
+    this.puzzle = new Puzzle(split, this.level.rotate);
+    this.selected = -1; this.moves = 0; this.helps = 0; this.solved = false; this.preview = 0;
+    this.gap = split.height * GAP;
+    this.holder = new THREE.Group();
+    for (const p of split.pieces) { p.group.position.set(0, 0, 0); p.group.rotation.set(0, 0, 0); p.group.scale.setScalar(1); this.holder.add(p.group); this.highlight(split.pieces.indexOf(p), false); }
+    this.layout(true);
+    const size = split.size.clone();
+    size.y = split.height * (1 + GAP * (split.pieces.length - 1));      // pila con i pezzi distanziati
+    this.viewer.showObject(this.holder, size);
+    this.viewer.onFrame = (dt) => this.animate(dt);
+    this.viewer.onTap = (ndc) => this.tap(ndc);
+    this.card();
+  }
+
+  /** Posizioni e rotazioni di destinazione dei pezzi; instant: senza animazione. */
+  private targets() {
+    const s = this.split!, pz = this.puzzle!;
+    const showSolution = this.preview > 0 || this.solved;
+    const gap = showSolution ? 0 : this.gap;
+    const out: { y: number; r: number }[] = [];
+    let cursor = 0;
+    for (let slot = 0; slot < s.pieces.length; slot++) {
+      const p = showSolution ? slot : pz.order[slot];
+      const piece = s.pieces[p];
+      out[p] = { y: showSolution ? 0 : cursor - piece.minY, r: showSolution ? 0 : pz.rot[p] };
+      cursor += piece.maxY - piece.minY + gap;
+    }
+    return out;
+  }
+
+  private layout(instant = false) {
+    const t = this.targets();
+    this.split!.pieces.forEach((p, i) => {
+      if (instant) { p.group.position.y = t[i].y; p.group.rotation.y = (t[i].r * Math.PI) / 2; }
+    });
+  }
+
+  private animate(dt: number) {
+    if (!this.split) return;
+    if (this.preview > 0) { this.preview -= dt; if (this.preview <= 0) this.card(); }
+    const t = this.targets();
+    const k = 1 - Math.exp(-dt * 7);
+    this.split.pieces.forEach((p, i) => {
+      p.group.position.y += (t[i].y - p.group.position.y) * k;
+      // la rotazione segue la via più breve verso il quarto di giro richiesto
+      const goal = (t[i].r * Math.PI) / 2;
+      let diff = goal - p.group.rotation.y;
+      diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      p.group.rotation.y += diff * k;
+      // il pezzo scelto si allarga appena, per farsi riconoscere
+      const sc = i === this.selected ? 1.07 : 1;
+      p.group.scale.x += (sc - p.group.scale.x) * k;
+      p.group.scale.z += (sc - p.group.scale.z) * k;
+    });
+  }
+
+  private highlight(i: number, on: boolean) {
+    for (const m of this.split!.pieces[i].materials) {
+      const e = (m as THREE.MeshStandardMaterial).emissive;
+      if (e) e.setHex(on ? 0x9a6400 : 0x000000);
+    }
+  }
+
+  private tap(ndc: THREE.Vector2) {
+    if (!this.split || this.solved || this.preview > 0) return;
+    this.ray.setFromCamera(ndc, this.viewer.camera);
+    const hit = this.ray.intersectObject(this.holder, true)[0];
+    const p = hit ? (hit.object.userData.piece as number) : -1;
+    if (p < 0 || p === undefined) { if (this.selected >= 0) this.highlight(this.selected, false); this.selected = -1; this.card(); return; }
+    if (this.selected < 0) { this.selected = p; this.highlight(p, true); this.card(); return; }
+    if (this.selected === p) {
+      if (this.level.rotate) { this.puzzle!.rotate(p); this.moves++; this.check(); }
+      return;
+    }
+    // secondo pezzo: scambio di posto nella pila
+    this.highlight(this.selected, false);
+    this.puzzle!.swap(this.selected, p);
+    this.selected = -1;
+    this.moves++;
+    this.check();
+  }
+
+  private rotateSelected() {
+    if (this.selected < 0 || this.solved) return;
+    this.puzzle!.rotate(this.selected);
+    this.moves++;
+    this.check();
+  }
+
+  private check() {
+    if (!this.puzzle!.solved) { this.card(); return; }
+    this.solved = true;
+    if (this.selected >= 0) this.highlight(this.selected, false);
+    this.selected = -1;
+    const m = this.list[this.index];
+    const extra = Math.max(0, this.moves - this.puzzle!.minMoves);
+    const pts = Math.max(50, 300 - extra * 15 - this.helps) * this.level.mult;
+    this.score += pts;
+    this.ui.setScore(Math.round(this.score));
+    this.ui.toast(`Ricomposto! +${Math.round(pts)}`, true);
+    const row = el('div', 'g-row');
+    row.append(button(this.index + 1 < this.list.length ? 'Avanti' : 'Risultato', 'primary', () => { this.index++; this.round(); }));
+    this.ui.showCard(`${m.titolo} · ricomposto`, el('h3', '', `${m.titolo} è di nuovo intero: ${this.moves} ${this.moves === 1 ? 'mossa' : 'mosse'}.`), row);
+  }
+
+  private card() {
+    if (this.solved) return;
+    const m = this.list[this.index];
+    const pz = this.puzzle!;
+    const ok = this.split!.pieces.filter((_, i) => pz.pieceOk(i)).length;
+    const text = this.selected < 0
+      ? 'Tocca un pezzo per sceglierlo, poi tocca il pezzo con cui scambiarlo.'
+      : this.level.rotate ? 'Tocca un altro pezzo per scambiarli, oppure ruota quello scelto.' : 'Ora tocca il pezzo con cui scambiarlo.';
+    const row = el('div', 'g-row g-helps');
+    if (this.level.rotate) {
+      const r = button('↻ Ruota', 'small', () => this.rotateSelected());
+      r.disabled = this.selected < 0;
+      row.append(r);
+    }
+    if (this.level.helps) {
+      row.append(button('👁 Soluzione', 'ghost small', () => { this.helps += PREVIEW_COST; this.preview = 2.2; this.card(); }));
+      const cont = this.d.content().items.find((i) => i.c.id === m.contenuto);
+      if (cont) row.append(button('📷 Foto', 'ghost small', () => { this.helps += PHOTO_COST; this.d.openContent(cont.c); }));
+    }
+    const info = el('p', 'g-hint', `${this.preview > 0 ? 'Ecco come dev\'essere…' : `Pezzi a posto: ${ok} di ${this.split!.pieces.length}`} · mosse: ${this.moves}`);
+    this.ui.showCard(`${m.titolo} · monumento ${this.index + 1} di ${this.list.length}`, el('h3', '', text), row, info);
+  }
+
+  pick() { return true; }
+  update() { /* il visore ha il suo ciclo di disegno */ }
+
+  dispose() {
+    this.viewer.hide();
+    this.viewer.canvas.remove();
+    for (const s of this.cache.values()) for (const p of s.pieces) {
+      p.group.traverse((o) => { const mesh = o as THREE.Mesh; if (mesh.isMesh) mesh.geometry.dispose(); });
+      for (const m of p.materials) m.dispose();
+    }
+    this.cache.clear();
+    this.ui.root.classList.remove('g-mono');
+    this.ui.hideCard();
+    this.ui.closeScreen();
   }
 }

@@ -9,7 +9,7 @@ export class MonumentViewer {
   readonly canvas = document.createElement('canvas');
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
-  private camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100000);
+  readonly camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100000);
   private controls: OrbitControls;
   private model: THREE.Object3D | null = null;
   private raf = 0;
@@ -50,11 +50,26 @@ export class MonumentViewer {
     this.controls.addEventListener('start', () => { this.controls.autoRotate = false; clearTimeout(this.resumeTimer); });
     this.controls.addEventListener('end', () => { this.resumeTimer = window.setTimeout(() => (this.controls.autoRotate = true), 4000); });
     addEventListener('resize', () => this.resize());
+    let down: { x: number; y: number; t: number } | null = null;
+    this.canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+    this.canvas.addEventListener('pointerup', (e) => {
+      if (!down || !this.onTap) return;
+      const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t;
+      down = null;
+      if (moved < 8 && dt < 600) {
+        const r = this.canvas.getBoundingClientRect();
+        this.onTap(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1));
+      }
+    });
   }
+
+  /** Chiamata a ogni fotogramma (animazioni dei giochi). */
+  onFrame: ((dt: number) => void) | null = null;
+  /** Tocco o clic senza trascinamento, in coordinate normalizzate (-1…1). */
+  onTap: ((ndc: THREE.Vector2) => void) | null = null;
 
   /** Mostra una copia del monumento (l'originale resta sulla mappa). */
   show(source: THREE.Object3D) {
-    if (this.model) this.scene.remove(this.model);
     const m = source.clone(true);
     m.position.set(0, 0, 0);
     m.scale.setScalar(1);
@@ -66,6 +81,12 @@ export class MonumentViewer {
     const size = box.getSize(new THREE.Vector3());
     const c = box.getCenter(new THREE.Vector3());
     m.position.set(-c.x, -box.min.y, -c.z);       // base a terra, centrato
+    this.showObject(holder, size);
+  }
+
+  /** Mostra un oggetto già pronto (base a quota 0, centrato); size: ingombro da inquadrare. */
+  showObject(holder: THREE.Object3D, size: THREE.Vector3) {
+    if (this.model) this.scene.remove(this.model);
     this.model = holder;
     this.scene.add(holder);
     const r = Math.max(size.x, size.z) * 0.5;
@@ -104,6 +125,8 @@ export class MonumentViewer {
 
   hide() {
     this.fitted = false;
+    this.onFrame = null;
+    this.onTap = null;
     this.canvas.hidden = true;
     cancelAnimationFrame(this.raf);
     this.raf = 0;
@@ -130,6 +153,7 @@ export class MonumentViewer {
     const now = performance.now();
     const dt = Math.min(0.1, (now - this.last) / 1000);
     this.last = now;
+    this.onFrame?.(dt);
     this.controls.update(dt);
     this.renderer.render(this.scene, this.camera);
   };

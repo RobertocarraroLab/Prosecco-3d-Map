@@ -449,5 +449,51 @@
         ]
       }
     ]
+  },
+  {
+    "id": "recomposition",
+    "tipo": "ricomposizione",
+    "avatar": "drone",
+    "abilitato": true,
+    "titolo": "Recomposition",
+    "sottotitolo": "Monumenti 3D · Scomponi · Ricomponi",
+    "descrizione": "Ogni monumento è diviso in 4 pezzi, staccati e messi in disordine. Tocca due pezzi per scambiarli di posto e, dal livello Medio, girali nel verso giusto finché il monumento torna intero. Meno mosse fai, più punti guadagni.",
+    "monumenti": [
+      {
+        "nome": "castello conegliano",
+        "titolo": "Castello di Conegliano",
+        "contenuto": "castello-di-conegliano"
+      },
+      {
+        "nome": "abbazia di follina",
+        "titolo": "Abbazia di Santa Maria di Follina",
+        "contenuto": "santa-maria-di-follina"
+      },
+      {
+        "nome": "castello di san salvatore",
+        "titolo": "Castello di San Salvatore",
+        "contenuto": "castello-di-san-salvatore-in-susegana"
+      },
+      {
+        "nome": "col san martino",
+        "titolo": "Chiesetta di San Vigilio",
+        "contenuto": "san-vigilio-in-col-san-martino"
+      },
+      {
+        "nome": "serravalle vittorio veneto",
+        "titolo": "Serravalle, Vittorio Veneto",
+        "contenuto": "vittorio-veneto-centro-storico-di-serravalle"
+      },
+      {
+        "nome": "parco archeologico di livelet",
+        "titolo": "Parco archeologico del Livelet",
+        "contenuto": "lago-di-revine-livelet"
+      },
+      {
+        "nome": "campanile roganzuolo",
+        "titolo": "Campanile di Castello Roganzuolo",
+        "contenuto": "torre-roganzuolo"
+      }
+    ]
   }
 ]
