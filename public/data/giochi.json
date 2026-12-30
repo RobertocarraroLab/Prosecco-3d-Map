@@ -456,43 +456,141 @@
     "avatar": "drone",
     "abilitato": true,
     "titolo": "Recomposition",
-    "sottotitolo": "Monumenti 3D · Scomponi · Ricomponi",
-    "descrizione": "Ogni monumento è diviso in 4 pezzi, staccati e messi in disordine. Tocca due pezzi per scambiarli di posto e, dal livello Medio, girali nel verso giusto finché il monumento torna intero. Meno mosse fai, più punti guadagni.",
+    "sottotitolo": "Monumenti 3D · Osserva · Ricomponi",
+    "descrizione": "Da ogni monumento si staccano tre parti significative: una torre, un tetto, un portale… Le parti fluttuano attorno al monumento, che gira su fondo nero. Tocca una parte e poi il punto del monumento dove va collocata: meno errori fai, più punti guadagni.",
     "monumenti": [
       {
         "nome": "castello conegliano",
         "titolo": "Castello di Conegliano",
-        "contenuto": "castello-di-conegliano"
+        "contenuto": "castello-di-conegliano",
+        "parti": [
+          {
+            "nome": "Torre",
+            "match": "^CC_(Torre|Archetto|Beccatello|Grata)"
+          },
+          {
+            "nome": "Tetto del corpo centrale",
+            "match": "^CC_Tetto"
+          },
+          {
+            "nome": "Scala esterna",
+            "match": "^CC_(Scala_Esterna|Pianerottolo_Esterno)"
+          }
+        ]
       },
       {
         "nome": "abbazia di follina",
         "titolo": "Abbazia di Santa Maria di Follina",
-        "contenuto": "santa-maria-di-follina"
+        "contenuto": "santa-maria-di-follina",
+        "parti": [
+          {
+            "nome": "Campanile",
+            "match": "^(Campanile|Bifora|Campana|Orologio)"
+          },
+          {
+            "nome": "Rosone",
+            "match": "^Rosone"
+          },
+          {
+            "nome": "Portale maggiore",
+            "match": "^(Portale_\\||Portale_maggiore|Portone|Ingresso_maggiore)"
+          }
+        ]
       },
       {
         "nome": "castello di san salvatore",
         "titolo": "Castello di San Salvatore",
-        "contenuto": "castello-di-san-salvatore-in-susegana"
+        "contenuto": "castello-di-san-salvatore-in-susegana",
+        "parti": [
+          {
+            "nome": "Torre",
+            "match": "^SS_Torre"
+          },
+          {
+            "nome": "Loggiato",
+            "match": "^SS_Loggiato"
+          },
+          {
+            "nome": "Tetti del palazzo",
+            "match": "^SS_Palazzo_(Tetto|Comignolo|Cappello)"
+          }
+        ]
       },
       {
         "nome": "col san martino",
         "titolo": "Chiesetta di San Vigilio",
-        "contenuto": "san-vigilio-in-col-san-martino"
+        "contenuto": "san-vigilio-in-col-san-martino",
+        "parti": [
+          {
+            "nome": "Campanile",
+            "match": "^SV_(Torre|Cella|Orologio|Segnavento)"
+          },
+          {
+            "nome": "Tetto della chiesa",
+            "match": "^SV_Chiesa_(Tetto|Colmo)"
+          },
+          {
+            "nome": "Portale",
+            "match": "^SV_Portale"
+          }
+        ]
       },
       {
         "nome": "serravalle vittorio veneto",
         "titolo": "Serravalle, Vittorio Veneto",
-        "contenuto": "vittorio-veneto-centro-storico-di-serravalle"
+        "contenuto": "vittorio-veneto-centro-storico-di-serravalle",
+        "parti": [
+          {
+            "nome": "Torre civica",
+            "match": "^(Torre|Cella_civica|Quadrante_superiore|Orologio_principale)"
+          },
+          {
+            "nome": "Tetto della loggia",
+            "match": "^Loggia_\\|_(falda|colmo)"
+          },
+          {
+            "nome": "Balcone della loggia",
+            "match": "^Loggia_\\|_(balcone_centrale|porta_balcone)"
+          }
+        ]
       },
       {
         "nome": "parco archeologico di livelet",
         "titolo": "Parco archeologico del Livelet",
-        "contenuto": "lago-di-revine-livelet"
+        "contenuto": "lago-di-revine-livelet",
+        "parti": [
+          {
+            "nome": "Tetto della palafitta",
+            "match": "^C1_\\|_(falda|strati|fasci|colmo|legature|arcarecci)"
+          },
+          {
+            "nome": "Veranda",
+            "match": "^C2_veranda"
+          },
+          {
+            "nome": "Passerella",
+            "match": "^(Collegamento_tra|Raccordo_passerella)"
+          }
+        ]
       },
       {
         "nome": "campanile roganzuolo",
         "titolo": "Campanile di Castello Roganzuolo",
-        "contenuto": "torre-roganzuolo"
+        "contenuto": "torre-roganzuolo",
+        "parti": [
+          {
+            "nome": "Orologio",
+            "match": "^Orologio"
+          },
+          {
+            "nome": "Cella campanaria",
+            "match": "^Cella_Bifora"
+          },
+          {
+            "nome": "Coronamento con segnavento",
+            "match": "^(Merlature|Terrazza|Segnavento)"
+          }
+        ]
       }
     ]
   }

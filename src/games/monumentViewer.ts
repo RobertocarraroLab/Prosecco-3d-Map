@@ -85,11 +85,11 @@ export class MonumentViewer {
   }
 
   /** Mostra un oggetto già pronto (base a quota 0, centrato); size: ingombro da inquadrare. */
-  showObject(holder: THREE.Object3D, size: THREE.Vector3) {
+  showObject(holder: THREE.Object3D, size: THREE.Vector3, floorRadius?: number) {
     if (this.model) this.scene.remove(this.model);
     this.model = holder;
     this.scene.add(holder);
-    const r = Math.max(size.x, size.z) * 0.5;
+    const r = floorRadius ?? Math.max(size.x, size.z) * 0.5;
     const floor = this.scene.getObjectByName('floor')!;
     floor.scale.setScalar(r * 1.5);
     this.size.copy(size);
@@ -108,7 +108,7 @@ export class MonumentViewer {
     const t = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
     const free = this.freeFrac;                                   // parte verticale libera (domanda e barra in alto)
     const spin = Math.hypot(this.size.x, this.size.z);            // ingombro orizzontale mentre gira
-    const dH = (this.size.y * 0.5) / (t * free * 0.82) + spin * 0.5;
+    const dH = (this.size.y * 0.5) / (t * free * 0.82) + spin * 0.35;
     const dW = (spin * 0.5) / (t * this.camera.aspect * 0.92) + spin * 0.5;
     const d = Math.max(dH, dW);
     this.controls.target.set(0, this.size.y * 0.45, 0);

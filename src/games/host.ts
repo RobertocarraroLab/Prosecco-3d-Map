@@ -10,7 +10,7 @@ import type { RouteFlight } from '../modes/routeFlight';
 import { makeDrone, makeBike, makeBeacon, type Avatar } from './avatars';
 import { GameUI, el, button, shuffle, badgeFor, best } from './ui';
 import { MonumentViewer } from './monumentViewer';
-import { splitMonument, Puzzle, type Split } from './recomposition';
+import { splitMonument, type Split, type ParteDef } from './recomposition';
 
 // ---------- dati dei giochi (public/data/giochi.json, testi modificabili dalla redazione) ----------
 export interface TappaCaccia { contenuto: string; indizio: string; rivelazione: string; }
@@ -18,7 +18,7 @@ export interface Domanda { domanda: string; risposte: string[]; corretta: number
 export interface TappaItinerario extends Domanda { audio: string; }
 /** Domanda a risposta sì/no del gioco sui monumenti. */
 export interface DomandaSiNo { domanda: string; risposta: boolean; aiuto?: string; spiegazione?: string; }
-export interface MonumentoGioco { nome: string; titolo: string; contenuto?: string; domande?: DomandaSiNo[] | Domanda[]; }
+export interface MonumentoGioco { nome: string; titolo: string; contenuto?: string; domande?: DomandaSiNo[] | Domanda[]; parti?: ParteDef[]; }
 export interface GameData {
   id: string; tipo: 'caccia' | 'itinerario' | 'monumenti' | 'ricomposizione' | string;
   titolo: string; sottotitolo?: string; descrizione?: string; avatar?: 'drone' | 'bici';
@@ -547,32 +547,31 @@ class MonumentMaster implements Game {
 }
 
 // =====================================================================
-// 4. RECOMPOSITION – monumenti originali scomposti in 4 pezzi da ricomporre
+// 4. RECOMPOSITION – dal corpo del monumento si staccano 3 parti: rimettile al loro posto
 // =====================================================================
 const RLEVELS = [
-  { key: 'facile', name: 'Facile', mult: 1, rotate: false, helps: true },
-  { key: 'medio', name: 'Medio', mult: 1.5, rotate: true, helps: true },
-  { key: 'esperto', name: 'Esperto', mult: 2, rotate: true, helps: false },
+  { key: 'facile', name: 'Facile', mult: 1, tol: 0.14, helps: true },
+  { key: 'medio', name: 'Medio', mult: 1.5, tol: 0.08, helps: true },
+  { key: 'esperto', name: 'Esperto', mult: 2, tol: 0.05, helps: false },
 ];
-const PREVIEW_COST = 60, PHOTO_COST = 20;
-/** Distacco fra i pezzi, in frazione dell'altezza del monumento. */
-const GAP = 0.14;
+const HINT_COST = 30, PHOTO_COST = 15, MISS_COST = 25;
 
 class Recomposer implements Game {
   private viewer = new MonumentViewer();
-  private level = RLEVELS[1];
+  private level = RLEVELS[0];
   private list: MonumentoGioco[] = [];
   private index = 0;
   private score = 0;
   private split: Split | null = null;
-  private puzzle: Puzzle | null = null;
   private holder = new THREE.Group();
+  /** Per ogni parte: posizione e scala da staccata, se è già al suo posto, errori fatti. */
+  private state: { float: THREE.Vector3; floatScale: number; spin: number; placed: boolean; misses: number; shake: number }[] = [];
   private selected = -1;
-  private moves = 0;
   private helps = 0;
-  private solved = false;
-  private preview = 0;              // secondi di anteprima della soluzione ancora da mostrare
-  private gap = 0;                  // distacco attuale fra i pezzi
+  private hint = 0;                 // secondi di suggerimento ancora visibili
+  private hintBox = new THREE.Box3Helper(new THREE.Box3(), 0xf0b030);
+  private done = false;
+  private t = 0;
   private ray = new THREE.Raycaster();
   private cache = new Map<string, Split>();
 
@@ -586,19 +585,22 @@ class Recomposer implements Game {
       levels.append(b);
     }
     introScreen(ui, g, [el('div', 'g-label', 'Difficoltà'), levels,
-      el('p', 'g-tip', 'Facile: basta rimettere i pezzi nell\'ordine giusto. Medio: i pezzi sono anche ruotati. Esperto: pezzi ruotati, punti doppi, senza aiuti.')],
+      el('p', 'g-tip', 'Facile: basta toccare vicino al punto giusto. Medio: serve più precisione, punti ×1,5. Esperto: precisione massima, punti doppi, senza aiuti.')],
     () => { ui.closeScreen(); this.begin(); });
+    (this.hintBox.material as THREE.LineBasicMaterial).depthTest = false;
+    this.hintBox.renderOrder = 10;
   }
 
   private begin() {
-    this.list = shuffle((this.g.monumenti ?? []).filter((m) => this.d.monuments.items.some((i) => i.m.nome === m.nome)));
+    this.list = shuffle((this.g.monumenti ?? []).filter((m) => m.parti?.length && this.d.monuments.items.some((i) => i.m.nome === m.nome)));
     this.index = 0; this.score = 0;
     this.ui.setScore(0);
     this.ui.root.classList.add('g-mono');
     this.round();
   }
 
-  private get maxScore() { return this.list.length * 300 * this.level.mult; }
+  private get maxScore() { return this.list.length * 3 * 100 * this.level.mult; }
+  private get S() { const s = this.split!.size; return Math.max(s.x, s.y, s.z); }
 
   private round() {
     this.ui.setProgress(this.index, this.list.length);
@@ -613,134 +615,159 @@ class Recomposer implements Game {
     const it = this.d.monuments.items.find((i) => i.m.nome === m.nome)!;
     // modello originale, senza luci cotte: la luce è quella del visore
     let split = this.cache.get(m.nome);
-    if (!split) { split = splitMonument(it.m.node); this.cache.set(m.nome, split); }
+    if (!split) { split = splitMonument(it.m.node, m.parti!); this.cache.set(m.nome, split); }
     this.split = split;
-    this.puzzle = new Puzzle(split, this.level.rotate);
-    this.selected = -1; this.moves = 0; this.helps = 0; this.solved = false; this.preview = 0;
-    this.gap = split.height * GAP;
+    this.selected = -1; this.helps = 0; this.hint = 0; this.done = false;
     this.holder = new THREE.Group();
-    for (const p of split.pieces) { p.group.position.set(0, 0, 0); p.group.rotation.set(0, 0, 0); p.group.scale.setScalar(1); this.holder.add(p.group); this.highlight(split.pieces.indexOf(p), false); }
-    this.layout(true);
-    const size = split.size.clone();
-    size.y = split.height * (1 + GAP * (split.pieces.length - 1));      // pila con i pezzi distanziati
-    this.viewer.showObject(this.holder, size);
+    this.holder.add(split.body, this.hintBox);
+    this.hintBox.visible = false;
+
+    // le parti staccate fluttuano attorno al corpo (sopra, se il monumento è basso e largo o lo schermo è verticale),
+    // in posizioni che non tradiscono il loro posto
+    const S = this.S, sz = split.size;
+    const bodyR = Math.max(sz.x, sz.z) * 0.5;
+    const above = Math.max(sz.x, sz.z) > sz.y * 1.6 || innerWidth < innerHeight;
+    const a0 = Math.random() * Math.PI * 2;
+    const order = shuffle(split.parts.map((_, i) => i));
+    let reach = bodyR, top = sz.y;
+    this.state = split.parts.map((p, i) => {
+      const a = a0 + (order[i] / split!.parts.length) * Math.PI * 2;
+      const psz = p.box.getSize(new THREE.Vector3());
+      const big = Math.max(psz.x, psz.y, psz.z);
+      const floatScale = THREE.MathUtils.clamp((S * 0.22) / big, 1, 3.5);   // i pezzi piccoli si ingrandiscono per farsi vedere
+      const pr = Math.hypot(psz.x, psz.z) * 0.5 * floatScale, ph = psz.y * floatScale;
+      const ring = above ? Math.max(bodyR * 0.5, pr * 1.15) : bodyR + pr + S * 0.05;
+      const y = above ? sz.y + ph * 0.5 + S * 0.08 : Math.max(sz.y * 0.45, ph * 0.5 + S * 0.03);
+      const float = new THREE.Vector3(Math.cos(a) * ring, y, Math.sin(a) * ring);
+      reach = Math.max(reach, ring + pr); top = Math.max(top, y + ph * 0.5);
+      p.group.position.copy(float);
+      p.group.scale.setScalar(floatScale);
+      p.group.rotation.set(0, Math.random() * Math.PI * 2, 0);
+      for (const mt of p.materials) { const e = (mt as THREE.MeshStandardMaterial).emissive; if (e) e.setHex(0); }
+      this.holder.add(p.group);
+      return { float, floatScale, spin: (Math.random() < 0.5 ? -1 : 1) * 0.35, placed: false, misses: 0, shake: 0 };
+    });
+    this.viewer.showObject(this.holder, new THREE.Vector3(reach * 2, top, reach * 2), bodyR);
     this.viewer.onFrame = (dt) => this.animate(dt);
     this.viewer.onTap = (ndc) => this.tap(ndc);
     this.card();
   }
 
-  /** Posizioni e rotazioni di destinazione dei pezzi; instant: senza animazione. */
-  private targets() {
-    const s = this.split!, pz = this.puzzle!;
-    const showSolution = this.preview > 0 || this.solved;
-    const gap = showSolution ? 0 : this.gap;
-    const out: { y: number; r: number }[] = [];
-    let cursor = 0;
-    for (let slot = 0; slot < s.pieces.length; slot++) {
-      const p = showSolution ? slot : pz.order[slot];
-      const piece = s.pieces[p];
-      out[p] = { y: showSolution ? 0 : cursor - piece.minY, r: showSolution ? 0 : pz.rot[p] };
-      cursor += piece.maxY - piece.minY + gap;
-    }
-    return out;
-  }
-
-  private layout(instant = false) {
-    const t = this.targets();
-    this.split!.pieces.forEach((p, i) => {
-      if (instant) { p.group.position.y = t[i].y; p.group.rotation.y = (t[i].r * Math.PI) / 2; }
-    });
-  }
-
   private animate(dt: number) {
     if (!this.split) return;
-    if (this.preview > 0) { this.preview -= dt; if (this.preview <= 0) this.card(); }
-    const t = this.targets();
-    const k = 1 - Math.exp(-dt * 7);
-    this.split.pieces.forEach((p, i) => {
-      p.group.position.y += (t[i].y - p.group.position.y) * k;
-      // la rotazione segue la via più breve verso il quarto di giro richiesto
-      const goal = (t[i].r * Math.PI) / 2;
-      let diff = goal - p.group.rotation.y;
-      diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-      p.group.rotation.y += diff * k;
-      // il pezzo scelto si allarga appena, per farsi riconoscere
-      const sc = i === this.selected ? 1.07 : 1;
-      p.group.scale.x += (sc - p.group.scale.x) * k;
-      p.group.scale.z += (sc - p.group.scale.z) * k;
+    this.t += dt;
+    if (this.hint > 0) { this.hint -= dt; if (this.hint <= 0) { this.hintBox.visible = false; this.card(); } }
+    const k = 1 - Math.exp(-dt * 5);
+    this.split.parts.forEach((p, i) => {
+      const st = this.state[i];
+      if (st.placed) {
+        p.group.position.lerp(p.home, k);
+        p.group.scale.setScalar(p.group.scale.x + (1 - p.group.scale.x) * k);
+        const r = Math.atan2(Math.sin(-p.group.rotation.y), Math.cos(-p.group.rotation.y));
+        p.group.rotation.y += r * k;
+        return;
+      }
+      // fluttua: sale e scende piano e gira su se stessa; quella scelta si avvicina e si illumina
+      const sel = i === this.selected;
+      const target = st.float.clone();
+      target.y += Math.sin(this.t * 1.3 + i * 2) * this.S * 0.02;
+      if (st.shake > 0) { st.shake -= dt; target.x += Math.sin(this.t * 60) * this.S * 0.015; }
+      p.group.position.lerp(target, k);
+      const sc = st.floatScale * (sel ? 1.15 : 1);
+      p.group.scale.setScalar(p.group.scale.x + (sc - p.group.scale.x) * k);
+      p.group.rotation.y += st.spin * dt * (sel ? 0.4 : 1);
     });
   }
 
   private highlight(i: number, on: boolean) {
-    for (const m of this.split!.pieces[i].materials) {
+    for (const m of this.split!.parts[i].materials) {
       const e = (m as THREE.MeshStandardMaterial).emissive;
       if (e) e.setHex(on ? 0x9a6400 : 0x000000);
     }
   }
 
   private tap(ndc: THREE.Vector2) {
-    if (!this.split || this.solved || this.preview > 0) return;
+    if (!this.split || this.done) return;
     this.ray.setFromCamera(ndc, this.viewer.camera);
-    const hit = this.ray.intersectObject(this.holder, true)[0];
-    const p = hit ? (hit.object.userData.piece as number) : -1;
-    if (p < 0 || p === undefined) { if (this.selected >= 0) this.highlight(this.selected, false); this.selected = -1; this.card(); return; }
-    if (this.selected < 0) { this.selected = p; this.highlight(p, true); this.card(); return; }
-    if (this.selected === p) {
-      if (this.level.rotate) { this.puzzle!.rotate(p); this.moves++; this.check(); }
+    // 1) una parte staccata: la scelgo
+    const loose = this.split.parts.map((p, i) => ({ p, i })).filter(({ i }) => !this.state[i].placed);
+    const hits = this.ray.intersectObjects(loose.map(({ p }) => p.group), true);
+    if (hits.length) {
+      const i = hits[0].object.userData.part as number;
+      const idx = this.split.parts.findIndex((p) => p.group === hits[0].object.parent);
+      const pick = idx >= 0 ? idx : i;
+      if (this.selected >= 0) this.highlight(this.selected, false);
+      this.selected = pick === this.selected ? -1 : pick;
+      if (this.selected >= 0) this.highlight(this.selected, true);
+      this.card();
       return;
     }
-    // secondo pezzo: scambio di posto nella pila
-    this.highlight(this.selected, false);
-    this.puzzle!.swap(this.selected, p);
-    this.selected = -1;
-    this.moves++;
-    this.check();
+    if (this.selected < 0) { this.ui.toast('Prima tocca una delle parti staccate', false); return; }
+    // 2) il punto del monumento dove collocarla: il posto giusto è il suo ingombro originale, un po' allargato
+    const p = this.split.parts[this.selected], st = this.state[this.selected];
+    const zone = p.box.clone().expandByScalar(this.S * this.level.tol);
+    const inv = new THREE.Matrix4().copy(this.holder.matrixWorld).invert();
+    const local = this.ray.ray.clone().applyMatrix4(inv);
+    const bodyHit = this.ray.intersectObject(this.split.body, true)[0];
+    const zoneHit = local.intersectBox(zone, new THREE.Vector3());
+    // giusto se il raggio entra nella zona prima (o poco dopo) di toccare il corpo del monumento
+    const zoneDist = zoneHit ? zoneHit.applyMatrix4(this.holder.matrixWorld).distanceTo(this.ray.ray.origin) : Infinity;
+    const ok = zoneHit && (!bodyHit || zoneDist <= bodyHit.distance + this.S * this.level.tol);
+    if (!bodyHit && !zoneHit) { this.ui.toast('Tocca il monumento, nel punto dove va la parte', false); return; }
+    if (ok) {
+      st.placed = true;
+      this.highlight(this.selected, false);
+      const pts = Math.max(20, 100 - st.misses * MISS_COST) * this.level.mult;
+      this.score += pts;
+      this.ui.setScore(Math.round(this.score));
+      this.ui.toast(`${p.nome}: al suo posto! +${Math.round(pts)}`, true);
+      this.selected = -1;
+      this.hint = 0; this.hintBox.visible = false;
+      if (this.state.every((s) => s.placed)) this.finish();
+      else this.card();
+    } else {
+      st.misses++;
+      st.shake = 0.4;
+      this.ui.toast('Non va lì: prova un altro punto', false);
+      this.card();
+    }
   }
 
-  private rotateSelected() {
-    if (this.selected < 0 || this.solved) return;
-    this.puzzle!.rotate(this.selected);
-    this.moves++;
-    this.check();
-  }
-
-  private check() {
-    if (!this.puzzle!.solved) { this.card(); return; }
-    this.solved = true;
-    if (this.selected >= 0) this.highlight(this.selected, false);
-    this.selected = -1;
+  private finish() {
+    this.done = true;
     const m = this.list[this.index];
-    const extra = Math.max(0, this.moves - this.puzzle!.minMoves);
-    const pts = Math.max(50, 300 - extra * 15 - this.helps) * this.level.mult;
-    this.score += pts;
-    this.ui.setScore(Math.round(this.score));
-    this.ui.toast(`Ricomposto! +${Math.round(pts)}`, true);
+    if (this.helps) { this.score = Math.max(0, this.score - this.helps); this.ui.setScore(Math.round(this.score)); }
+    const misses = this.state.reduce((s, x) => s + x.misses, 0);
     const row = el('div', 'g-row');
     row.append(button(this.index + 1 < this.list.length ? 'Avanti' : 'Risultato', 'primary', () => { this.index++; this.round(); }));
-    this.ui.showCard(`${m.titolo} · ricomposto`, el('h3', '', `${m.titolo} è di nuovo intero: ${this.moves} ${this.moves === 1 ? 'mossa' : 'mosse'}.`), row);
+    this.ui.showCard(`${m.titolo} · ricomposto`,
+      el('h3', '', misses ? `Monumento ricomposto, con ${misses} ${misses === 1 ? 'tentativo sbagliato' : 'tentativi sbagliati'}.` : 'Monumento ricomposto al primo colpo!'), row);
   }
 
   private card() {
-    if (this.solved) return;
+    if (this.done) return;
     const m = this.list[this.index];
-    const pz = this.puzzle!;
-    const ok = this.split!.pieces.filter((_, i) => pz.pieceOk(i)).length;
+    const left = this.state.filter((s) => !s.placed).length;
     const text = this.selected < 0
-      ? 'Tocca un pezzo per sceglierlo, poi tocca il pezzo con cui scambiarlo.'
-      : this.level.rotate ? 'Tocca un altro pezzo per scambiarli, oppure ruota quello scelto.' : 'Ora tocca il pezzo con cui scambiarlo.';
-    const row = el('div', 'g-row g-helps');
-    if (this.level.rotate) {
-      const r = button('↻ Ruota', 'small', () => this.rotateSelected());
-      r.disabled = this.selected < 0;
-      row.append(r);
-    }
+      ? 'Tocca una delle parti staccate che fluttuano attorno al monumento.'
+      : `${this.split!.parts[this.selected].nome}: ora tocca il punto del monumento dove va collocata.`;
+    const extra: HTMLElement[] = [];
     if (this.level.helps) {
-      row.append(button('👁 Soluzione', 'ghost small', () => { this.helps += PREVIEW_COST; this.preview = 2.2; this.card(); }));
+      const row = el('div', 'g-row g-helps');
+      const h = button('💡 Suggerimento', 'ghost small', () => {
+        if (this.selected < 0) { this.ui.toast('Prima scegli una parte', false); return; }
+        this.helps += HINT_COST;
+        this.hintBox.box.copy(this.split!.parts[this.selected].box);
+        this.hintBox.visible = true; this.hint = 2.5;
+        this.card();
+      });
+      row.append(h);
       const cont = this.d.content().items.find((i) => i.c.id === m.contenuto);
       if (cont) row.append(button('📷 Foto', 'ghost small', () => { this.helps += PHOTO_COST; this.d.openContent(cont.c); }));
+      extra.push(row);
     }
-    const info = el('p', 'g-hint', `${this.preview > 0 ? 'Ecco come dev\'essere…' : `Pezzi a posto: ${ok} di ${this.split!.pieces.length}`} · mosse: ${this.moves}`);
-    this.ui.showCard(`${m.titolo} · monumento ${this.index + 1} di ${this.list.length}`, el('h3', '', text), row, info);
+    extra.push(el('p', 'g-hint', this.hint > 0 ? 'Il riquadro dorato indica dove va la parte.' : `Parti da collocare: ${left} di ${this.split!.parts.length}`));
+    this.ui.showCard(`${m.titolo} · monumento ${this.index + 1} di ${this.list.length}`, el('h3', '', text), ...extra);
   }
 
   pick() { return true; }
@@ -749,10 +776,8 @@ class Recomposer implements Game {
   dispose() {
     this.viewer.hide();
     this.viewer.canvas.remove();
-    for (const s of this.cache.values()) for (const p of s.pieces) {
-      p.group.traverse((o) => { const mesh = o as THREE.Mesh; if (mesh.isMesh) mesh.geometry.dispose(); });
-      for (const m of p.materials) m.dispose();
-    }
+    // le geometrie sono quelle dei modelli originali: si liberano solo i materiali copiati
+    for (const s of this.cache.values()) for (const p of s.parts) for (const m of p.materials) m.dispose();
     this.cache.clear();
     this.ui.root.classList.remove('g-mono');
     this.ui.hideCard();
