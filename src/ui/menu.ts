@@ -17,6 +17,7 @@ interface MenuDeps {
   onFly: (id: number) => void;
   onGame: (g: Gioco) => void;
   onOverview: () => void;                       // torna alla vista d'insieme del territorio
+  onBuild?: () => void;                         // Crea il tuo itinerario
   /** Alberghi e ristoranti da OpenStreetMap: quanti sono, se sono visibili, e come accenderli o spegnerli. */
   services?: { counts: () => { albergo: number; ristorante: number }; visible: (k: 'albergo' | 'ristorante') => boolean; onToggle: (k: 'albergo' | 'ristorante', v: boolean) => void };
 }
@@ -82,6 +83,7 @@ export class Menu {
     this.setView(t('menu'), false);
     const I = (p: string) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
     this.item(t('overview'), '', () => { this.close(); this.d.onOverview(); }, I('M3 18l6-12 4 7 3-4 5 9z'));
+    if (this.d.onBuild) this.item(t('buildRoute'), '', () => { this.close(); this.d.onBuild!(); }, I('M6 3a3 3 0 0 1 3 3c0 2.2-3 6-3 6S3 8.2 3 6a3 3 0 0 1 3-3zm0 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm12 7a3 3 0 0 1 3 3c0 2.2-3 6-3 6s-3-3.8-3-6a3 3 0 0 1 3-3zm0 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM6 14h2v2H6zm0 4h2a2 2 0 0 0 2 2h4v2h-4a4 4 0 0 1-4-4zM11 4h4a4 4 0 0 1 4 4v2h-2V8a2 2 0 0 0-2-2h-4z'));
     this.item(t('search'), '', () => this.showSearch(), I('M10.5 4a6.5 6.5 0 0 1 5.2 10.4l4 4-1.4 1.4-4-4A6.5 6.5 0 1 1 10.5 4zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z'));
     // gli itinerari animati sono nella barra in alto a sinistra (vedi main.ts)
     if (false) this.item(t('routes'), String(this.d.itinerari.length), () => this.showRoutes(), I('M5 18a2 2 0 1 0 0 .1zM19 6a2 2 0 1 0 0 .1zM6.5 17.5C10 14 7 10 12 9s5-2 5.5-2.5l1 1c-.8.8-2 1.8-6.2 2.6S11 15 7.5 18.5z'));

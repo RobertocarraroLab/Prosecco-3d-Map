@@ -27,6 +27,7 @@ export class RoutesLayer {
   private materials: LineMaterial[] = [];
   private halos = new Set<LineMaterial>();
   private getH: (x: number, z: number) => number | null;
+  get heightAt() { return this.getH; }
 
   constructor(
     data: ItinerarioData[], map: MapFrame,
@@ -38,8 +39,17 @@ export class RoutesLayer {
     // i tubi del plastico sono sostituiti dalle linee
     for (const n of Object.values(routeNodes)) n.visible = false;
 
+    this.map = map;
+    for (const d of data) this.add(d);
+  }
+
+  private map: MapFrame;
+
+  /** Aggiunge un itinerario (anche uno creato dall'utente) e lo restituisce. */
+  add(d: ItinerarioData): Itinerario {
+    const map = this.map, getHeight = this.getH;
     const R = CONFIG.routes;
-    for (const d of data) {
+    {
       const color = new THREE.Color(d.colore);
       const lineMat = this.lineMaterial(color, R.lineWidth, 1);
       const haloMat = this.lineMaterial(new THREE.Color('#ffffff'), R.lineWidth + 3, 1, true);
@@ -89,9 +99,21 @@ export class RoutesLayer {
         const length = curve.getLength();
         runner = { curve, length, s: Math.random() * length, dir: 1, mesh };
       }
-      this.itinerari.push({ data: d, lines, runner, visible: true, pieces });
+      const it: Itinerario = { data: d, lines, runner, visible: true, pieces };
+      this.itinerari.push(it);
+      return it;
     }
   }
+
+  /** Toglie un itinerario aggiunto con add(). */
+  remove(id: number) {
+    const it = this.itinerari.find((i) => i.data.id === id);
+    if (!it) return;
+    for (const l of it.lines) { this.group.remove(l); (l as Line2).geometry.dispose(); }
+    if (it.runner) { this.group.remove(it.runner.mesh); it.runner.mesh.geometry.dispose(); }
+    this.itinerari = this.itinerari.filter((i) => i !== it);
+  }
+
 
   private lineMaterial(color: THREE.Color, width: number, opacity: number, halo = false) {
     const m = new LineMaterial({ color: color.getHex(), linewidth: width, transparent: opacity < 1, opacity, worldUnits: false });

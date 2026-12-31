@@ -132,6 +132,8 @@ export class RouteFlight {
   private shownImages = '';
   private gallery: HTMLDivElement;
   private music = new AmbientMusic();
+  /** Tappe aggiunte da fuori (itinerari creati dall'utente): nomi per il navigatore, senza commento. */
+  extraAudio: AudioPoint[] = [];
   /** Immagini da mostrare nella finestra durante il volo (fornite dalla pagina). */
   getImages: () => FlightImage[] = () => [];
   onImage: (id: string) => void = () => {};
@@ -238,7 +240,7 @@ export class RouteFlight {
     this.marker.visible = true;
     it.runner.mesh.visible = false;
     this.trans = { t: 0, p0: camera.position.clone(), q0: camera.quaternion.clone() };
-    this.audioPts = this.audioData.filter((a) => a.itinerario === it.data.id).map((a) => {
+    this.audioPts = [...this.audioData, ...this.extraAudio].filter((a) => a.itinerario === it.data.id).map((a) => {
       const { x, z } = this.map.toWorld(a.u, a.v);
       const pos = new THREE.Vector3(x, this.getHeight(x, z) ?? 0, z);
       return { ...a, pos, s: a.inizio ? 0 : this.sOf(pos), done: false };
@@ -255,7 +257,9 @@ export class RouteFlight {
     this.music.start();
     this.q('.name span').textContent = it.data.nome;
     this.q('.swatch').style.background = it.data.colore;
-    this.q('.status').textContent = this.audioPts.length ? `${this.audioPts.length} ${this.audioPts.length === 1 ? 'commento' : 'commenti'} audio lungo il percorso` : '';
+    const nAudio = this.audioPts.filter((a) => a.file || a.testo).length;
+    this.q('.status').textContent = nAudio ? `${nAudio} ${nAudio === 1 ? 'commento' : 'commenti'} audio lungo il percorso`
+      : this.audioPts.length ? `${this.audioPts.length} tappe` : '';
     this.bar.hidden = false;
     this.phone = isPhone();
     this.navText = '';

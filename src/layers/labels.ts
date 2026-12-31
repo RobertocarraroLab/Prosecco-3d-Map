@@ -16,6 +16,16 @@ interface Label { data: Localita; pos: THREE.Vector3; el: HTMLDivElement; w: num
  */
 export class LabelsLayer {
   labels: Label[] = [];
+
+  /** Nome della località più vicina al punto (entro maxD metri), le principali preferite a parità di distanza. */
+  nearestName(x: number, z: number, maxD: number): string | null {
+    let best: Label | null = null, bd = Infinity;
+    for (const l of this.labels) {
+      const d = Math.hypot(l.pos.x - x, l.pos.z - z) * (l.data.livello === 3 ? 1.15 : 1);
+      if (d < bd) { bd = d; best = l; }
+    }
+    return best && bd <= maxD ? best.data.nome : null;
+  }
   visible = true;
   /** località evidenziata (ricerca, link diretto): sempre visibile e in primo piano */
   focusId: string | null = null;

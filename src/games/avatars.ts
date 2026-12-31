@@ -101,6 +101,39 @@ export function makeBike(color = 0xf2b134): Avatar {
   };
 }
 
+/** Automobile stilizzata (muso verso -z): percorre gli itinerari creati dall'utente. */
+export function makeCar(color = 0xd6453a): Avatar {
+  const g = new THREE.Group();
+  g.name = 'Avatar_Auto';
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.22, 1), mat(color, 0.3));
+  body.position.y = 0.24;
+  g.add(body);
+  const cabin = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.2, 0.5), mat(0xe9eef0, 0.15));
+  cabin.position.set(0, 0.45, 0.06);
+  g.add(cabin);
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(0.43, 0.13, 0.36), mat(0x2b3f4a, 0.05));
+  glass.position.set(0, 0.47, 0.04);
+  g.add(glass);
+  const wheels: THREE.Mesh[] = [];
+  const dark = mat(0x1d2326, 0.05);
+  for (const x of [-0.26, 0.26]) for (const z of [-0.32, 0.32]) {
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.08, 14), dark);
+    w.rotation.z = Math.PI / 2;
+    w.position.set(x, 0.12, z);
+    g.add(w);
+    wheels.push(w);
+  }
+  for (const x of [-0.16, 0.16]) {
+    const l = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.05, 0.02), new THREE.MeshBasicMaterial({ color: 0xfff3c4 }));
+    l.position.set(x, 0.27, -0.51);
+    g.add(l);
+  }
+  return {
+    obj: g,
+    animate(dt, speed) { for (const w of wheels) w.rotation.x -= dt * Math.min(speed, 400) * 0.05; },
+  };
+}
+
 /** Anello luminoso che pulsa: segnala un luogo da trovare o da toccare. */
 export function makeBeacon(color = 0xf2b134): THREE.Group {
   const g = new THREE.Group();

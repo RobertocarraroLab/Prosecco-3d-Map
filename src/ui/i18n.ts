@@ -22,6 +22,7 @@ const it = {
   play: 'Avvia',
   pause: 'Pausa',
   exitFlight: 'Esci dal volo',
+  buildRoute: 'Crea il tuo itinerario',
   speed: 'Velocità',
   listening: 'In ascolto',
   routeEnd: 'Fine dell’itinerario',

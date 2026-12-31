@@ -20,6 +20,7 @@ import { Editor, type GiocoRec, type Settings } from './admin/editor';
 import { GameHost, type GameData } from './games/host';
 import { ServicesLayer, type Servizio } from './layers/services';
 import { makeSpeaker, PHONE_QUERY } from './modes/routeFlight';
+import { RouteBuilder, CUSTOM_ID } from './modes/customRoute';
 import './style.css';
 
 const canvas = document.getElementById('scene') as HTMLCanvasElement;
@@ -141,6 +142,43 @@ const poiOf = (c: Contenuto) => pois.find((p) =>
 const fp = new FirstPerson(canvas, H, plastico.bounds);
 scene.add(fp.avatar);
 const flight = new RouteFlight(audioData, map, H);
+
+// ---------- Crea il tuo itinerario: tappe scelte dall'utente, percorso in auto sulle strade di OpenStreetMap ----------
+let builderVis: Map<number, boolean> | null = null;
+const builder = new RouteBuilder({
+  scene, map, camera, terrain: plastico.terrainMesh, heightAt: H,
+  nameAt: (x, z) => labels?.nearestName(x, z, 2500) ?? null,
+  addLineMaterial: (m) => routes.addMaterial(m),
+  setScene: (building) => {
+    if (building) {
+      // mappa statica, senza gli itinerari predefiniti e senza icone: restano i nomi delle località
+      if (intro) endIntro(true);
+      routes.finishReveal();
+      card.hide(); svcCard.hidden = true;
+      if (games.active) games.exit();
+      if (mode !== 'aerea') goAerial(true);
+      swayStopped = true;
+      builderVis ??= new Map(routes.itinerari.map((r) => [r.data.id, r.visible]));
+      for (const r of routes.itinerari) routes.setVisible(r.data.id, false);
+      content.only = new Set();
+    } else {
+      if (builderVis) for (const [id, v] of builderVis) routes.setVisible(id, v);
+      builderVis = null;
+      content.only = null;
+    }
+  },
+  fly: (d, stops) => {
+    builder.close();
+    routes.remove(CUSTOM_ID);
+    routes.add(d);
+    flight.extraAudio = stops;
+    startFlight(CUSTOM_ID);
+  },
+  flight: () => ({
+    active: flight.active, id: flight.route?.data.id ?? null, curve: flight.path, s: flight.position, total: flight.total,
+    hideMarker: () => { flight.marker.visible = false; },
+  }),
+});
 scene.add(flight.marker);
 const card = new PoiCard();
 loading.classList.add('done');
@@ -194,7 +232,7 @@ function updateSway(dt: number) {
   const S = CONFIG.sway;
   idleT += dt;
   const dist = camera.position.distanceTo(controls.target);
-  const active = S.enabled && !swayStopped && mode === 'aerea' && !intro && !anim && !games.active && idleT >= S.idle
+  const active = S.enabled && !swayStopped && mode === 'aerea' && !intro && !anim && !games.active && !builder.active && idleT >= S.idle
     && dist >= overviewDist * S.minDistance;
   if (!active) return;
   swayPhase += (dt / S.period) * Math.PI * 2;
@@ -285,6 +323,7 @@ function enterFirstPerson(p: THREE.Vector3, yaw?: number) {
 function startFlight(id: number) {
   const it = routes.itinerari.find((i) => i.data.id === id);
   if (!it) return;
+  if (builder.active) builder.close();
   routes.setVisible(id, true);
   card.hide();
   setMode('volo');
@@ -330,7 +369,15 @@ function simplifyFor(id: number | null) {
 }
 
 // uscendo dal volo o alla fine dell'itinerario si torna alla veduta d'insieme
-flight.onExit = () => { goAerial(true); setHash(''); };
+(window as any).builder = builder;
+(window as any).getLabels = () => labels;
+(window as any).cam = camera;
+flight.onExit = () => {
+  const custom = flight.route?.data.id === CUSTOM_ID;
+  goAerial(true); setHash('');
+  // dopo il proprio itinerario si torna alla creazione, con le stesse tappe
+  if (custom) { routes.remove(CUSTOM_ID); flight.extraAudio = []; builder.reopen(); }
+};
 flight.onEnd = () => flight.onExit();
 
 // ---------- giochi ----------
@@ -351,6 +398,7 @@ function startGame(id: string) {
   if (!g) return;
   if (intro) endIntro(true);
   routes.finishReveal();
+  if (builder.active) builder.close();
   games.start(g);
 }
 // immagini da mostrare nella finestra del volo: quelle sul percorso, nel punto a cui sono collegate
@@ -455,6 +503,7 @@ function rebuild() {
     onFly: (id) => navigate(`itinerario-${id}`),
     onOverview: () => { card.hide(); labels.focusId = null; goAerial(true); setHash(''); },
     onGame: (g) => startGame(g.id),
+    onBuild: () => builder.open(),
     services: {
       counts: () => services?.counts() ?? { albergo: 0, ristorante: 0 },
       visible: (k) => services?.isVisible(k) ?? false,
@@ -561,6 +610,7 @@ canvas.addEventListener('pointerup', (e) => {
     if (hp) { const uv = map.toUV(hp.point.x, hp.point.z); marker.position.copy(hp.point); marker.visible = true; setTimeout(() => (marker.visible = debug), 2500); endPick(uv); }
     return;
   }
+  if (builder.pick(ndc)) return;
   if (games.active && games.pick(ndc)) return;
   const svc = services?.pick(ndc, camera);
   if (svc) { showService(svc); return; }
@@ -668,6 +718,7 @@ renderer.setAnimationLoop(() => {
   }
   fp.update(dt, camera);
   flight.update(dt, camera);
+  builder.update(dt);
   games.update(dt);
   if (services) { services.update(camera); osmCredit.hidden = !services.items.some((i) => i.sprite.visible); }
   updateNear(dt);
