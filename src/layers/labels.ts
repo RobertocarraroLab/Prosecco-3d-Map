@@ -24,6 +24,8 @@ export class LabelsLayer {
    * che si ingrandiscono man mano che la sfera si avvicina e si riducono quando si allontana.
    */
   nearPoint: THREE.Vector3 | null = null;
+  /** Raggio dei nomi attorno alla sfera, se diverso da quello di CONFIG (smartphone). */
+  nearRadius: number | null = null;
   private container: HTMLDivElement;
   private ray = new THREE.Raycaster();
   private frame = 0;
@@ -92,8 +94,9 @@ export class LabelsLayer {
       let show: boolean;
       if (this.nearPoint) {
         const dp = Math.hypot(l.pos.x - this.nearPoint.x, l.pos.z - this.nearPoint.z);
-        show = l.data.visibile && dp < N.radius;
-        const k = Math.max(0, 1 - dp / N.radius);
+        const R = this.nearRadius ?? N.radius;
+        show = l.data.visibile && dp < R;
+        const k = Math.max(0, 1 - dp / R);
         scale = N.minScale + (N.maxScale - N.minScale) * k * k;
       } else show = focus || (l.data.visibile && d <= CONFIG.labels.maxDistance[l.data.livello]);
       let sx = 0, sy = 0;

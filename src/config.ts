@@ -69,7 +69,7 @@ export const CONFIG = {
   // FASE 2 – Scale importance code: distanza massima della camera (m) a cui compare ogni livello
   labels: {
     // itinerari animati: nomi delle località vicine alla sfera, più grandi quando la sfera è vicina
-    near: { radius: 4500, minScale: 0.8, maxScale: 2.2 },
+    near: { radius: 4500, phoneRadius: 2600, minScale: 0.8, maxScale: 2.2 },   // phoneRadius: navigatore su smartphone
     maxDistance: { 1: Infinity, 2: 40000, 3: 17000 } as Record<number, number>,
     heightOffset: 30,          // sollevamento del punto sopra il terreno
     occlusion: true,           // nasconde i nomi coperti dai rilievi
@@ -177,6 +177,7 @@ export const CONFIG = {
     markerScreenSize: 0.015, // sfera nel punto inquadrato: raggio in proporzione alla distanza dalla camera
     markerBorder: 0.38,      // spessore del bordo bianco della sfera, in proporzione al raggio
     markerMinRadius: 6,
+    phoneLookAhead: 0.35,    // smartphone: la camera guarda avanti di altezza × questo valore (sfera più in basso)
   },
 
 

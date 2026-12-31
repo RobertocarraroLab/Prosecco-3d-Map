@@ -19,7 +19,7 @@ import { mergeById, ClaudeDbStore, type Store, type Overrides } from './data/sto
 import { Editor, type GiocoRec, type Settings } from './admin/editor';
 import { GameHost, type GameData } from './games/host';
 import { ServicesLayer, type Servizio } from './layers/services';
-import { makeSpeaker } from './modes/routeFlight';
+import { makeSpeaker, PHONE_QUERY } from './modes/routeFlight';
 import './style.css';
 
 const canvas = document.getElementById('scene') as HTMLCanvasElement;
@@ -298,8 +298,6 @@ function startFlight(id: number) {
  */
 let savedRouteVis: Map<number, boolean> | null = null;
 let activeFlightId: number | null = null;
-/** Smartphone e tablet: durante il volo niente icone (stessa regola del CSS della barra ridotta). */
-const PHONE_QUERY = '(max-width: 640px), (max-height: 520px) and (orientation: landscape), (pointer: coarse) and (max-width: 1024px)';
 function simplifyFor(id: number | null) {
   activeFlightId = id;
   if (id === null) {
@@ -327,6 +325,8 @@ function simplifyFor(id: number | null) {
   if (services) services.only = new Set([...services.nearPath(pts, CONFIG.services.routeRadius, 'ristorante'), ...services.nearPath(pts, CONFIG.services.routeRadius, 'albergo')]);
   // i nomi restano solo vicino alla sfera, e crescono mentre si avvicina
   labels.nearPoint = flight.marker.position;
+  // navigatore su smartphone: solo i nomi più vicini alla sfera
+  labels.nearRadius = phone ? CONFIG.labels.near.phoneRadius : null;
 }
 
 // uscendo dal volo o alla fine dell'itinerario si torna alla veduta d'insieme

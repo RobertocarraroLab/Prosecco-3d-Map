@@ -20,6 +20,13 @@ export interface AudioPoint {
 /** Immagine collegata a un punto vicino al percorso: durante il volo compare ingrandita in una finestra. */
 export interface FlightImage { id: string; titolo: string; file: string; crediti?: string | null; pos: () => THREE.Vector3 }
 
+/** Smartphone e tablet piccoli: durante il volo l'interfaccia diventa quella di un navigatore. */
+export const PHONE_QUERY = '(max-width: 640px), (max-height: 520px) and (orientation: landscape), (pointer: coarse) and (max-width: 1024px)';
+const isPhone = () => matchMedia(PHONE_QUERY).matches;
+
+/** Distanza leggibile: metri sotto il chilometro, poi chilometri con una cifra decimale. */
+const fmtDist = (m: number) => (m < 950 ? `${Math.max(50, Math.round(m / 50) * 50)} m` : `${(m / 1000).toLocaleString('it-IT', { maximumFractionDigits: 1, minimumFractionDigits: m < 9950 ? 1 : 0 })} km`);
+
 type Speaker = { speak(text: string): Promise<void>; stop(): void };
 
 /** Dizionario di pronuncia (public/data/pronuncia.json): parola → grafia con l'accento, usata solo dalla voce. */
@@ -133,6 +140,11 @@ export class RouteFlight {
   private speaker: Promise<Speaker | null>;
   private bar: HTMLDivElement;
   private caption: HTMLDivElement;
+  /** Navigatore (solo smartphone): in alto la prossima tappa, in basso quanto manca. */
+  private navTop: HTMLDivElement;
+  private navText = '';
+  private navImage: FlightImage | null = null;
+  private phone = false;
   private tmpM = new THREE.Matrix4();
   private tmpQ = new THREE.Quaternion();
   /** Sfera colorata nel punto inquadrato dalla camera (sostituisce quella che fa avanti e indietro). */
@@ -170,8 +182,17 @@ export class RouteFlight {
     this.bar = document.createElement('div');
     this.bar.id = 'flightbar';
     this.bar.hidden = true;
+    this.navTop = document.createElement('div');
+    this.navTop.id = 'navtop';
+    this.navTop.hidden = true;
+    this.navTop.innerHTML = `
+      <button class="thumb" aria-label="Apri l'immagine"><img alt=""></button>
+      <div class="what"><small></small><b></b></div>
+      <div class="dist"></div>`;
+    this.navTop.querySelector('.thumb')!.addEventListener('click', () => { if (this.navImage) this.onImage(this.navImage.id); });
     this.bar.innerHTML = `
       <button class="pill play"></button>
+      <div class="nav"><div class="track"><i></i></div><div class="left"></div></div>
       <div class="info">
         <div class="name"><b class="swatch"></b><span></span></div>
         <input class="progress" type="range" min="0" max="1000" value="0" aria-label="Avanzamento">
@@ -180,14 +201,14 @@ export class RouteFlight {
       <label class="speed"><span>${t('speed')}</span>
         <select>${CONFIG.flight.speeds.map((v) => `<option value="${v}"${v === 1 ? ' selected' : ''}>${v}×</option>`).join('')}</select>
       </label>
-      <button class="pill exit">${t('exitFlight')}</button>`;
+      <button class="pill exit" aria-label="${t('exitFlight')}"><span class="ic">✕</span><span class="lb">${t('exitFlight')}</span></button>`;
     // il testo del commento sta sempre sopra la barra, qualunque sia la sua altezza (su smartphone va a capo)
     if ('ResizeObserver' in window) {
       new ResizeObserver(() => {
         if (!this.bar.hidden) document.documentElement.style.setProperty('--fb-h', `${this.bar.offsetHeight}px`);
       }).observe(this.bar);
     }
-    document.body.append(this.caption, this.gallery, this.bar);
+    document.body.append(this.caption, this.gallery, this.navTop, this.bar);
     this.q('.play').addEventListener('click', () => this.toggle());
     this.q('.exit').addEventListener('click', () => this.onExit());
     this.q<HTMLSelectElement>('select').addEventListener('change', (e) => { this.mul = +(e.target as HTMLSelectElement).value; });
@@ -236,6 +257,12 @@ export class RouteFlight {
     this.q('.swatch').style.background = it.data.colore;
     this.q('.status').textContent = this.audioPts.length ? `${this.audioPts.length} ${this.audioPts.length === 1 ? 'commento' : 'commenti'} audio lungo il percorso` : '';
     this.bar.hidden = false;
+    this.phone = isPhone();
+    this.navText = '';
+    this.navImage = null;
+    this.navTop.hidden = !this.phone;
+    (this.q('.track i') as HTMLElement).style.background = it.data.colore;
+    this.navTop.style.setProperty('--route', it.data.colore);
     this.renderButton();
   }
 
@@ -245,6 +272,7 @@ export class RouteFlight {
     this.stopAudio();
     this.music.stop();
     this.bar.hidden = true;
+    this.navTop.hidden = true;
     this.gallery.hidden = true;
     this.shownImages = '';
     this.marker.visible = false;
@@ -259,7 +287,9 @@ export class RouteFlight {
   }
 
   private renderButton() {
-    this.q('.play').textContent = this.playing ? `❚❚ ${t('pause')}` : `▶ ${t('play')}`;
+    const label = this.playing ? t('pause') : t('play');
+    this.q('.play').innerHTML = `<span class="ic">${this.playing ? '❚❚' : '▶'}</span><span class="lb">${label}</span>`;
+    this.q('.play').setAttribute('aria-label', label);
   }
 
   private stopAudio() {
@@ -335,6 +365,15 @@ export class RouteFlight {
     const key = now.map((i) => i.id).join('|');
     if (key === this.shownImages) return;
     this.shownImages = key;
+    if (this.phone) {
+      // navigatore: niente finestra delle immagini, solo una miniatura nel riquadro in alto (si apre toccandola)
+      this.gallery.hidden = true;
+      this.navImage = now[0] ?? null;
+      const th = this.navTop.querySelector('.thumb') as HTMLButtonElement;
+      th.hidden = !this.navImage;
+      if (this.navImage) { const img = th.querySelector('img')!; img.src = this.navImage.file; img.alt = this.navImage.titolo; }
+      return;
+    }
     if (!now.length) { this.gallery.classList.remove('show'); setTimeout(() => { if (!this.shownImages) this.gallery.hidden = true; }, 400); return; }
     this.gallery.replaceChildren(...now.map((im) => {
       const fig = document.createElement('figure');
@@ -389,12 +428,15 @@ export class RouteFlight {
     // camera alta, arretrata rispetto al punto e rivolta verso di esso a circa 45°
     const target = this.ground(this.s);
     // camera sempre a sud del punto, rivolta a nord: orientamento sud-nord come nella cartografia
-    if (F.northUp) this.dir.set(0, 0, -1);
+    // su smartphone, come in un navigatore, la direzione di marcia è sempre verso l'alto
+    if (F.northUp && !this.phone) this.dir.set(0, 0, -1);
     else this.dir.lerp(this.direction(this.s), 1 - Math.exp(-dt * F.turnSmoothing)).setY(0).normalize();
     const pos = target.clone().addScaledVector(this.dir, -F.height * F.backRatio).add(new THREE.Vector3(0, F.height, 0));
     const g = this.getHeight(pos.x, pos.z);
     if (g !== null && pos.y < g + F.minClearance) pos.y = g + F.minClearance;
-    this.tmpM.lookAt(pos, target, camera.up);
+    // navigatore: la camera guarda un po' più avanti, così la sfera sta nella parte bassa dello schermo
+    const look = this.phone ? target.clone().addScaledVector(this.dir, F.height * F.phoneLookAhead) : target;
+    this.tmpM.lookAt(pos, look, camera.up);
     this.tmpQ.setFromRotationMatrix(this.tmpM);
 
     if (this.trans) {
@@ -424,5 +466,29 @@ export class RouteFlight {
       }
     }
     this.updateGallery();
+    if (this.phone) this.updateNav();
+  }
+
+  /** Navigatore: tappa in corso o prossima tappa con la distanza, e in basso quanto manca all'arrivo. */
+  private updateNav() {
+    const stages = this.audioPts.filter((a) => !a.inizio);
+    const playing = this.currentId ? this.audioPts.find((a) => a.id === this.currentId) : null;
+    const next = stages.find((a) => a.s > this.s + 20 && !a.done);
+    let kind: string, name: string, dist = '';
+    if (playing) { kind = playing.inizio ? '🔊 Introduzione' : '🔊 Ora'; name = playing.inizio ? (this.route?.data.nome ?? playing.titolo) : playing.titolo; }
+    else if (next) { kind = 'Prossima tappa'; name = next.titolo; dist = fmtDist(next.s - this.s); }
+    else if (this.s < this.length - 20) { kind = 'Verso l\'arrivo'; name = this.route?.data.nome ?? ''; dist = fmtDist(this.length - this.s); }
+    else { kind = 'Arrivo'; name = this.route?.data.nome ?? ''; }
+    const passed = stages.filter((a) => a.s <= this.s + 20).length;
+    const left = this.length - this.s;
+    const bottom = left > 20 ? `Mancano ${fmtDist(left)}${stages.length ? ` · tappa ${Math.min(stages.length, passed + (playing && !playing.inizio ? 0 : 1))} di ${stages.length}` : ''}` : 'Arrivato';
+    const text = [kind, name, dist, bottom].join('|');
+    (this.q('.track i') as HTMLElement).style.width = `${(this.s / this.length) * 100}%`;
+    if (text === this.navText) return;
+    this.navText = text;
+    this.navTop.querySelector('small')!.textContent = kind;
+    this.navTop.querySelector('b')!.textContent = name;
+    this.navTop.querySelector('.dist')!.textContent = dist;
+    this.q('.nav .left').textContent = bottom;
   }
 }
