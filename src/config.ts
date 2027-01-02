@@ -177,7 +177,8 @@ export const CONFIG = {
     markerScreenSize: 0.015, // sfera nel punto inquadrato: raggio in proporzione alla distanza dalla camera
     markerBorder: 0.38,      // spessore del bordo bianco della sfera, in proporzione al raggio
     markerMinRadius: 6,
-    phoneLookAhead: 0.35,    // smartphone: la camera guarda avanti di altezza × questo valore (sfera più in basso)
+    phoneLookAhead: 0.35,
+    photoRange: 1500,        // smartphone: foto a tutto schermo se un'immagine è entro questi metri (lungo il percorso) dal punto raccontato    // smartphone: la camera guarda avanti di altezza × questo valore (sfera più in basso)
   },
 
 

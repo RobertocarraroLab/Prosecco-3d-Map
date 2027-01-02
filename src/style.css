@@ -609,3 +609,22 @@ body:has(#flightbar:not([hidden])) #osm-credit { bottom: calc(var(--fb-h, 90px) 
 }
 #builder .src { display: block; margin-top: 8px; font-size: 11px; color: #7a8a90; }
 #builder .src a { color: inherit; }
+
+/* smartphone: foto del punto raccontato, esce dal punto sulla mappa e si apre a tutto schermo */
+#poi-photo {
+  position: fixed; inset: 0; z-index: 7; background: rgba(12, 16, 18, .92);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  clip-path: circle(0 at var(--ox, 50%) var(--oy, 50%)); opacity: .6;
+  transition: clip-path 1.2s cubic-bezier(.45, .05, .25, 1), opacity .6s ease;
+}
+#poi-photo[hidden] { display: none; }
+#poi-photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 6s ease-out, opacity 1.2s ease; }
+#poi-photo .cap {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 18px calc(110px + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgba(0,0,0,.75)); color: #fff; font-weight: 700; font-size: 18px;
+}
+#poi-photo .cap small { display: block; font-weight: 400; font-size: 11px; opacity: .75; margin-top: 4px; }
+#poi-photo.in { clip-path: circle(150% at var(--ox, 50%) var(--oy, 50%)); opacity: 1; }
+#poi-photo.in img { transform: scale(1); }
+#poi-photo.out { opacity: 0; transition: opacity 1.2s ease; clip-path: circle(150% at var(--ox, 50%) var(--oy, 50%)); }
+#poi-photo.out img { transform: scale(1.06); }

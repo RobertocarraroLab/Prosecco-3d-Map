@@ -146,6 +146,10 @@ export class RouteFlight {
   private navTop: HTMLDivElement;
   private navText = '';
   private navImage: FlightImage | null = null;
+  /** Smartphone: foto a tutto schermo del punto che l'audio sta raccontando. */
+  private photo: HTMLDivElement;
+  private photoTimer = 0;
+  private cam: THREE.PerspectiveCamera | null = null;
   private phone = false;
   private tmpM = new THREE.Matrix4();
   private tmpQ = new THREE.Quaternion();
@@ -184,6 +188,11 @@ export class RouteFlight {
     this.bar = document.createElement('div');
     this.bar.id = 'flightbar';
     this.bar.hidden = true;
+    this.photo = document.createElement('div');
+    this.photo.id = 'poi-photo';
+    this.photo.hidden = true;
+    this.photo.innerHTML = '<img alt=""><div class="cap"></div>';
+    this.photo.addEventListener('click', () => this.hidePhoto());   // un tocco la chiude prima
     this.navTop = document.createElement('div');
     this.navTop.id = 'navtop';
     this.navTop.hidden = true;
@@ -210,7 +219,7 @@ export class RouteFlight {
         if (!this.bar.hidden) document.documentElement.style.setProperty('--fb-h', `${this.bar.offsetHeight}px`);
       }).observe(this.bar);
     }
-    document.body.append(this.caption, this.gallery, this.navTop, this.bar);
+    document.body.append(this.caption, this.gallery, this.photo, this.navTop, this.bar);
     this.q('.play').addEventListener('click', () => this.toggle());
     this.q('.exit').addEventListener('click', () => this.onExit());
     this.q<HTMLSelectElement>('select').addEventListener('change', (e) => { this.mul = +(e.target as HTMLSelectElement).value; });
@@ -278,6 +287,7 @@ export class RouteFlight {
     this.bar.hidden = true;
     this.navTop.hidden = true;
     this.gallery.hidden = true;
+    this.hidePhoto(true);
     this.shownImages = '';
     this.marker.visible = false;
     if (this.route?.runner) this.route.runner.mesh.visible = this.route.visible;
@@ -311,6 +321,8 @@ export class RouteFlight {
     this.speaking = false;
     this.caption.hidden = true;
     this.music.duck(false);
+    // la sfera riparte: la foto si dissolve
+    this.hidePhoto();
     if (id) this.onStageEnd(id);
   }
 
@@ -322,6 +334,7 @@ export class RouteFlight {
     const p = document.createElement('p'); p.textContent = a.testo ?? '';
     this.caption.append(b, p);
     this.caption.hidden = false;
+    if (this.phone && !a.inizio && (a.file || a.testo)) this.showPhoto(a);
     if (a.file) {
       const el = new Audio(a.file);
       this.audio = el;
@@ -356,6 +369,45 @@ export class RouteFlight {
     return { s: best * this.length, d: Math.sqrt(bd) };
   }
   private sOf(p: THREE.Vector3) { return this.nearest(p).s; }
+
+  /**
+   * Smartphone: mentre l'audio racconta un punto e la sfera rallenta, la sua immagine esce dal punto
+   * sulla mappa e si apre a tutto schermo; quando la sfera riparte si dissolve.
+   */
+  private showPhoto(a: AudioPoint & { s?: number }) {
+    const at = a.s ?? this.s;
+    const near = this.images.filter((im) => Math.abs(im.s - at) <= CONFIG.flight.photoRange)
+      .sort((x, y) => Math.abs(x.s - at) - Math.abs(y.s - at))[0];
+    if (!near) return;
+    clearTimeout(this.photoTimer);
+    const el = this.photo, img = el.querySelector('img')!;
+    img.src = near.file; img.alt = near.titolo;
+    const cap = el.querySelector('.cap')!;
+    cap.textContent = near.titolo;
+    if (near.crediti) { const sm = document.createElement('small'); sm.textContent = near.crediti; cap.append(sm); }
+    // punto di partenza: il punto d'interesse sullo schermo
+    let x = innerWidth / 2, y = innerHeight / 2;
+    if (this.cam) {
+      const p = near.pos().clone().project(this.cam);
+      if (p.z < 1) { x = THREE.MathUtils.clamp(((p.x + 1) / 2) * innerWidth, 0, innerWidth); y = THREE.MathUtils.clamp(((1 - p.y) / 2) * innerHeight, 0, innerHeight); }
+    }
+    el.classList.remove('in', 'out');
+    el.style.setProperty('--ox', `${x}px`);
+    el.style.setProperty('--oy', `${y}px`);
+    el.hidden = false;
+    img.decode().catch(() => undefined).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!el.hidden && !el.classList.contains('out')) el.classList.add('in');
+    })));
+  }
+
+  private hidePhoto(now = false) {
+    const el = this.photo;
+    if (el.hidden) return;
+    clearTimeout(this.photoTimer);
+    if (now) { el.hidden = true; el.classList.remove('in', 'out'); return; }
+    el.classList.add('out');
+    this.photoTimer = window.setTimeout(() => { el.hidden = true; el.classList.remove('in', 'out'); }, 1300);
+  }
 
   /** Finestra con le immagini del tratto che si sta sorvolando. */
   private updateGallery() {
@@ -410,6 +462,7 @@ export class RouteFlight {
 
   update(dt: number, camera: THREE.PerspectiveCamera) {
     if (!this.active || !this.curve) return;
+    this.cam = camera;
     const F = CONFIG.flight;
     if (this.playing) {
       // veloce quando non c'è parlato; durante il commento rallenta molto, senza fermarsi
